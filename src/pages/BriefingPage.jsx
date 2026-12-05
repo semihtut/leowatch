@@ -4,7 +4,6 @@ import {
   ArrowLeft, Calendar, AlertTriangle, Shield, ExternalLink, Heart,
   FileText, Search, Code, BookOpen, Download, Printer
 } from 'lucide-react';
-import { PDFDownloadLink } from '@react-pdf/renderer';
 import { useBriefing } from '../hooks/useBriefings';
 import { useFavorites } from '../hooks/useFavorites';
 import SeverityBadge from '../components/briefing/SeverityBadge';
@@ -15,7 +14,6 @@ import DetectionGuidance from '../components/briefing/DetectionGuidance';
 import ImmediateActions from '../components/briefing/ImmediateActions';
 import Timeline from '../components/briefing/Timeline';
 import SourceList from '../components/briefing/SourceList';
-import BriefingPDF from '../components/briefing/BriefingPDF';
 import RelatedBriefings from '../components/briefing/RelatedBriefings';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
@@ -51,6 +49,32 @@ export default function BriefingPage() {
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(id);
   const [activeTab, setActiveTab] = useState('overview');
+  const [pdfLoading, setPdfLoading] = useState(false);
+
+  // Load the PDF renderer only when the user asks for a PDF.
+  const handleExportPdf = async () => {
+    if (pdfLoading || !briefing) return;
+    setPdfLoading(true);
+    try {
+      const [{ pdf }, { default: BriefingPDF }] = await Promise.all([
+        import('@react-pdf/renderer'),
+        import('../components/briefing/BriefingPDF'),
+      ]);
+      const blob = await pdf(<BriefingPDF briefing={briefing} />).toBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${briefing.briefing_id}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (err) {
+      console.error('PDF export failed', err);
+    } finally {
+      setPdfLoading(false);
+    }
+  };
 
   // Dynamic SEO meta tags
   useDocumentMeta({
@@ -111,20 +135,16 @@ export default function BriefingPage() {
             <span className="text-sm font-medium hidden sm:inline">Print</span>
           </button>
           {/* PDF Export */}
-          <PDFDownloadLink
-            document={<BriefingPDF briefing={briefing} />}
-            fileName={`${briefing.briefing_id}.pdf`}
+          <button
+            onClick={handleExportPdf}
+            disabled={pdfLoading}
             className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-cyan-400 hover:bg-[var(--bg-card-hover)]"
           >
-            {({ loading }) => (
-              <>
-                <Download className={`w-5 h-5 ${loading ? 'animate-pulse' : ''}`} />
-                <span className="text-sm font-medium hidden sm:inline">
-                  {loading ? 'Generating...' : 'Export PDF'}
-                </span>
-              </>
-            )}
-          </PDFDownloadLink>
+            <Download className={`w-5 h-5 ${pdfLoading ? 'animate-pulse' : ''}`} />
+            <span className="text-sm font-medium hidden sm:inline">
+              {pdfLoading ? 'Generating...' : 'Export PDF'}
+            </span>
+          </button>
           {/* Favorite */}
           <button
             onClick={() => toggleFavorite(id)}
