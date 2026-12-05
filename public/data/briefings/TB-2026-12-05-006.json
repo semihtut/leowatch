@@ -1,0 +1,296 @@
+{
+  "briefing_id": "TB-2026-12-05-006",
+  "title": "GeoServer CVE-2026-129243 and CVE-2026-120705 (CISA KEV): Service Security Bypass and Unauthenticated XML Injection/XXE Under Attack — Upgrade to 3.0.2, 2.28.6 or 2.27.7",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": 8.8,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-11-30"
+  },
+  "cves": [
+    "CVE-2026-129243",
+    "CVE-2026-120705"
+  ],
+  "tags": [
+    "geoserver",
+    "cisa-kev",
+    "actively-exploited",
+    "xxe",
+    "auth-bypass",
+    "ssrf",
+    "open-source"
+  ],
+  "affected_products": [
+    "OSGeo GeoServer 2.27.6 and earlier",
+    "OSGeo GeoServer 2.28.0 through 2.28.5",
+    "OSGeo GeoServer 3.0.0 through 3.0.1",
+    "GeoTools gt-metadata 33.6 and earlier, 34.0-34.5, 35.0-35.1 (CVE-2026-120705)"
+  ],
+  "sources_analyzed": 18,
+  "sources": [
+    {
+      "name": "GitHub advisory GHSA-rv5g-g2r9-58rj: service security bypass (CVE-2026-129243)",
+      "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj",
+      "date": "2026-11-23",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "GitHub advisory GHSA-39mw-5chv-jh47: WFS GetFeatureById XML injection (CVE-2026-120705)",
+      "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47",
+      "date": "2026-11-23",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "GeoServer: CVE update",
+      "url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+      "date": "2026-11-23",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA: Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "date": "2026-11-27",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-11-27",
+      "type": "Government"
+    },
+    {
+      "name": "NVD record for CVE-2026-129243 (API)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129243",
+      "date": "2026-11-30",
+      "type": "Government"
+    },
+    {
+      "name": "NVD record for CVE-2026-120705 (API)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120705",
+      "date": "2026-11-30",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org record for CVE-2026-129243",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129243",
+      "date": "2026-11-30",
+      "type": "Government"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security AV26-1207",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207",
+      "date": "2026-11-25",
+      "type": "Government"
+    },
+    {
+      "name": "Eye Security: Unauthenticated RCE in GeoServer",
+      "url": "https://labs.eye.security/unauthenticated-remote-code-execution-vulnerability-in-geoserver/",
+      "date": "2026-11-24",
+      "type": "Research"
+    },
+    {
+      "name": "CryptoCat: GeoServer pre-auth RCE chain",
+      "url": "https://cryptocat.me/blog/research/analysis/geoserver_preauth_rce/",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "watchTowr: GeoServer CVE-2026-129245 FAQ",
+      "url": "https://watchtowr.com/intelligence/geoserver-cve-2026-129245-faq/",
+      "date": "2026-11-25",
+      "type": "Research"
+    },
+    {
+      "name": "Cloud Security Alliance: GeoServer KEV RCE chains",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-geoserver-kev-rce-chains-20261129-csa-styl/",
+      "date": "2026-11-29",
+      "type": "Research"
+    },
+    {
+      "name": "ProjectDiscovery nuclei-templates PR 18095 (detection template, unmerged when read)",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/18095",
+      "date": "2026-11-25",
+      "type": "Research"
+    },
+    {
+      "name": "SecurityWeek: Two newly disclosed GeoServer vulnerabilities under attack",
+      "url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/",
+      "date": "2026-11-25",
+      "type": "News"
+    },
+    {
+      "name": "The Hacker News: Hackers exploit two GeoServer flaws",
+      "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+      "date": "2026-11-25",
+      "type": "News"
+    },
+    {
+      "name": "GBHackers: Critical GeoServer vulnerability chain",
+      "url": "https://gbhackers.com/critical-geoserver-vulnerability-chain/",
+      "date": "2026-11-26",
+      "type": "News"
+    },
+    {
+      "name": "The Terminal: GeoServer CVE-2026-120705 and CVE-2026-129243 exploited",
+      "url": "https://theterminal.space/security/geoserver-wfs-cve-2026-120705-129243-cisa-kev-chain",
+      "date": "2026-12-03",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-08-02",
+      "event": "Rapid7 researcher Jonah Burgess (CryptoCat) privately reports a five-step attack chain to GeoServer"
+    },
+    {
+      "date": "2026-09-29",
+      "event": "Eye Security reports its own findings to GeoServer"
+    },
+    {
+      "date": "2026-10-19",
+      "event": "Release notices for fixed versions 3.0.2, 2.28.6 and 2.27.7 (one source says GitHub release records show October 17, October 18 and November 2)"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "GeoServer publishes the security advisories for both flaws"
+    },
+    {
+      "date": "2026-11-25",
+      "event": "watchTowr reports exploitation probes; Canadian Cyber Centre issues AV26-1207"
+    },
+    {
+      "date": "2026-11-27",
+      "event": "CISA adds CVE-2026-120705 and CVE-2026-129243 to the KEV catalog"
+    },
+    {
+      "date": "2026-11-30",
+      "event": "CISA federal remediation deadline; CVE.org and NVD records published"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Two flaws in GeoServer, an open-source map and geospatial data server, are being targeted. CVE-2026-129243 lets anonymous users get past service security rules by writing a service name with a prefix, such as x/WFS. CVE-2026-120705 is an XML injection (XXE) flaw that lets them make the server read local text files or contact web addresses they choose. CISA lists both as exploited. Public reporting describes probing; it does not confirm that attackers completed a takeover.",
+    "who_is_affected": "Organizations running GeoServer 2.27.6 and earlier, 2.28.0-2.28.5 or 3.0.0-3.0.1, especially internet-facing servers with anonymous WFS access. For CVE-2026-120705, file contents are returned to the attacker only when a layer is published to anonymous users, although the file is read either way. Applications that embed GeoTools should check their gt-metadata version. Eye Security counted more than 3,000 internet-accessible GeoServer instances; how many are unpatched is not stated.",
+    "what_attackers_do": "Step 1: Find an internet-reachable, unpatched GeoServer. Step 2: Send a service value such as x/WFS to bypass service security rules, which with default rules allows creating and deleting WFS stored queries (CVE-2026-129243). Step 3: Abuse the GetFeatureById ID parameter to inject XInclude content, reading local files or forcing outbound HTTP/HTTPS requests (CVE-2026-120705). Step 4: In researcher demonstrations, read users.xml and the remember-me key and forge an administrator cookie (CVE-2026-129245, not in KEV per the sources reviewed). Step 5: In researcher demonstrations, use administrator access to run operating system commands (CVE-2026-129242 or CVE-2026-120704). Steps 4 and 5 have not been confirmed in real attacks by the sources describing watchTowr's observations.",
+    "what_you_should_do": [
+      "Upgrade to GeoServer 3.0.2, 2.28.6 or 2.27.7 (GeoTools 35.2, 34.6 or 33.7); note that the 2.27 branch is reported as no longer officially supported",
+      "Until patched, block service parameters containing a slash and restrict or disable anonymous WFS access",
+      "Check for stored queries, users, roles and JDBC services that your administrators did not create",
+      "If exposure or abuse is suspected, change administrator passwords and rotate credentials the GeoServer process can read"
+    ],
+    "why_this_is_serious": "Neither flaw needs a login, and CISA says each can be chained with other GeoServer flaws to reach unauthenticated remote code execution. CISA gave federal agencies three days to act. Patching does not undo credentials already read. Scores are not directly comparable: GeoServer rates CVE-2026-129243 8.8 under CVSS 4.0 while NVD rates it 8.6 under CVSS 3.1; CVE-2026-120705 is 8.6 under CVSS 3.1. The 8.8 shown here is the GeoServer figure. Some reporting also quotes watchTowr as naming CVE-2026-129244 rather than CVE-2026-129243 as the second exploited flaw; CISA and SecurityWeek name CVE-2026-129243. CISA lists ransomware use as unknown."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated requests exploit the service security bypass and XML injection (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.001",
+        "technique_name": "Credentials In Files",
+        "description": "File read can expose users.xml and security configuration, as shown by researchers (analyst mapping)"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1606.001",
+        "technique_name": "Forge Web Credentials: Web Cookies",
+        "description": "Researcher chain forges a remember-me administrator cookie via CVE-2026-129245; the technique is formally a Credential Access technique (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Review web, proxy and GeoServer logs from at least October 19, 2026 and inspect the data directory. The sources reviewed publish no attacker IP addresses, domains or file hashes. Request bodies are often not logged, so a clean log search does not prove a server was not touched.",
+    "log_sources": [
+      {
+        "source": "Reverse proxy / WAF / web access logs",
+        "description": "Requests with prefixed service names and GetFeatureById abuse",
+        "priority": "Critical"
+      },
+      {
+        "source": "GeoServer data directory",
+        "description": "Stored queries, security configuration, uploaded files",
+        "priority": "Critical"
+      },
+      {
+        "source": "GeoServer application and security logs",
+        "description": "WFS errors, admin logins, user and service changes",
+        "priority": "High"
+      },
+      {
+        "source": "Network egress logs",
+        "description": "Outbound HTTP/HTTPS requests started by the GeoServer host",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "service value containing '/' (for example x/WFS)",
+        "description": "Attempted service security bypass; check query strings and XML service attributes",
+        "log_field": "service contains '/'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "GetFeatureById requests carrying XInclude or XML markup in ID",
+        "description": "Attempted file read or SSRF; may be encoded",
+        "log_field": "request contains 'GetFeatureById' and 'XInclude' or 'xi:include'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unknown stored queries",
+        "description": "Check wfs/query and workspaces/*/wfs/query. Probes reportedly create and invoke stored queries and may delete them afterwards",
+        "log_field": "file path in data directory",
+        "severity": "High"
+      },
+      {
+        "indicator": "'Illegal property name' or 'Could not find feature with specified id' errors with unexpected content",
+        "description": "Error responses tied to the injection path in the advisory and a public scanner template",
+        "log_field": "response or exception text",
+        "severity": "Medium"
+      },
+      {
+        "indicator": "Unexplained admin logins, JDBC user/role services or uploaded database files",
+        "description": "Possible later chain stages",
+        "log_field": "security and REST API activity",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Upgrade GeoServer",
+      "description": "Install 3.0.2, 2.28.6 or 2.27.7 and confirm GeoTools versions. Check the version under About GeoServer > Build Information.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Apply interim mitigations",
+      "description": "At a proxy, block service parameters containing '/' in query strings and XML. Restrict or disable anonymous WFS, or disable WFS. Remove rememberme from the web filter chain. One source reports that the 2.28.6 and 2.27.7 release notes do not list the related CVE-2026-129245 fix although the advisory does, so apply the remember-me mitigation on those versions too.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Assess for compromise",
+      "description": "Review stored queries, logs, administrator accounts and JDBC services.",
+      "command": "find \"$GEOSERVER_DATA_DIR\" -path '*wfs/query/*' -type f -ls"
+    },
+    {
+      "priority": 4,
+      "action": "Rotate credentials",
+      "description": "Change administrator passwords and rotate database and other secrets readable by GeoServer. Clusters need a shared GEOSERVER_REMEMBERME_KEY after upgrading.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Reduce exposure",
+      "description": "Keep administration behind a VPN or identity-aware proxy, run with low privilege and filter outbound traffic.",
+      "command": null
+    }
+  ]
+}

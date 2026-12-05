@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-05T07:33:13.970Z",
+  "lastUpdated": "2026-12-05T08:24:05.784Z",
   "date": "2026-12-05",
   "stats": {
-    "total": 141,
-    "critical": 107,
-    "high": 34,
+    "total": 145,
+    "critical": 109,
+    "high": 36,
     "medium": 0,
     "low": 0,
-    "cisaKev": 64,
+    "cisaKev": 67,
     "activeExploits": 15,
-    "totalSources": 1840
+    "totalSources": 1905
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,87 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-05-001",
+  "featuredBriefing": "TB-2026-12-05-007",
   "briefings": [
+    {
+      "id": "TB-2026-12-05-008",
+      "title": "Woolworths Australia Customer Database Breach: Names, Birth Dates, Contact Details and Everyday Rewards Numbers Accessed From a Database of About 14 Million Records",
+      "severity": "High",
+      "date": "2026-12-05",
+      "cves": [],
+      "tags": [
+        "hot-topic",
+        "data-breach",
+        "woolworths",
+        "australia",
+        "retail",
+        "phishing"
+      ],
+      "sourcesCount": 18,
+      "excerpt": "Woolworths says cyber criminals gained access to a customer database holding about 14 million Australian member and customer records. 14 million is the size of the database, not a confirmed number of ..."
+    },
+    {
+      "id": "TB-2026-12-05-007",
+      "title": "Mitel MiCollab AWV: Five Unauthenticated Flaws (CVE-2026-133323, CVSS 10.0, CISA KEV) Exploited Before Patch to Reach Active Directory — Patch, Hunt, and Note a Newer Unpatched Mitel Warning",
+      "severity": "Critical",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-133323",
+        "CVE-2026-133303",
+        "CVE-2026-133275",
+        "CVE-2026-133324",
+        "CVE-2026-133311"
+      ],
+      "tags": [
+        "mitel",
+        "micollab",
+        "rce",
+        "cisa-kev",
+        "actively-exploited",
+        "zero-day"
+      ],
+      "sourcesCount": 13,
+      "excerpt": "Mitel fixed five security flaws in the conferencing (Audio, Web and Video) part of MiCollab, its business phone and collaboration server. None requires a login. The worst, CVE-2026-133323, is a blind ..."
+    },
+    {
+      "id": "TB-2026-12-05-006",
+      "title": "GeoServer CVE-2026-129243 and CVE-2026-120705 (CISA KEV): Service Security Bypass and Unauthenticated XML Injection/XXE Under Attack — Upgrade to 3.0.2, 2.28.6 or 2.27.7",
+      "severity": "High",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-129243",
+        "CVE-2026-120705"
+      ],
+      "tags": [
+        "geoserver",
+        "cisa-kev",
+        "actively-exploited",
+        "xxe",
+        "auth-bypass",
+        "ssrf"
+      ],
+      "sourcesCount": 18,
+      "excerpt": "Two flaws in GeoServer, an open-source map and geospatial data server, are being targeted. CVE-2026-129243 lets anonymous users get past service security rules by writing a service name with a prefix,..."
+    },
+    {
+      "id": "TB-2026-12-05-005",
+      "title": "Rejetto HTTP File Server CVE-2026-61500 (CISA KEV): Weak Random Numbers Let Attackers Forge Admin Sessions and Run Code — Upgrade HFS to 3.2.1 or Later and Check for Compromise",
+      "severity": "Critical",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-61500"
+      ],
+      "tags": [
+        "rejetto-hfs",
+        "rce",
+        "auth-bypass",
+        "cisa-kev",
+        "actively-exploited",
+        "session-forgery"
+      ],
+      "sourcesCount": 16,
+      "excerpt": "Rejetto HTTP File Server, a tool for sharing files through a web page, protected its login sessions with a secret made from a predictable random number generator, and it also showed visitors other num..."
+    },
     {
       "id": "TB-2026-12-05-001",
       "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",

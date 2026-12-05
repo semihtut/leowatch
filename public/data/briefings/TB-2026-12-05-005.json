@@ -1,0 +1,319 @@
+{
+  "briefing_id": "TB-2026-12-05-005",
+  "title": "Rejetto HTTP File Server CVE-2026-61500 (CISA KEV): Weak Random Numbers Let Attackers Forge Admin Sessions and Run Code — Upgrade HFS to 3.2.1 or Later and Check for Compromise",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.8,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-12-03"
+  },
+  "cves": [
+    "CVE-2026-61500"
+  ],
+  "tags": [
+    "rejetto-hfs",
+    "rce",
+    "auth-bypass",
+    "cisa-kev",
+    "actively-exploited",
+    "session-forgery",
+    "file-server"
+  ],
+  "affected_products": [
+    "Rejetto HTTP File Server (HFS) 3.0.0 through 3.2.0 (fixed in 3.2.1)"
+  ],
+  "sources_analyzed": 16,
+  "sources": [
+    {
+      "name": "CISA: Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "date": "2026-11-30",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org record for CVE-2026-61500",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61500",
+      "date": "2026-07-13",
+      "type": "Government"
+    },
+    {
+      "name": "Rejetto HFS v3.2.1 release notes",
+      "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+      "date": "2026-07-13",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "VulnCheck: HFS session forgery via predictable signing key",
+      "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key",
+      "date": "2026-07-13",
+      "type": "Research"
+    },
+    {
+      "name": "GitHub Advisory Database GHSA-xxrm-3f86-v97j",
+      "url": "https://github.com/advisories/GHSA-xxrm-3f86-v97j",
+      "date": "2026-07-13",
+      "type": "Research"
+    },
+    {
+      "name": "Horizon3.ai: Anthropic Mythos Rejetto HFS RCE",
+      "url": "https://horizon3.ai/attack-research/disclosures/anthropic-mythos-rejetto-hfs-rce/",
+      "date": "2026-09-30",
+      "type": "Research"
+    },
+    {
+      "name": "GreyNoise: Check Point Security Management Server intrusion campaign",
+      "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+      "date": "2026-11-23",
+      "type": "Research"
+    },
+    {
+      "name": "Cloud Security Alliance: GT13 research note",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gt13-ai-driven-checkpoint-management-compr/",
+      "date": "2026-11-25",
+      "type": "Research"
+    },
+    {
+      "name": "Ostorlab: Rejetto HFS session forgery to RCE",
+      "url": "https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html",
+      "date": "2026-12-01",
+      "type": "Research"
+    },
+    {
+      "name": "Sherlock Forensics: Investigating HFS after a forged admin login",
+      "url": "https://www.sherlockforensics.com/blog/cve-2026-61500-rejetto-hfs-forged-admin-session-forensics.html",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "HOL Guard: Rejetto HFS session forgery record",
+      "url": "https://hol.org/guard/security/campaigns/cve-2026-61500-rejetto-hfs-session-forgery-cisa-kev",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "Security Affairs: Mythos found a bug in Rejetto HFS, attackers are exploiting it",
+      "url": "https://securityaffairs.com/200444/ai/anthropic-mythos-found-a-bug-in-rejetto-hfs-attackers-are-now-exploiting-it.html",
+      "date": "2026-10-05",
+      "type": "News"
+    },
+    {
+      "name": "TechTimes: HFS flaw exploited within one day",
+      "url": "https://www.techtimes.com/articles/328531/20261005/cve-2026-61500-anthropic-mythos-finds-rejetto-hfs-flaw-exploited-within-one-day.htm",
+      "date": "2026-10-05",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: Check Point management servers hit in global campaign",
+      "url": "https://www.csoonline.com/article/4253068/check-point-security-management-servers-hit-in-global-cyberattack-campaign.html",
+      "date": "2026-11-25",
+      "type": "News"
+    },
+    {
+      "name": "Security Affairs: CISA adds Rejetto HFS and TYPO3 flaws to KEV",
+      "url": "https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+      "date": "2026-12-01",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-07-10",
+      "event": "CVE-2026-61500 is reserved"
+    },
+    {
+      "date": "2026-07-13",
+      "event": "Rejetto releases HFS 3.2.1 with the fix; VulnCheck publishes the CVE record and advisory"
+    },
+    {
+      "date": "2026-09-30",
+      "event": "Horizon3.ai publishes its technical analysis (byline date; TechTimes reports October 1)"
+    },
+    {
+      "date": "2026-10-02",
+      "event": "GreyNoise observes the GT13 actor exploiting an HFS server; VulnCheck also reports detecting exploitation"
+    },
+    {
+      "date": "2026-10-05",
+      "event": "GT13 uses HFS command hooks to add an SSH key to root's authorized_keys"
+    },
+    {
+      "date": "2026-10-19",
+      "event": "GT13 tries to download malware through the server_code feature; the download fails and the actor moves to SSH"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "GreyNoise publishes its GT13 campaign report"
+    },
+    {
+      "date": "2026-11-30",
+      "event": "CISA adds CVE-2026-61500 to the Known Exploited Vulnerabilities catalog"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "CISA federal remediation deadline (now passed)"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Rejetto HTTP File Server, a tool for sharing files through a web page, protected its login sessions with a secret made from a predictable random number generator, and it also showed visitors other numbers from the same generator. An attacker with no account can work out the secret, pose as the administrator and run code on the server. A fix has been available since July 13, 2026, attacks have been observed since early October, and CISA lists the flaw as actively exploited.",
+    "who_is_affected": "Anyone running HFS 3.0.0 through 3.2.0, especially if it is reachable from the internet. Sources say the weak key is used when the COOKIE_SIGN_KEYS setting is not set. The official Docker image runs HFS as root according to Ostorlab, which raises the impact.",
+    "what_attackers_do": "Step 1: Find an HFS server and confirm that an administrator account name exists. Step 2: Send a series of login requests (about 12 in the published research) and collect the random values returned in session cookies. Step 3: Reconstruct the random number generator and recover the key used to sign cookies. Step 4: Forge an administrator session cookie, which needs no password. Step 5: Use the server_code feature or command hooks to run code, then add persistence such as an SSH key.",
+    "what_you_should_do": [
+      "Take affected servers off the internet or restrict them to trusted networks right away",
+      "Preserve logs, configuration and a memory or disk image before upgrading if the server was exposed",
+      "Upgrade to HFS 3.2.1 or later (check the Rejetto release page for the current version)",
+      "Check for compromise: server_code, plugins, admin accounts, SSH keys and unexpected tools",
+      "Rotate administrator passwords and any credentials the HFS process could read"
+    ],
+    "why_this_is_serious": "No password or user action is needed and a successful attack gives control of the server. In one case GreyNoise documented, the actor turned a compromised HFS server into a relay for a campaign against Check Point Security Management Servers. GreyNoise says the actor already had access to those Check Point servers beforehand, so HFS was not the way into them. Upgrading does not remove anything an attacker already planted. CISA lists ransomware use as unknown. Source notes: the score is 9.8 under CVSS 3.1 and 9.3 under CVSS 4.0 (VulnCheck). VulnCheck's early reporting, as relayed by news outlets, described a single China-based source probing servers in the US and Japan, while GreyNoise observed GT13 using VPN addresses; these may be separate activity, and no confirmed attribution exists."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Exploitation of the internet-facing HFS login flow (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1606.001",
+        "technique_name": "Forge Web Credentials: Web Cookies",
+        "description": "A signed administrator cookie is forged with the recovered key (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059.007",
+        "technique_name": "Command and Scripting Interpreter: JavaScript",
+        "description": "server_code runs JavaScript inside the HFS Node.js process (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1098.004",
+        "technique_name": "Account Manipulation: SSH Authorized Keys",
+        "description": "GreyNoise saw an SSH key appended to root's authorized_keys (analyst mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1090",
+        "technique_name": "Proxy",
+        "description": "The compromised HFS host was used as a relay with tools including Chisel (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Look for bursts of login first steps with no completed login, followed by administrator actions, then check the host itself. HFS does not log the leaked sid value, so a failed attempt may leave only repeated requests, and a clean log does not rule out compromise. The hunting ideas come from third-party researchers; test them before relying on them.",
+    "log_sources": [
+      {
+        "source": "HFS access logs (logs/access.log and rotated zip files)",
+        "description": "Login requests and administrator API calls",
+        "priority": "Critical"
+      },
+      {
+        "source": "HFS configuration and plugins folder",
+        "description": "server_code, administrator accounts, logging settings and installed plugins",
+        "priority": "Critical"
+      },
+      {
+        "source": "Operating system logs and files",
+        "description": "SSH keys, new accounts, scheduled tasks, services, processes and outbound connections",
+        "priority": "High"
+      },
+      {
+        "source": "Reverse proxy and firewall logs",
+        "description": "Independent record of client addresses and request bursts",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Bursts of POST /~/api/loginSrp1 from one address",
+        "description": "Possible harvesting of random values. One researcher suggests an untested starting threshold of about 8 requests in 5 minutes.",
+        "log_field": "path='/~/api/loginSrp1'",
+        "severity": "High"
+      },
+      {
+        "indicator": "Admin API calls without a completed login from the same address",
+        "description": "Possible forged cookie. The cookie GreyNoise saw also allowed use from any IP address, so the calls may come from a different address than the harvesting.",
+        "log_field": "path in ('/~/api/set_config','/~/api/set_config_text','/~/api/set_custom_html') without prior '/~/api/loginSrp2'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unexpected server_code, plugins or administrator accounts",
+        "description": "Code execution or persistence through HFS",
+        "log_field": "config.yaml: server_code, admin: true; plugins/",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "User agent 'Mozilla/5.0 (X11; Linux x86_64) research' or 'Mozilla/5.0 research'",
+        "description": "Used by GT13 during HFS activity (GreyNoise). HFS records user agents only if log_ua is enabled, which is off by default.",
+        "log_field": "user_agent",
+        "severity": "High"
+      },
+      {
+        "indicator": "Unknown SSH keys, /root/exfil/, Chisel or Nmap on the HFS host",
+        "description": "Post-compromise artifacts reported from the GT13 relay",
+        "log_field": "/root/.ssh/authorized_keys, /root/exfil/",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Connections to newpayapp.com subdomains such as data-zt.newpayapp.com",
+        "description": "GT13 infrastructure; data-zt was the target of the failed malware download",
+        "log_field": "dns_query endswith 'newpayapp.com'",
+        "severity": "High"
+      },
+      {
+        "indicator": "Requests from the listed addresses around the reported dates",
+        "description": "45.92.229.10 and 45.92.229.9 (October 2-3) and 45.130.83.46 (October 19) come from GreyNoise; 173.239.211.248 appears in GreyNoise and TechTimes; 173.239.211.249 is from TechTimes. These are VPN or proxy exits that may carry unrelated traffic, so they are not proof alone and their absence does not clear a server.",
+        "log_field": "client_ip",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": [
+      "45.92.229.10",
+      "45.92.229.9",
+      "45.130.83.46",
+      "173.239.211.248",
+      "173.239.211.249"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Restrict exposure",
+      "description": "Find all HFS 3.0.0-3.2.0 instances and remove internet access. CISA's required action is to apply vendor mitigations and BOD 26-04 guidance, or stop using the product if mitigations are unavailable.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Preserve evidence",
+      "description": "Copy the HFS working directory and logs and capture memory and process list before restarting. CISA flags this entry for forensic triage.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Upgrade HFS",
+      "description": "Install 3.2.1 or later. The restart ends forged sessions but does not remove planted code or host changes.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Hunt for compromise",
+      "description": "Review logs, config.yaml, plugins, SSH keys and processes. Rebuild the host if compromise is found.",
+      "command": "grep -h 'loginSrp1' logs/access.log | awk '{print $1}' | sort | uniq -c | sort -rn"
+    },
+    {
+      "priority": 5,
+      "action": "Rotate credentials",
+      "description": "Change HFS administrator passwords and any secrets readable by the HFS process.",
+      "command": null
+    }
+  ]
+}

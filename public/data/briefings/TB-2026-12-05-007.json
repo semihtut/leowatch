@@ -1,0 +1,339 @@
+{
+  "briefing_id": "TB-2026-12-05-007",
+  "title": "Mitel MiCollab AWV: Five Unauthenticated Flaws (CVE-2026-133323, CVSS 10.0, CISA KEV) Exploited Before Patch to Reach Active Directory — Patch, Hunt, and Note a Newer Unpatched Mitel Warning",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 10,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-11-28"
+  },
+  "cves": [
+    "CVE-2026-133323",
+    "CVE-2026-133303",
+    "CVE-2026-133275",
+    "CVE-2026-133324",
+    "CVE-2026-133311"
+  ],
+  "tags": [
+    "mitel",
+    "micollab",
+    "rce",
+    "cisa-kev",
+    "actively-exploited",
+    "zero-day",
+    "data-theft",
+    "active-directory",
+    "voip"
+  ],
+  "affected_products": [
+    "Mitel MiCollab 10.3 (10.3.0.18) and earlier - Audio, Web and Video Conferencing (AWV) component"
+  ],
+  "sources_analyzed": 13,
+  "sources": [
+    {
+      "name": "Mitel Product Security Advisory MISA-2026-0012 (MiCollab Multiple Vulnerabilities)",
+      "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
+      "date": "2026-11-24",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Mitel Security Advisories index (lists MISA-2026-0012 and MISA-2026-0015)",
+      "url": "https://www.mitel.com/support/security-advisories",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA: Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434222d",
+      "date": "2026-11-25",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-11-25",
+      "type": "Government"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security: Mitel security advisory AV26-1184",
+      "url": "https://cyber.gc.ca/fr/alertes-avis/bulletin-securite-mitel-av26-1184",
+      "date": "2026-11-25",
+      "type": "Government"
+    },
+    {
+      "name": "MS-ISAC Advisory 2026-139: Multiple Vulnerabilities in Mitel MiCollab",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-could-allow-for-arbitrary-code-execution_2026-139",
+      "date": "2026-11-20",
+      "type": "Government"
+    },
+    {
+      "name": "Accenture APEX Labs: MiCollab exploitation (MISA-2026-0012)",
+      "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
+      "date": "2026-11-25",
+      "type": "Research"
+    },
+    {
+      "name": "Field Effect: Active exploitation of Mitel MiCollab AWV vulnerabilities",
+      "url": "https://fieldeffect.com/blog/active-exploitation-micollab",
+      "date": "2026-12-01",
+      "type": "Research"
+    },
+    {
+      "name": "SecurityWeek: Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
+      "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
+      "date": "2026-11-26",
+      "type": "News"
+    },
+    {
+      "name": "BreachNews: Mitel MiCollab Zero-Days Exploited in Data Theft Attacks",
+      "url": "https://breachnews.com/cyber-attacks/mitel-micollab-zero-days-exploited-data-theft/",
+      "date": "2026-11-26",
+      "type": "News"
+    },
+    {
+      "name": "eSecurity Planet: CISA Warns of 5 Exploited Mitel MiCollab Flaws, Including 10.0 Bug",
+      "url": "https://www.esecurityplanet.com/vulnerabilities/news-cisa-mitel-micollab-vulnerabilities/",
+      "date": "2026-11-25",
+      "type": "News"
+    },
+    {
+      "name": "SecurityOnline: Mitel MiCollab and MiVB SVI Zero-Day Exploited in the Wild",
+      "url": "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "HOL: Attackers are exploiting Mitel MiCollab again, and this time there is no patch",
+      "url": "https://hol.org/blog/mitel-micollab-zero-day-misa-2026-0015",
+      "date": "2026-12-03",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-09",
+      "event": "A second victim's MiCollab server (older 10.0-series release) begins a persistent HTTPS connection to the attacker's server. Accenture could not determine which flaw was used to compromise it."
+    },
+    {
+      "date": "2026-11-15",
+      "event": "Web shell activity at the confirmed victim, before Mitel's advisory and patch."
+    },
+    {
+      "date": "2026-11-16",
+      "event": "Mitel publishes MISA-2026-0012 and a patch for the AWV flaws."
+    },
+    {
+      "date": "2026-11-19",
+      "event": "Canadian Centre for Cyber Security issues AV26-1184."
+    },
+    {
+      "date": "2026-11-20",
+      "event": "MS-ISAC issues advisory 2026-139, stating there were no reports of exploitation at that time."
+    },
+    {
+      "date": "2026-11-24",
+      "event": "Mitel updates MISA-2026-0012 (revision 2.0) with CVE identifiers."
+    },
+    {
+      "date": "2026-11-25",
+      "event": "CISA adds all five CVEs to the KEV catalog; Accenture APEX Labs publishes its incident findings."
+    },
+    {
+      "date": "2026-11-28",
+      "event": "CISA remediation deadline for CVE-2026-133323, -133303, -133275 and -133324 (passed)."
+    },
+    {
+      "date": "2026-12-02",
+      "event": "Mitel publishes a separate critical advisory, MISA-2026-0015, reporting active exploitation of MiCollab and MiVB SVI flaws with no CVE IDs and no patch."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "CISA remediation deadline for CVE-2026-133311."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Mitel fixed five security flaws in the conferencing (Audio, Web and Video) part of MiCollab, its business phone and collaboration server. None requires a login. The worst, CVE-2026-133323, is a blind command injection rated 10.0 by Mitel; CVE-2026-133303 is an XML injection rated 9.0 that can lead to command execution using pre-staged content. The other three are medium severity: file upload (CVE-2026-133275, 5.3), authentication bypass (CVE-2026-133324, 5.3) and unauthorized access to sensitive information (CVE-2026-133311, 5.9). CISA added all five to its Known Exploited Vulnerabilities catalog on November 25. Accenture APEX Labs reports that attackers used the flaws before the patch existed and went on to steal data. IMPORTANT: on December 2 Mitel issued a second, separate advisory (MISA-2026-0015) about actively exploited MiCollab flaws that have no CVE and no patch yet; it lists 10.3.0.18 and earlier as affected, so the November patch alone should not be treated as full protection.",
+    "who_is_affected": "Organizations running MiCollab 10.3 (10.3.0.18) or earlier, especially where the AWV component is reachable from the internet, including through a reverse proxy or MiVoice Border Gateway web proxy. Because MiCollab can store directory (LDAP connector) credentials, a compromise can extend to Active Directory.",
+    "what_attackers_do": "Step 1: The attacker checks the MiCollab version on an exposed server. Step 2: About one minute later, bypasses authentication in AWV and then uploads files. Step 3: Runs commands through a web shell about 12 minutes after the first request and gains root within about 30 minutes. Step 4: Uses the stored LDAP connector credentials to sign in to a domain controller at about 32 minutes, then performs Kerberoasting and collects credentials from file shares. Step 5: Reaches backup and database servers about 20 hours later, dumps databases and sends data out over many short HTTPS sessions, while filtering web shell requests out of local MiCollab logs. (This is one intrusion observed by Accenture; public reporting does not clearly map each step to a specific CVE.)",
+    "what_you_should_do": [
+      "Apply Mitel's patch for 10.3.0.18 (KB000129195) or move to a later fixed release; upgrade older versions to 10.3.0.18 first",
+      "Restrict external access to MiCollab AWV, including paths published through MiVoice Border Gateway or other proxies",
+      "Review Mitel MISA-2026-0015 and apply the hardening in KB000129466 (Mitel warns it affects service)",
+      "Treat internet-exposed servers as possibly compromised: preserve forensic images and hunt before rebuilding",
+      "If compromise is suspected, treat it as an Active Directory incident and reset the LDAP connector and service account credentials",
+      "Federal agencies: the November 28 deadline has passed for four CVEs; CVE-2026-133311 is due December 9. CISA flags CVE-2026-133323 and -133303 for forensic triage under BOD 26-04"
+    ],
+    "why_this_is_serious": "The flaws need no login, were exploited before a patch was available, and in the observed case led from a phone server to a domain controller in about half an hour and then to data theft. Accenture describes the pattern as consistent with data-theft extortion but has not attributed it to a named group, and CISA lists ransomware use as unknown. Accenture also saw the attacker's infrastructure talking to commercial AI services; how they were used could not be determined. Source differences: Mitel's MISA-2026-0012 as reviewed does not itself state that these five flaws were exploited, and MS-ISAC reported no exploitation on November 20, before the KEV listing. SecurityWeek's December 4 update says Mitel confirmed exploitation but links to the newer MISA-2026-0015, so it should not be read as confirmation for these five CVEs. The CVSS score shown (10.0) is Mitel's score for CVE-2026-133323; other databases may score it differently."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Exploitation of unauthenticated AWV flaws on exposed MiCollab servers"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1505.003",
+        "technique_name": "Server Software Component: Web Shell",
+        "description": "shell.asp (shell.jsp also tried) placed under the pictures path"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1068",
+        "technique_name": "Exploitation for Privilege Escalation",
+        "description": "Root obtained on the MiCollab server within about 30 minutes"
+      },
+      {
+        "tactic": "Defense Evasion",
+        "technique_id": "T1070.002",
+        "technique_name": "Indicator Removal: Clear Linux or Mac System Logs",
+        "description": "System logs reset and web shell requests filtered from web, error and admin logs"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.001",
+        "technique_name": "Unsecured Credentials: Credentials In Files",
+        "description": "LDAP connector, database and file share credentials harvested"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1558.003",
+        "technique_name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+        "description": "Service account tickets requested for offline cracking"
+      },
+      {
+        "tactic": "Discovery",
+        "technique_id": "T1087.002",
+        "technique_name": "Account Discovery: Domain Account",
+        "description": "Directory user records exported"
+      },
+      {
+        "tactic": "Lateral Movement",
+        "technique_id": "T1021.002",
+        "technique_name": "Remote Services: SMB/Windows Admin Shares",
+        "description": "Movement to internal servers and file shares"
+      },
+      {
+        "tactic": "Exfiltration",
+        "technique_id": "T1041",
+        "technique_name": "Exfiltration Over C2 Channel",
+        "description": "Archives uploaded to attacker server over HTTPS"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Hunt in reverse proxy, MiVoice Border Gateway, firewall and WAF logs as well as on the server: the attacker altered local MiCollab logs, so clean local logs are not reassuring. Focus on November 2026 onward (the second victim's connection dates from November 9). Indicators below come from Accenture APEX Labs' report on the November intrusions; check the original report for the full and current list. They are not known to apply to the MISA-2026-0015 activity.",
+    "log_sources": [
+      {
+        "source": "Reverse proxy, MiVoice Border Gateway, WAF and firewall logs",
+        "description": "Records requests and outbound connections the attacker could not edit on the MiCollab host",
+        "priority": "Critical"
+      },
+      {
+        "source": "MiCollab host (web, system, file system)",
+        "description": "Web shells, scripts in /tmp, unexpected processes, shrinking logs",
+        "priority": "Critical"
+      },
+      {
+        "source": "Domain controller security and identity logs",
+        "description": "LDAP connector account misuse and Kerberoasting",
+        "priority": "High"
+      },
+      {
+        "source": "DNS and egress network logs",
+        "description": "Connections to attacker infrastructure and tunnel or IP-echo services",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "/pictures/*/shell.asp?c=<command> (also shell.jsp)",
+        "description": "Web shell command execution",
+        "log_field": "url_path",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "POSTs to /awcuser/cgi-bin/ from unfamiliar sources followed by new files under /pictures/",
+        "description": "Likely exploitation and file drop",
+        "log_field": "http_method, url_path",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "204.76.203[.]204, 204.76.203[.]216, 204-76-203-204.sslip[.]io, freeware-peter-desktop-parker.trycloudflare[.]com",
+        "description": "Attacker infrastructure reported by Accenture",
+        "log_field": "dst_ip, dns_query",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "roast*.py, mkccache.py, testcreds*.py, relay.py, relay_one.exp, *_batch_*.tgz in /tmp",
+        "description": "Attacker tooling and staged data",
+        "log_field": "file_path",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "LDAP connector account authenticating to multiple domain controllers, or bursts of RC4 service ticket requests",
+        "description": "Credential abuse and Kerberoasting",
+        "log_field": "account_name, ticket_encryption_type",
+        "severity": "High"
+      },
+      {
+        "indicator": "Persistent or numerous short outbound HTTPS sessions from MiCollab or Border Gateway servers",
+        "description": "Command channel or exfiltration",
+        "log_field": "dst_ip, bytes_out",
+        "severity": "High"
+      },
+      {
+        "indicator": "curl/8.14.1 user agent (weak, supporting signal only)",
+        "description": "Seen in attacker requests; common and not conclusive alone",
+        "log_field": "user_agent",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": [
+      "204.76.203.204",
+      "204.76.203.216"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Remove external access to AWV",
+      "description": "Block internet access to the AWV component, including proxy-published paths. Review MISA-2026-0015, which has no patch yet, and apply KB000129466 hardening after assessing the service impact.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Preserve evidence on exposed servers",
+      "description": "Image MiCollab and Border Gateway servers and retain upstream logs before patching or rebuilding.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Patch the five CVEs",
+      "description": "Upgrade to MiCollab 10.3 (10.3.0.18) if needed and apply the KB000129195 patch, or install a later fixed release. Patching does not remove an existing intrusion.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Hunt for compromise",
+      "description": "Search for web shells, attacker tooling and the listed network indicators. The command is a basic file search written for this briefing, not a vendor tool; web root locations vary and an empty result does not prove the server is clean.",
+      "command": "find / -xdev \\( -name 'shell.asp' -o -name 'shell.jsp' -o -name 'roast*.py' -o -name 'mkccache.py' -o -name '*_batch_*.tgz' \\) -ls"
+    },
+    {
+      "priority": 5,
+      "action": "Rotate credentials and review Active Directory",
+      "description": "If compromise is suspected, reset the LDAP connector, privileged, service, SIP trunk and file share credentials reachable from the server and review authentication on all domain controllers.",
+      "command": null
+    },
+    {
+      "priority": 6,
+      "action": "Block attacker infrastructure",
+      "description": "Block the two reported IP addresses and the sslip.io domain, and search historical logs for them.",
+      "command": null
+    }
+  ]
+}

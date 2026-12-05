@@ -1,0 +1,244 @@
+{
+  "briefing_id": "TB-2026-12-05-008",
+  "title": "Woolworths Australia Customer Database Breach: Names, Birth Dates, Contact Details and Everyday Rewards Numbers Accessed From a Database of About 14 Million Records",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "hot-topic",
+    "data-breach",
+    "woolworths",
+    "australia",
+    "retail",
+    "phishing",
+    "pii"
+  ],
+  "affected_products": [
+    "Woolworths Group customer database (Australia)",
+    "Everyday Rewards members and card numbers",
+    "Everyday Rewards app and website (access restricted)"
+  ],
+  "sources_analyzed": 18,
+  "sources": [
+    {
+      "name": "BleepingComputer: Woolworths discloses data breach affecting up to 14 million Australians",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "ABC News: Woolworths database breached by cyber criminals",
+      "url": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "ABC News: Woolworths warns of scams after data breach",
+      "url": "https://www.abc.net.au/news/2026-12-05/woolworths-warns-of-scam-attacks-after-customers-data-leaked/107465300",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "ABC News live blog: Woolworths boss apologises after hack",
+      "url": "https://www.abc.net.au/news/2026-12-04/asx-markets-business-live-news/107460098",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "RNZ: Woolworths database breached by cyber criminals",
+      "url": "https://www.rnz.co.nz/news/business/3013215/woolworths-database-breached-by-cyber-criminals",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "The Register: Woolworths suspends loyalty program",
+      "url": "https://www.theregister.com/cyber-crime/2026/12/04/woolworths-suspends-loyalty-program-as-14-million-members-pii-compromised/5314540",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Cyber Daily: Woolworths discloses data breach",
+      "url": "https://www.cyberdaily.au/security/14539-woolworths-discloses-data-breach-14-million-australians-potentially-impacted",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "SBS News (AAP): Scam warning after Woolworths hack",
+      "url": "https://www.sbs.com.au/news/article/woolworths-my-rewards-hack-scam/xk1258mn4",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "The Next Web: Hackers accessed a database of 14 million customer records",
+      "url": "https://thenextweb.com/news/woolworths-data-breach-14-million",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Hackread: Woolworths confirms breach of database",
+      "url": "https://hackread.com/woolworths-database-breach-14m-customer-records/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Cybersecurity News: Woolworths data breach",
+      "url": "https://cybersecuritynews.com/woolworths-data-breach/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "CityNews: Woolworths warns customers to brace for scams",
+      "url": "https://citynewsqbn.com.au/2026/woolworths-warns-customers-to-brace-for-scams/",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "Bushletter: Woolworths chief apologises for breach",
+      "url": "https://www.bushletter.com/woolworths-chief-apologises-data-breach-scam-warning/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "MLQ.ai: Woolworths confirms cyber breach",
+      "url": "https://mlq.ai/news/woolworths-confirms-cyber-breach-of-14m-record-australian-customer-database-restricts-everyday-rewards/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Woolworths Group media release: Investigating cyber security incident (seen in search; page not retrievable)",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html",
+      "date": "2026-12-04",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "OAIC: Data breach support and resources (general guidance; date is access date)",
+      "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/data-breaches/data-breach-support-and-resources",
+      "date": "2026-12-05",
+      "type": "Government"
+    },
+    {
+      "name": "OAIC: Respond to a data breach notification (general guidance; date is access date)",
+      "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/data-breaches/respond-to-a-data-breach-notification",
+      "date": "2026-12-05",
+      "type": "Government"
+    },
+    {
+      "name": "Scamwatch: Phishing (general guidance; date is access date)",
+      "url": "https://www.scamwatch.gov.au/protect-yourself/attempts-to-gain-your-personal-information/phishing",
+      "date": "2026-12-05",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-03",
+      "event": "Woolworths detects unusual activity in its systems on Thursday night. The date the intrusion began has not been disclosed."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Woolworths confirms unauthorised access to its customer database in the morning"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Woolworths discloses the incident, takes the database offline, restricts the Everyday Rewards app and website, and reports notifying the Australian Cyber Security Centre and the OAIC"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "CEO Amanda Bardwell apologises, says no ransom demand has been received and warns of targeted phishing"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "Coverage continues with scam warnings; the number of affected people has still not been published"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Woolworths says cyber criminals gained access to a customer database holding about 14 million Australian member and customer records. 14 million is the size of the database, not a confirmed number of victims; the company is still assessing who is affected.",
+    "who_is_affected": "Australian Woolworths customers and Everyday Rewards members. Woolworths says the data accessed includes name, date of birth, address, email, phone number and Everyday Rewards card number. It says payment card data, bank details and passwords are not affected, and New Zealand customers are not affected. Some reports also exclude business customers, transaction histories and identity documents.",
+    "what_attackers_do": "Step 1: Criminals gained unauthorised access to the customer database. The entry method has not been disclosed. Step 2: Customer details were accessed. How many records were viewed or copied is unknown. Step 3 (unconfirmed, anticipated risk): The details could be used in emails, texts or calls that impersonate Woolworths or Everyday Rewards. Step 4 (unconfirmed, inferred): The data could be combined with data from other breaches to make scams or identity fraud more convincing. No such misuse, data sale or leak was reported in the sources reviewed.",
+    "what_you_should_do": [
+      "Treat unexpected messages or calls about Woolworths, Everyday Rewards or this breach as suspicious; do not click links or call numbers they give",
+      "Check any notice through the official Woolworths website that you type in yourself",
+      "Never share passwords, one-time codes or banking details with an unsolicited contact",
+      "If you reused your Everyday Rewards password elsewhere, consider changing it as a precaution (passwords are not reported as affected)",
+      "Report scams to Scamwatch and cybercrime to ReportCyber; IDCARE (1800 595 160) offers identity support"
+    ],
+    "why_this_is_serious": "Names, birth dates, addresses and contact details cannot easily be changed and support targeted phishing and identity fraud. Depending on the final count, experts and media say this could rank among Australia's largest breaches. The attacker, entry method, intrusion duration and volume of data taken are all unknown."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Collection",
+        "technique_id": "T1213.006",
+        "technique_name": "Data from Information Repositories: Databases",
+        "description": "Analyst mapping of the reported unauthorised database access. No technical details have been published, and initial access and exfiltration methods are unknown."
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators of compromise, attacker infrastructure or access method have been published. The items below are general analyst suggestions for scam monitoring and for organisations holding similar customer databases; they are not derived from forensic findings of this incident.",
+    "log_sources": [
+      {
+        "source": "Email security gateway and user phishing reports",
+        "description": "Detect messages impersonating Woolworths or Everyday Rewards",
+        "priority": "High"
+      },
+      {
+        "source": "Database audit logs",
+        "description": "For similar environments: find bulk reads and unusual accounts or source addresses",
+        "priority": "High"
+      },
+      {
+        "source": "Loyalty and customer account authentication logs",
+        "description": "Spot account takeover attempts and unusual points redemption",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Brand impersonation messages",
+        "description": "Unsolicited breach, refund, voucher or points-expiry lures",
+        "log_field": "sender domain, URL and display name referencing Woolworths or Everyday Rewards",
+        "severity": "High"
+      },
+      {
+        "indicator": "Bulk customer table reads",
+        "description": "Generic hunting for large exports, not a known indicator from this breach",
+        "log_field": "rows returned, user, source IP, time of day",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Warn users and staff about targeted phishing",
+      "description": "Expect emails, texts and calls that use real names and card numbers. Correct personal details do not prove a message is genuine.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Verify through official channels only",
+      "description": "Follow updates on the Woolworths website and direct notifications; do not use links in unexpected messages.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Watch accounts and get support",
+      "description": "Monitor rewards, bank and credit activity. Contact IDCARE, Scamwatch or ReportCyber if something looks wrong.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Review your own customer data stores",
+      "description": "Organisations should check database access controls, monitoring for bulk reads and how long personal data is retained.",
+      "command": null
+    }
+  ]
+}
