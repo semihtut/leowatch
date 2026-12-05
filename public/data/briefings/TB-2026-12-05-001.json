@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-001",
   "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
+  "headline": "Azure API Management flaw lets anyone without a login perform admin actions",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {

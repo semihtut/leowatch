@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-15-002",
   "title": "CrackArmor: Nine Critical Confused Deputy Vulnerabilities in AppArmor Linux Security Module Allow Unprivileged Local Users to Escalate to Root — 12.6 Million Enterprise Linux Systems Affected Across Ubuntu, Debian, SUSE, and Kubernetes",
+  "headline": "Nine AppArmor flaws put Ubuntu, Debian and SUSE Linux security at risk",
   "generated_date": "2026-03-15",
   "status": "ACTIVE",
   "severity": {

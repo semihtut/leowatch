@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-20-003",
   "title": "OpenSSL CMS AuthEnvelopedData Critical Stack Buffer Overflow (CVE-2025-15467) Enables Pre-Authentication Remote Code Execution Across All OpenSSL 3.x Deployments, Discovered by AI-Assisted Research Team AISLE",
+  "headline": "OpenSSL flaw could let attackers run code on systems that parse certain messages",
   "generated_date": "2026-02-20",
   "status": "ACTIVE",
   "severity": {

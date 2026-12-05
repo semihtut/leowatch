@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-23-001",
   "title": "CodeBreach: AWS Console Supply Chain Attack via CodeBuild Misconfiguration",
+  "headline": "AWS CodeBuild flaw could have let attackers take over core AWS code repositories",
   "generated_date": "2026-01-23",
   "status": "ACTIVE",
   "severity": {

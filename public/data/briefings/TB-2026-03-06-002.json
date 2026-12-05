@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-06-002",
   "title": "pac4j-jwt CVSS 10.0 Authentication Bypass via Forged Encrypted JWT Tokens: Null Check Bug Allows Attackers with RSA Public Key to Impersonate Any User Including Administrators in Java Enterprise Applications (CVE-2026-29000)",
+  "headline": "pac4j-jwt flaw lets attackers forge login tokens and bypass authentication",
   "generated_date": "2026-03-06",
   "status": "ACTIVE",
   "severity": {

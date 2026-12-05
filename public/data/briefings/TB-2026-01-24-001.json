@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-24-001",
   "title": "ESXi Escape: Chinese APT Exploits VMware Zero-Days for Hypervisor Takeover (CISA KEV)",
+  "headline": "Chinese hackers exploit VMware ESXi flaws to escape virtual machines",
   "generated_date": "2026-01-24",
   "status": "ACTIVE",
   "severity": {

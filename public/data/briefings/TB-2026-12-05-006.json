@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-12-05-006",
   "title": "GeoServer CVE-2026-129243 and CVE-2026-120705 (CISA KEV): Service Security Bypass and Unauthenticated XML Injection/XXE Under Attack — Upgrade to 3.0.2, 2.28.6 or 2.27.7",
+  "headline": "GeoServer map server flaws are being targeted by attackers",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-11-30"

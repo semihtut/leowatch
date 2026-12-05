@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-15-004",
   "title": "Juniper Networks Junos OS Evolved Pre-Authentication Root RCE via Exposed Anomaly Detection REST API on PTX Series Routers: watchTowr Research Confirms Single-Packet Full Device Takeover (CVE-2026-21902)",
+  "headline": "Juniper PTX routers have a built-in diagnostic service that allows root takeover",
   "generated_date": "2026-03-15",
   "status": "ACTIVE",
   "severity": {

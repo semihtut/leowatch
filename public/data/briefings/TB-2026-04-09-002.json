@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-09-002",
   "title": "Adobe Acrobat Reader Zero-Day CVE-2026-27220 (Use-After-Free, CVSS 9.3): EXPMON-Discovered Exploit Bypasses JavaScript Sandbox to Steal Local Files and Fingerprint Systems via Malicious PDFs — Emergency Patch APSB26-26 Released April 8, Patch Immediately",
+  "headline": "Adobe Acrobat Reader zero-day found by the EXPMON detection system",
   "generated_date": "2026-04-09",
   "status": "ACTIVE",
   "severity": {

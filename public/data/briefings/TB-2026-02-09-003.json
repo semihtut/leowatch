@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-09-003",
   "title": "n8n Workflow Automation Sandbox Escape: Third Critical RCE in Three Months Threatens Enterprise AI Systems (CVE-2026-25049)",
+  "headline": "n8n sandbox escape is the third critical code execution flaw in three months",
   "generated_date": "2026-02-09",
   "status": "ACTIVE",
   "severity": {

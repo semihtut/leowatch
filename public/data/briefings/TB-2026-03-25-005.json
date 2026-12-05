@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-25-005",
   "title": "TeamPCP Supply Chain Campaign Compromises Trivy Security Scanner, LiteLLM PyPI Package and 141 npm Packages: Cascading Attack Steals Cloud Credentials from 1,000+ Environments via CanisterWorm Blockchain C2",
+  "headline": "TeamPCP hackers compromise Trivy, LiteLLM and more in a chain of attacks",
   "generated_date": "2026-03-25",
   "status": "ACTIVE",
   "severity": {

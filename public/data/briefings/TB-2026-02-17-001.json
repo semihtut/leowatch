@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-02-17-001",
   "title": "Apple dyld Zero-Day Memory Corruption: Extremely Sophisticated Targeted Attacks Exploit CVE-2026-20700 Across All Apple Platforms (CISA KEV)",
+  "headline": "Apple devices hit by targeted attacks using a flaw in a core system component",
   "generated_date": "2026-02-17",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-05"
@@ -36,7 +37,7 @@
     "Apple visionOS before 26.3",
     "Apple Safari before 26.3"
   ],
-  "sources_analyzed": 12,
+  "sources_analyzed": 13,
   "sources": [
     {
       "name": "The Hacker News - Apple Fixes Exploited Zero-Day",
@@ -109,6 +110,12 @@
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-20700",
       "date": "2026-02-12",
       "type": "Government"
+    },
+    {
+      "name": "Apple: About the security content of iOS 26.3 and iPadOS 26.3 (CVE-2026-20700)",
+      "url": "https://support.apple.com/en-us/126346",
+      "date": "2026-02-11",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

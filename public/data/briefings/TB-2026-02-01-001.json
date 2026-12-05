@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-01-001",
   "title": "Ivanti EPMM Critical Zero-Day RCE Chain: Unauthenticated Command Injection with Public PoC and Active Webshell Deployment (CISA KEV)",
+  "headline": "Ivanti mobile management flaws let attackers run code and are exploited",
   "generated_date": "2026-02-01",
   "status": "ACTIVE",
   "severity": {
@@ -30,7 +31,7 @@
     "Ivanti EPMM 12.6.1.0 and below",
     "Ivanti EPMM 12.5.1.0 and below"
   ],
-  "sources_analyzed": 12,
+  "sources_analyzed": 13,
   "sources": [
     {
       "name": "BleepingComputer - Ivanti EPMM Zero-Day Attacks",
@@ -103,6 +104,12 @@
       "url": "https://socradar.io/blog/cve-2026-1281-1340-ivanti-epmm-0day-rce/",
       "date": "2026-01-30",
       "type": "Research"
+    },
+    {
+      "name": "Ivanti: Security Advisory Ivanti Endpoint Manager Mobile (EPMM) (CVE-2026-1281 & CVE-2026-1340)",
+      "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Endpoint-Manager-Mobile-EPMM-CVE-2026-1281-CVE-2026-1340?language=en_US",
+      "date": "2026-01-29",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

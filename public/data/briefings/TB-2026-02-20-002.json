@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-20-002",
   "title": "Grandstream GXP1600 Series VoIP Phones Critical Unauthenticated Stack Buffer Overflow (CVE-2026-2329) Enables Remote Code Execution as Root, Silent Eavesdropping via SIP Proxy Hijacking, and Full Network Compromise",
+  "headline": "Grandstream GXP1600 phones have a flaw that lets attackers take control",
   "generated_date": "2026-02-20",
   "status": "ACTIVE",
   "severity": {

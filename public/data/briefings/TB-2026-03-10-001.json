@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-10-001",
   "title": "SolarWinds Web Help Desk Third-Generation Deserialization RCE Actively Exploited: CISA KEV Mandates Federal Remediation by March 23 (CVE-2025-26399)",
+  "headline": "SolarWinds Web Help Desk flaw lets attackers run code and is exploited again",
   "generated_date": "2026-03-10",
   "status": "ACTIVE",
   "severity": {
@@ -24,7 +25,7 @@
   "affected_products": [
     "SolarWinds Web Help Desk 12.8.7 and all prior versions"
   ],
-  "sources_analyzed": 11,
+  "sources_analyzed": 12,
   "sources": [
     {
       "name": "Huntress - Active Exploitation of SolarWinds Web Help Desk CVE-2025-26399",
@@ -91,6 +92,12 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/02/06/active-exploitation-solarwinds-web-help-desk/",
       "date": "2026-02-06",
       "type": "Research"
+    },
+    {
+      "name": "SolarWinds: WHD 12.8.7 Hotfix 1 release notes (CVE-2025-26399)",
+      "url": "https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_12-8-7-hotfix-1_release_notes.htm",
+      "date": "2025-09-23",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

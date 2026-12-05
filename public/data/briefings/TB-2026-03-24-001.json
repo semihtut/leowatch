@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-24-001",
   "title": "Critical Langflow AI Platform Flaw CVE-2026-33017 Exploited Within 20 Hours of Disclosure: Unauthenticated RCE via exec() Compromises AI Pipelines and Connected Databases Across Exposed Instances",
+  "headline": "Langflow AI platform flaw was exploited within 20 hours of disclosure",
   "generated_date": "2026-03-24",
   "status": "ACTIVE",
   "severity": {
@@ -26,7 +27,7 @@
     "Langflow open-source AI agent and RAG pipeline platform versions up to and including 1.8.1",
     "Any cloud or self-hosted deployment exposing the Langflow API to the internet"
   ],
-  "sources_analyzed": 12,
+  "sources_analyzed": 6,
   "sources": [
     {
       "name": "The Hacker News: Critical Langflow Flaw CVE-2026-33017 Triggers Attacks within 20 Hours of Disclosure",
@@ -57,6 +58,12 @@
       "url": "https://dailycve.com/langflow-code-injection-rce-cve-2026-33017-critical/",
       "date": "2026-03-20",
       "type": "Research"
+    },
+    {
+      "name": "Langflow (GitHub Security Advisory GHSA-vwmf-pq79-vjvx): Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
+      "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx",
+      "date": "2026-03-16",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

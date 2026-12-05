@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-01-22-015",
   "title": "MongoBleed: MongoDB Memory Leak Under Active Exploitation (CISA KEV)",
+  "headline": "MongoDB memory leak lets attackers steal data and is under attack",
   "generated_date": "2026-01-22",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.7,
     "cisa_kev": true,
     "cisa_deadline": "2026-01-19"

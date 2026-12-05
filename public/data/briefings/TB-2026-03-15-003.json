@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-15-003",
   "title": "Cisco Catalyst SD-WAN Authentication Bypass Actively Exploited Since 2023 by UAT-8616: CISA Emergency Directive 26-03 Orders Immediate Federal Patching of CVSS 10.0 Flaw Granting Full Network Fabric Control (CVE-2026-20127)",
+  "headline": "Cisco SD-WAN login bypass has been exploited by UAT-8616 since 2023",
   "generated_date": "2026-03-15",
   "status": "ACTIVE",
   "severity": {

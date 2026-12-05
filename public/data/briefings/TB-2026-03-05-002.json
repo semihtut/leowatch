@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-05-002",
   "title": "Gradio AI/ML Framework Unauthenticated Hugging Face Token Theft via Flawed OAuth Mocked Flow — Hardcoded Session Signing Key Exposes HF_TOKEN to Any Network Attacker Across 470,000+ Deployed Applications (CVE-2026-27167, CVSS 8.1)",
+  "headline": "Gradio flaw lets attackers steal Hugging Face access tokens",
   "generated_date": "2026-03-05",
   "status": "ACTIVE",
   "severity": {

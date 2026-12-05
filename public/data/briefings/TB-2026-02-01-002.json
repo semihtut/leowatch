@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-01-002",
   "title": "WordPress Modular DS Plugin CVSS 10.0 Unauthenticated Admin Takeover: 40,000+ Sites Under Active Attack with Public PoC",
+  "headline": "WordPress Modular DS plugin flaw gives attackers admin access and is exploited",
   "generated_date": "2026-02-01",
   "status": "ACTIVE",
   "severity": {
@@ -26,7 +27,7 @@
     "WordPress Modular DS plugin versions 2.5.1 and earlier (CVE-2026-23550)",
     "WordPress Modular DS plugin versions prior to 2.6.0 (CVE-2026-23800)"
   ],
-  "sources_analyzed": 10,
+  "sources_analyzed": 11,
   "sources": [
     {
       "name": "The Hacker News - WordPress Modular DS Plugin Flaw",
@@ -87,6 +88,12 @@
       "url": "https://github.com/TheTorjanCaptain/CVE-2026-23550-PoC",
       "date": "2026-01-20",
       "type": "Research"
+    },
+    {
+      "name": "Modular DS: Modular DS Security Releases: Modular Connector 2.6.0 and 2.5.2 (CVE-2026-23550)",
+      "url": "https://help.modulards.com/en/article/modular-ds-security-releases-modular-connector-260-and-252-bqo9w3/",
+      "date": "2026-01-14",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

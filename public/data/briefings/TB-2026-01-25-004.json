@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-01-25-004",
   "title": "Versa Concerto SD-WAN Authentication Bypass - Active Exploitation (CISA KEV)",
+  "headline": "Versa Concerto SD-WAN login bypass is being exploited by attackers",
   "generated_date": "2026-01-25",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.6,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-12"

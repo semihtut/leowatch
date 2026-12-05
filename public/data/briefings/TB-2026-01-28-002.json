@@ -1,11 +1,12 @@
 {
   "briefing_id": "TB-2026-01-28-002",
   "title": "HPE OneView CVSS 10.0 RCE: RondoDox Botnet Launches 40,000+ Attack Campaign (CISA KEV)",
+  "headline": "HPE OneView flaw is hit by the RondoDox botnet in a large attack campaign",
   "generated_date": "2026-01-28",
   "status": "ACTIVE",
   "severity": {
     "level": "Critical",
-    "cvss": 10.0,
+    "cvss": 10,
     "cisa_kev": true,
     "cisa_deadline": "2026-01-28"
   },

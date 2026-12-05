@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-13-006",
   "title": "Microsoft .NET Base64Url Out-of-Bounds Read Zero-Day Allows Unauthenticated Remote Denial of Service Against All .NET 9 and 10 Applications: March 2026 Patch Tuesday (CVE-2026-26127)",
+  "headline": "Microsoft .NET flaw lets remote attackers crash applications",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {

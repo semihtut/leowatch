@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-004",
   "title": "JetBrains TeamCity On-Premises Agent Authentication Bypass CVE-2026-136858 (CVSS 9.1): Attackers Can Impersonate Build Agents to Access Build Secrets — Exploitation Attempts Seen One Day After Disclosure",
+  "headline": "TeamCity flaw lets attackers impersonate build agents",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {
@@ -24,7 +25,7 @@
     "JetBrains TeamCity On-Premises before 2026.1.7",
     "JetBrains TeamCity On-Premises 2026.2.x before 2026.2.3"
   ],
-  "sources_analyzed": 15,
+  "sources_analyzed": 16,
   "sources": [
     {
       "name": "CVE.org record, JetBrains as CNA with CISA ADP data",
@@ -115,6 +116,12 @@
       "url": "https://windowsforum.com/news/teamcity-cve-2026-136858-authentication-bypass-probed-within-24-hours-patch-and-check-logs.455378/",
       "date": "2026-12-04",
       "type": "News"
+    },
+    {
+      "name": "JetBrains: Critical Security Issue Affecting TeamCity On-Premises (CVE-2026-136858)",
+      "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

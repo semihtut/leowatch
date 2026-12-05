@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-06-002",
   "title": "Grafana Critical RCE via SQL Expressions CVE-2026-27876 (CVSS 9.1): Viewer-Level Users Exploit Arbitrary File Write to Overwrite Plugin Drivers and Establish SSH Backdoor on Host — Monitoring Infrastructure at Risk, Patches Released March 27",
+  "headline": "Grafana flaw lets low-privilege viewers run code on the server",
   "generated_date": "2026-04-06",
   "status": "ACTIVE",
   "severity": {

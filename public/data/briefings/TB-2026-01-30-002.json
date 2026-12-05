@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-30-002",
   "title": "Trend Micro Apex Central Critical Unauthenticated RCE (CVE-2025-69258) - PoC Exploit Released",
+  "headline": "Trend Micro Apex Central flaw lets attackers run code and exploit code is public",
   "generated_date": "2026-01-30",
   "status": "ACTIVE",
   "severity": {

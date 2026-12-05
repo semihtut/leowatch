@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-04-001",
   "title": "VMware Aria Operations Command Injection CISA KEV: Unauthenticated RCE During Support Migration Enables Full Infrastructure Takeover Across All Aria Operations 8.x and Cloud Foundation 9.x Deployments (CVE-2026-22719, CVSS 8.1)",
+  "headline": "VMware Aria Operations flaw lets attackers run commands and is exploited",
   "generated_date": "2026-03-04",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.1,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-24"

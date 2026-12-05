@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-13-004",
   "title": "Microsoft SQL Server Elevation of Privilege Zero-Day Grants Sysadmin Access via TDS Protocol Flaw: March 2026 Patch Tuesday (CVE-2026-21262)",
+  "headline": "Microsoft SQL Server flaw disclosed before a patch lets users gain admin rights",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {

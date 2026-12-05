@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-04-001",
   "title": "Fortinet FortiClient EMS Zero-Day CVE-2026-35616 (CVSS 9.1): Unauthenticated API Bypass Enables RCE on Endpoint Management Platform — Active Exploitation Confirmed via watchTowr Honeypots, Emergency Hotfixes Released April 4",
+  "headline": "Fortinet FortiClient EMS zero-day lets attackers bypass API authentication",
   "generated_date": "2026-04-04",
   "status": "ACTIVE",
   "severity": {

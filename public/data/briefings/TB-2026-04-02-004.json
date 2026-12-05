@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-02-004",
   "title": "North Korea-Linked UNC1069 Compromises Axios npm Package (100M+ Weekly Downloads): WAVESHAPER.V2 Cross-Platform RAT Deployed via Maintainer Account Hijack — Supply Chain Attack Targets Cloud Credentials, 135+ Confirmed Victims in 3-Hour Window",
+  "headline": "North Korea-linked hackers compromise the widely used axios npm package",
   "generated_date": "2026-04-02",
   "status": "ACTIVE",
   "severity": {

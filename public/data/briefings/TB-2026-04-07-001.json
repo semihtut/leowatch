@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-07-001",
   "title": "Juniper Networks Junos OS Evolved PTX Series Critical Pre-Auth RCE (CVE-2026-21902, CVSS 9.8): Unauthenticated Attacker Gains Root Access via Exposed Anomaly Detection REST API on Port 8160 — Network Infrastructure at Risk, Emergency Patches Released",
+  "headline": "Juniper PTX routers have a flaw that lets attackers run code without login",
   "generated_date": "2026-04-07",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-27-002",
   "title": "GitLab CE/EE WebAuthn 2FA Bypass CVE-2026-2745 (CVSS 6.8): Inconsistent Input Validation Allows Unauthenticated Account Takeover — Affecting All Versions from 7.11 to 18.10.0, Patch Released March 25",
+  "headline": "GitLab two-factor login can be bypassed through a WebAuthn flaw",
   "generated_date": "2026-03-27",
   "status": "ACTIVE",
   "severity": {

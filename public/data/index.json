@@ -3,13 +3,13 @@
   "date": "2026-12-05",
   "stats": {
     "total": 145,
-    "critical": 124,
-    "high": 20,
+    "critical": 99,
+    "high": 45,
     "medium": 1,
     "low": 0,
     "cisaKev": 67,
-    "activeExploits": 15,
-    "totalSources": 1905
+    "activeExploits": 69,
+    "totalSources": 1909
   },
   "topTags": [
     "cloud",
@@ -32,6 +32,7 @@
     {
       "id": "TB-2026-12-05-008",
       "title": "Woolworths Australia Customer Database Breach: Names, Birth Dates, Contact Details and Everyday Rewards Numbers Accessed From a Database of About 14 Million Records",
+      "headline": "Woolworths says hackers accessed a 14 million record customer database",
       "severity": "High",
       "date": "2026-12-05",
       "cves": [],
@@ -49,6 +50,7 @@
     {
       "id": "TB-2026-12-05-007",
       "title": "Mitel MiCollab AWV: Five Unauthenticated Flaws (CVE-2026-133323, CVSS 10.0, CISA KEV) Exploited Before Patch to Reach Active Directory — Patch, Hunt, and Note a Newer Unpatched Mitel Warning",
+      "headline": "Mitel MiCollab flaws let attackers in without logging in and are exploited",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -72,7 +74,8 @@
     {
       "id": "TB-2026-12-05-006",
       "title": "GeoServer CVE-2026-129243 and CVE-2026-120705 (CISA KEV): Service Security Bypass and Unauthenticated XML Injection/XXE Under Attack — Upgrade to 3.0.2, 2.28.6 or 2.27.7",
-      "severity": "Critical",
+      "headline": "GeoServer map server flaws are being targeted by attackers",
+      "severity": "High",
       "date": "2026-12-05",
       "cves": [
         "CVE-2026-129243",
@@ -92,6 +95,7 @@
     {
       "id": "TB-2026-12-05-005",
       "title": "Rejetto HTTP File Server CVE-2026-61500 (CISA KEV): Weak Random Numbers Let Attackers Forge Admin Sessions and Run Code — Upgrade HFS to 3.2.1 or Later and Check for Compromise",
+      "headline": "Rejetto HTTP File Server login sessions can be forged due to weak randomness",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -111,6 +115,7 @@
     {
       "id": "TB-2026-12-05-001",
       "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
+      "headline": "Azure API Management flaw lets anyone without a login perform admin actions",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -130,6 +135,7 @@
     {
       "id": "TB-2026-12-05-002",
       "title": "Ping Identity PingIDM Flaws CVE-2026-80325 and CVE-2026-80326 (CVSS 9.3, CISA KEV): Low-Privileged Users Can Run Scripts and Bypass Access Controls — Patch and Update Policy Configuration by December 7",
+      "headline": "PingIDM flaws let low-level users exceed their permissions and are exploited",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -150,7 +156,8 @@
     {
       "id": "TB-2026-12-05-003",
       "title": "Acronis Backup Plugin for cPanel & WHM and Plesk CVE-2026-87887 (CVSS 7.5, CISA KEV): Unauthenticated Information Disclosure Exploited in Limited Targeted Attacks — Update Linux Hosting Servers",
-      "severity": "Critical",
+      "headline": "Acronis backup add-on for cPanel and Plesk leaks data and is exploited",
+      "severity": "High",
       "date": "2026-12-05",
       "cves": [
         "CVE-2026-87887"
@@ -169,6 +176,7 @@
     {
       "id": "TB-2026-12-05-004",
       "title": "JetBrains TeamCity On-Premises Agent Authentication Bypass CVE-2026-136858 (CVSS 9.1): Attackers Can Impersonate Build Agents to Access Build Secrets — Exploitation Attempts Seen One Day After Disclosure",
+      "headline": "TeamCity flaw lets attackers impersonate build agents",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -188,6 +196,7 @@
     {
       "id": "TB-2026-04-09-003",
       "title": "North Korean UNC1069 (Sapphire Sleet) Contagious Interview Expansion: 1,700 Malicious Packages Distributed Across npm, PyPI, Go, Rust, and PHP Ecosystems via Developer Social Engineering — WAVESHAPER.V2 RAT Harvests Cloud Credentials and CI/CD Pipeline Secrets at Scale",
+      "headline": "North Korean hackers push about 1,700 malicious software packages to developers",
       "severity": "Critical",
       "date": "2026-04-09",
       "cves": [],
@@ -205,6 +214,7 @@
     {
       "id": "TB-2026-04-09-002",
       "title": "Adobe Acrobat Reader Zero-Day CVE-2026-27220 (Use-After-Free, CVSS 9.3): EXPMON-Discovered Exploit Bypasses JavaScript Sandbox to Steal Local Files and Fingerprint Systems via Malicious PDFs — Emergency Patch APSB26-26 Released April 8, Patch Immediately",
+      "headline": "Adobe Acrobat Reader zero-day found by the EXPMON detection system",
       "severity": "Critical",
       "date": "2026-04-09",
       "cves": [
@@ -224,6 +234,7 @@
     {
       "id": "TB-2026-04-09-001",
       "title": "Forest Blizzard (APT28/GRU) SOHO Router DNS Hijacking and AiTM Campaign: Russian Military Intelligence Exploits TP-Link and MikroTik Vulnerabilities to Compromise 5,000+ Devices and Steal Credentials from 200+ Organizations Across 120 Countries — FBI Operation Masquerade Disrupts Infrastructure",
+      "headline": "Russian military hackers hijack home and office routers to spy on traffic",
       "severity": "High",
       "date": "2026-04-09",
       "cves": [
@@ -243,7 +254,8 @@
     {
       "id": "TB-2026-04-08-003",
       "title": "Google Chrome WebGPU Dawn Use-After-Free Zero-Day (CVE-2026-5281, CVSS 8.8): Fourth Actively Exploited Chrome Zero-Day of 2026 Enables Remote Code Execution via Crafted Web Pages — CISA KEV with April 15 Federal Deadline, Patch to Chrome 146.0.7680.177 Now",
-      "severity": "Critical",
+      "headline": "Google Chrome WebGPU flaw was exploited before a patch existed",
+      "severity": "High",
       "date": "2026-04-08",
       "cves": [
         "CVE-2026-5281"
@@ -262,6 +274,7 @@
     {
       "id": "TB-2026-04-08-002",
       "title": "Flowise AI Agent Builder Maximum Severity RCE (CVE-2025-59528, CVSS 10.0): Unauthenticated Attackers Inject Arbitrary Node.js Code via CustomMCP Endpoint to Achieve Full System Compromise — 12,000+ Exposed Instances, Active Exploitation Confirmed, Upgrade to 3.0.6 Required",
+      "headline": "Flowise AI agent builder has a maximum-severity code execution flaw",
       "severity": "Critical",
       "date": "2026-04-08",
       "cves": [
@@ -281,6 +294,7 @@
     {
       "id": "TB-2026-04-08-001",
       "title": "Fortinet FortiClient EMS Critical Pre-Auth API Access Bypass (CVE-2026-35616, CVSS 9.1): Unauthenticated Attackers Forge Certificate Headers to Gain Full RCE on Endpoint Management Servers — CISA KEV with April 9 Federal Deadline, Emergency Hotfix Required",
+      "headline": "Fortinet FortiClient EMS flaw lets attackers bypass API authentication",
       "severity": "Critical",
       "date": "2026-04-08",
       "cves": [
@@ -300,6 +314,7 @@
     {
       "id": "TB-2026-04-07-003",
       "title": "Mbed TLS / TF-PSA-Crypto Critical FFDH Key Exchange Vulnerability (CVE-2026-34872, CVSS 9.1): Attacker Forces Predictable Diffie-Hellman Shared Secret to Break Encryption — IoT and Embedded Devices at Mass Risk, Upgrade to 3.6.6 Required",
+      "headline": "Mbed TLS flaw in key exchange puts IoT and embedded devices at risk",
       "severity": "Critical",
       "date": "2026-04-07",
       "cves": [
@@ -319,6 +334,7 @@
     {
       "id": "TB-2026-04-07-002",
       "title": "Veeam Backup & Replication Critical RCE Chain (CVE-2026-21666, CVE-2026-21667, CVE-2026-21708, CVSS 9.9): Domain Users and Backup Viewers Achieve Full SYSTEM Shell on Backup Servers via CRLF Injection — Ransomware Groups Likely Reverse-Engineering Patches, Upgrade Required",
+      "headline": "Veeam patches critical flaws that could let attackers run code on backup servers",
       "severity": "Critical",
       "date": "2026-04-07",
       "cves": [
@@ -340,6 +356,7 @@
     {
       "id": "TB-2026-04-07-001",
       "title": "Juniper Networks Junos OS Evolved PTX Series Critical Pre-Auth RCE (CVE-2026-21902, CVSS 9.8): Unauthenticated Attacker Gains Root Access via Exposed Anomaly Detection REST API on Port 8160 — Network Infrastructure at Risk, Emergency Patches Released",
+      "headline": "Juniper PTX routers have a flaw that lets attackers run code without login",
       "severity": "Critical",
       "date": "2026-04-07",
       "cves": [
@@ -359,6 +376,7 @@
     {
       "id": "TB-2026-04-06-002",
       "title": "Grafana Critical RCE via SQL Expressions CVE-2026-27876 (CVSS 9.1): Viewer-Level Users Exploit Arbitrary File Write to Overwrite Plugin Drivers and Establish SSH Backdoor on Host — Monitoring Infrastructure at Risk, Patches Released March 27",
+      "headline": "Grafana flaw lets low-privilege viewers run code on the server",
       "severity": "Critical",
       "date": "2026-04-06",
       "cves": [
@@ -378,6 +396,7 @@
     {
       "id": "TB-2026-04-06-001",
       "title": "Cisco Smart Software Manager On-Prem Unauthenticated RCE CVE-2026-20160 (CVSS 9.8): Exposed Internal Service Grants Root Command Execution Without Authentication — No Workarounds Available, Immediate Upgrade to 9-202601 Required",
+      "headline": "Cisco Smart Software Manager On-Prem flaw allows code execution without login",
       "severity": "Critical",
       "date": "2026-04-06",
       "cves": [
@@ -397,6 +416,7 @@
     {
       "id": "TB-2026-04-05-006",
       "title": "Aqua Security Trivy Supply Chain Compromise CVE-2026-33634 (CISA KEV, Deadline April 9): TeamPCP Backdoors 76 GitHub Action Version Tags — 1,000+ Cloud Environments Infected, 500K+ Credentials Exfiltrated via Poisoned Security Scanner",
+      "headline": "Trivy security scanner turned into a malware carrier in a TeamPCP attack",
       "severity": "Critical",
       "date": "2026-04-05",
       "cves": [
@@ -416,6 +436,7 @@
     {
       "id": "TB-2026-04-05-005",
       "title": "Ivanti EPMM Pre-Auth RCE Zero-Days CVE-2026-1281 & CVE-2026-1340 (CISA KEV): Bash Arithmetic Expansion Command Injection Exploited Before Disclosure — Dutch, Finnish Government Agencies Breached, PoC Public",
+      "headline": "Ivanti EPMM zero-day flaws let attackers run code and are exploited",
       "severity": "Critical",
       "date": "2026-04-05",
       "cves": [
@@ -436,6 +457,7 @@
     {
       "id": "TB-2026-04-05-004",
       "title": "F5 BIG-IP APM Unauthenticated RCE CVE-2025-53521 (CISA KEV, Deadline March 30): Pre-Auth Stack Overflow Reclassified from DoS — Nation-State Exploitation Confirmed, 14,000+ Internet-Exposed Instances, Web Shells Deployed",
+      "headline": "F5 BIG-IP APM flaw once rated minor is now exploited and on the CISA list",
       "severity": "Critical",
       "date": "2026-04-05",
       "cves": [
@@ -455,7 +477,8 @@
     {
       "id": "TB-2026-04-04-003",
       "title": "Operation TrueChaos: Chinese-Nexus Threat Actor Exploits TrueConf Zero-Day CVE-2026-3502 (CISA KEV, Deadline April 16) to Deliver Havoc C2 via Malicious Software Updates — Supply Chain Attack Compromises Southeast Asian Government Networks",
-      "severity": "Critical",
+      "headline": "Chinese-linked hackers exploited a TrueConf video conferencing zero-day",
+      "severity": "High",
       "date": "2026-04-04",
       "cves": [
         "CVE-2026-3502"
@@ -474,6 +497,7 @@
     {
       "id": "TB-2026-04-04-002",
       "title": "Cisco IMC Critical Authentication Bypass CVE-2026-20093 (CVSS 9.8): Unauthenticated Attacker Can Reset Admin Passwords on UCS Servers — Chainable with CVE-2026-20094 for Full Root RCE Across C-Series Rack Servers and Downstream Appliances",
+      "headline": "Cisco IMC flaw lets attackers bypass login on UCS server management",
       "severity": "Critical",
       "date": "2026-04-04",
       "cves": [
@@ -494,6 +518,7 @@
     {
       "id": "TB-2026-04-04-001",
       "title": "Fortinet FortiClient EMS Zero-Day CVE-2026-35616 (CVSS 9.1): Unauthenticated API Bypass Enables RCE on Endpoint Management Platform — Active Exploitation Confirmed via watchTowr Honeypots, Emergency Hotfixes Released April 4",
+      "headline": "Fortinet FortiClient EMS zero-day lets attackers bypass API authentication",
       "severity": "Critical",
       "date": "2026-04-04",
       "cves": [
@@ -513,6 +538,7 @@
     {
       "id": "TB-2026-04-05-003",
       "title": "Cisco Secure Firewall Management Center Unauthenticated RCE CVE-2026-20131 (CVSS 10.0, CISA KEV): Insecure Java Deserialization Grants Root Access — Interlock Ransomware Exploited as Zero-Day 36 Days Before Disclosure, Entire Managed Firewall Estate at Risk",
+      "headline": "Cisco Firewall Management Center flaw allows code execution without logging in",
       "severity": "Critical",
       "date": "2026-04-05",
       "cves": [
@@ -533,7 +559,8 @@
     {
       "id": "TB-2026-04-05-002",
       "title": "TrueConf Client Update Integrity Bypass CVE-2026-3502 (CISA KEV, Deadline April 16): Chinese-Nexus Operation TrueChaos Deploys Havoc RAT Against Southeast Asian Governments via Tampered Software Updates and DLL Sideloading",
-      "severity": "Critical",
+      "headline": "TrueConf update flaw is exploited in a Chinese-linked espionage campaign",
+      "severity": "High",
       "date": "2026-04-05",
       "cves": [
         "CVE-2026-3502"
@@ -552,6 +579,7 @@
     {
       "id": "TB-2026-04-05-001",
       "title": "Progress ShareFile Storage Zones Controller Pre-Auth RCE Chain CVE-2026-2699 & CVE-2026-2701 (CVSS 9.8): Authentication Bypass + Arbitrary File Upload Enables Unauthenticated Full Server Compromise — watchTowr PoC Released, 30,000 Internet-Exposed Instances at Risk",
+      "headline": "Progress ShareFile flaws chain together to allow takeover without logging in",
       "severity": "Critical",
       "date": "2026-04-05",
       "cves": [
@@ -572,6 +600,7 @@
     {
       "id": "TB-2026-04-02-004",
       "title": "North Korea-Linked UNC1069 Compromises Axios npm Package (100M+ Weekly Downloads): WAVESHAPER.V2 Cross-Platform RAT Deployed via Maintainer Account Hijack — Supply Chain Attack Targets Cloud Credentials, 135+ Confirmed Victims in 3-Hour Window",
+      "headline": "North Korea-linked hackers compromise the widely used axios npm package",
       "severity": "Critical",
       "date": "2026-04-02",
       "cves": [],
@@ -589,6 +618,7 @@
     {
       "id": "TB-2026-04-02-003",
       "title": "Oracle Identity Manager & Web Services Manager Emergency Out-of-Band RCE CVE-2026-21992 (CVSS 9.8): Missing Authentication in REST WebServices Enables Unauthenticated Full System Compromise — Second Emergency Oracle Alert in Product History",
+      "headline": "Oracle ships a rare emergency patch for Identity Manager code execution flaw",
       "severity": "Critical",
       "date": "2026-04-02",
       "cves": [
@@ -609,6 +639,7 @@
     {
       "id": "TB-2026-04-02-002",
       "title": "n8n Workflow Automation Platform Critical RCE CVE-2026-21858 (CVSS 10.0) \"Ni8mare\": Content-Type Confusion in Form Webhook Enables Unauthenticated Full System Compromise — 100,000 Exposed Instances, PoC Published, CISA KEV Linked Chain",
+      "headline": "n8n flaw nicknamed Ni8mare lets attackers take over servers",
       "severity": "Critical",
       "date": "2026-04-02",
       "cves": [
@@ -629,7 +660,8 @@
     {
       "id": "TB-2026-04-02-001",
       "title": "Google Chrome WebGPU Use-After-Free Zero-Day CVE-2026-5281 (CISA KEV): Dawn Component Memory Corruption Enables Sandbox Escape — Fourth Actively Exploited Chrome Zero-Day of 2026, Federal Patch Deadline April 15",
-      "severity": "Critical",
+      "headline": "Google Chrome WebGPU flaw is exploited, prompting an emergency update",
+      "severity": "High",
       "date": "2026-04-02",
       "cves": [
         "CVE-2026-5281"
@@ -648,6 +680,7 @@
     {
       "id": "TB-2026-04-01-002",
       "title": "GNU InetUtils Telnetd Pre-Auth RCE CVE-2026-32746 (CVSS 9.8): 32-Year-Old LINEMODE Buffer Overflow Grants Unauthenticated Root Access — 212,000 Internet-Exposed Telnet Services at Risk, PoC Published",
+      "headline": "A 32-year-old bug in GNU InetUtils telnet lets attackers run code before login",
       "severity": "Critical",
       "date": "2026-04-01",
       "cves": [
@@ -667,6 +700,7 @@
     {
       "id": "TB-2026-04-01-001",
       "title": "Fortinet FortiClient EMS Pre-Auth SQL Injection CVE-2026-21643 (CVSS 9.8) Under Active Exploitation — Unauthenticated Attackers Extract Admin Credentials via Tenant-Routing HTTP Header Injection",
+      "headline": "Fortinet FortiClient EMS flaw lets attackers inject SQL without logging in",
       "severity": "Critical",
       "date": "2026-04-01",
       "cves": [
@@ -686,6 +720,7 @@
     {
       "id": "TB-2026-03-31-005",
       "title": "Axios npm Supply Chain Attack: DPRK-Linked UNC1069 Compromises Lead Maintainer Account to Deploy Cross-Platform RAT via Phantom Dependency — 600,000 Estimated Downloads in 3-Hour Window",
+      "headline": "North Korean hackers hijack the axios npm package maintainer account",
       "severity": "Critical",
       "date": "2026-03-31",
       "cves": [],
@@ -703,6 +738,7 @@
     {
       "id": "TB-2026-03-31-004",
       "title": "Microsoft SharePoint Server Deserialization RCE CVE-2026-20963 (CVSS 9.8): Unauthenticated Remote Code Execution Actively Exploited — CISA KEV with Expired Federal Deadline",
+      "headline": "Microsoft SharePoint flaw lets attackers run code without logging in",
       "severity": "Critical",
       "date": "2026-03-31",
       "cves": [
@@ -722,6 +758,7 @@
     {
       "id": "TB-2026-03-31-003",
       "title": "Langflow AI Platform Critical RCE (CVE-2026-33017) Exploited Within 20 Hours of Disclosure — CISA KEV Added, JFrog Reports Patch Bypass in Latest Version",
+      "headline": "Langflow AI platform flaw was exploited within 20 hours of disclosure",
       "severity": "Critical",
       "date": "2026-03-31",
       "cves": [
@@ -741,6 +778,7 @@
     {
       "id": "TB-2026-03-31-002",
       "title": "F5 BIG-IP APM Pre-Auth RCE (CVE-2025-53521) Added to CISA KEV — Six-Month-Old DoS Flaw Reclassified as Critical Remote Code Execution Under Active Exploitation",
+      "headline": "F5 BIG-IP APM flaw first rated a minor crash bug turns out to allow takeover",
       "severity": "Critical",
       "date": "2026-03-31",
       "cves": [
@@ -760,6 +798,7 @@
     {
       "id": "TB-2026-03-31-001",
       "title": "Citrix NetScaler ADC & Gateway Critical Memory Overread (CVE-2026-3055) Under Active Exploitation — SAML IDP Configurations Leaking Sensitive Data",
+      "headline": "Citrix NetScaler flaw that leaks appliance memory is under attack",
       "severity": "Critical",
       "date": "2026-03-31",
       "cves": [
@@ -780,6 +819,7 @@
     {
       "id": "TB-2026-03-30-002",
       "title": "Spring Boot Actuator Authentication Bypass CVE-2026-22731 and CVE-2026-22733 (CVSS 8.2): Silent Unauthenticated Access to Protected Endpoints via Health Group Path Collision and CloudFoundry Namespace Misrouting — Six CVEs Patched Across Spring Ecosystem",
+      "headline": "Spring Boot and Spring Framework get fixes for six security flaws",
       "severity": "High",
       "date": "2026-03-30",
       "cves": [
@@ -801,6 +841,7 @@
     {
       "id": "TB-2026-03-30-001",
       "title": "TeamPCP Telnyx PyPI Supply Chain Attack: WAV Steganography Credential Stealer Targets 742,000+ Downloads in Escalating Multi-Package Campaign — Pivot to Vect Ransomware Monetization",
+      "headline": "TeamPCP hackers publish malicious versions of the telnyx Python package",
       "severity": "Critical",
       "date": "2026-03-30",
       "cves": [],
@@ -818,6 +859,7 @@
     {
       "id": "TB-2026-03-29-002",
       "title": "Boggy Serpens (MuddyWater) Iranian APT Escalates to Destructive Operations: BlackBeard Rust Backdoor and AI-Generated Malware Target Middle East Energy and Marine Sectors — Wiper Attack Risk Elevated Following Geopolitical Escalation",
+      "headline": "Iranian group MuddyWater escalates to destructive attacks",
       "severity": "Critical",
       "date": "2026-03-29",
       "cves": [],
@@ -835,6 +877,7 @@
     {
       "id": "TB-2026-03-29-001",
       "title": "F5 BIG-IP APM Pre-Auth RCE CVE-2025-53521 (CVSS 9.8) Added to CISA KEV with 3-Day Deadline: Nation-State Supply Chain Origins Enable Root-Level Compromise — BRICKSTORM Backdoor Deployed in Active Exploitation Campaign",
+      "headline": "F5 BIG-IP APM flaw is exploited and CISA sets a three-day deadline",
       "severity": "Critical",
       "date": "2026-03-29",
       "cves": [
@@ -854,6 +897,7 @@
     {
       "id": "TB-2026-03-28-002",
       "title": "Ubuntu Snap Local Privilege Escalation CVE-2026-3888 (CVSS 7.8): TOCTOU Race Between snap-confine and systemd-tmpfiles Grants Unprivileged Users Full Root Access on Default Ubuntu 24.04+ Installations — Qualys Discovery, PoC Available",
+      "headline": "Ubuntu Snap flaw lets local users gain full system control",
       "severity": "High",
       "date": "2026-03-28",
       "cves": [
@@ -873,6 +917,7 @@
     {
       "id": "TB-2026-03-28-001",
       "title": "Aqua Security Trivy Supply Chain Attack CVE-2026-33634 (CVSS 9.4): TeamPCP Injects CanisterWorm Credential-Stealing Malware into 76 Version Tags — Blockchain-Based C2 Infrastructure Propagates to 141+ npm Packages",
+      "headline": "Trivy security scanner was secretly compromised by the TeamPCP hacking group",
       "severity": "Critical",
       "date": "2026-03-28",
       "cves": [
@@ -892,6 +937,7 @@
     {
       "id": "TB-2026-03-27-003",
       "title": "Ubiquiti UniFi Network Application Path Traversal CVE-2026-22557 (CVSS 10.0): Unauthenticated Account Takeover Threatens 88,000 Internet-Exposed Controllers — Chained with NoSQL Injection CVE-2026-22558 for Full Admin Compromise",
+      "headline": "Ubiquiti UniFi Network Application flaw gives attackers unauthenticated access",
       "severity": "Critical",
       "date": "2026-03-27",
       "cves": [
@@ -913,6 +959,7 @@
     {
       "id": "TB-2026-03-27-002",
       "title": "GitLab CE/EE WebAuthn 2FA Bypass CVE-2026-2745 (CVSS 6.8): Inconsistent Input Validation Allows Unauthenticated Account Takeover — Affecting All Versions from 7.11 to 18.10.0, Patch Released March 25",
+      "headline": "GitLab two-factor login can be bypassed through a WebAuthn flaw",
       "severity": "Medium",
       "date": "2026-03-27",
       "cves": [
@@ -932,6 +979,7 @@
     {
       "id": "TB-2026-03-27-001",
       "title": "PTC Windchill & FlexPLM Unauthenticated RCE CVE-2026-4681 (CVSS 10.0): Unsafe Deserialization Grants Full System Compromise — German Federal Police Launch Emergency Response as Imminent Exploitation Threat Declared",
+      "headline": "PTC Windchill and FlexPLM flaw lets attackers run code without logging in",
       "severity": "Critical",
       "date": "2026-03-27",
       "cves": [
@@ -951,6 +999,7 @@
     {
       "id": "TB-2026-03-26-004",
       "title": "Langflow AI Pipeline RCE CVE-2026-33017 (CVSS 9.3) Added to CISA KEV: Unauthenticated exec() Code Injection via Public Flow Build Endpoint Exploited Within 20 Hours of Disclosure — Attackers Harvesting LLM API Keys from Exposed Instances",
+      "headline": "Langflow flaw lets attackers run code and is exploited, CISA says",
       "severity": "Critical",
       "date": "2026-03-26",
       "cves": [
@@ -970,6 +1019,7 @@
     {
       "id": "TB-2026-03-26-003",
       "title": "TeamPCP Trojans LiteLLM PyPI Package in Multi-Stage Supply Chain Attack: Malicious Versions 1.82.7–1.82.8 Deploy Credential Stealer, Kubernetes Lateral Movement Toolkit, and Persistent Backdoor via Python .pth Auto-Execution — 3.4 Million Daily Downloads Exposed for 3 Hours",
+      "headline": "TeamPCP hackers plant malicious versions of the LiteLLM Python package",
       "severity": "Critical",
       "date": "2026-03-26",
       "cves": [],
@@ -987,7 +1037,8 @@
     {
       "id": "TB-2026-03-26-002",
       "title": "APT28 Exploits Zimbra ZCS Stored XSS CVE-2025-66376 in Zero-Click Operation GhostMail: Russian State Hackers Steal Session Tokens and 90 Days of Email Data from Ukrainian Government Agencies — CISA KEV Deadline April 1",
-      "severity": "Critical",
+      "headline": "Russian military hackers exploit a Zimbra email flaw in a zero-click campaign",
+      "severity": "High",
       "date": "2026-03-26",
       "cves": [
         "CVE-2025-66376"
@@ -1006,6 +1057,7 @@
     {
       "id": "TB-2026-03-26-001",
       "title": "Craft CMS Pre-Authentication RCE CVE-2025-32432 (CVSS 10.0) Added to CISA KEV: PHP Gadget Chain via Image Transform Endpoint Enables Unauthenticated Full System Compromise Across 13,000+ Exposed Instances — Mimo Threat Actor Actively Deploying Cryptominers",
+      "headline": "Craft CMS flaw lets attackers run code without logging in and is exploited",
       "severity": "Critical",
       "date": "2026-03-26",
       "cves": [
@@ -1025,6 +1077,7 @@
     {
       "id": "TB-2026-03-25-006",
       "title": "Citrix NetScaler ADC and Gateway Critical Memory Disclosure CVE-2026-3055 (CVSS 9.3): Unauthenticated Out-of-Bounds Read via SAML IdP Configuration Leaks Session Tokens and Authentication Data — Exploitation Imminent",
+      "headline": "Citrix NetScaler flaw lets attackers read sensitive data from the appliance",
       "severity": "Critical",
       "date": "2026-03-25",
       "cves": [
@@ -1045,6 +1098,7 @@
     {
       "id": "TB-2026-03-25-005",
       "title": "TeamPCP Supply Chain Campaign Compromises Trivy Security Scanner, LiteLLM PyPI Package and 141 npm Packages: Cascading Attack Steals Cloud Credentials from 1,000+ Environments via CanisterWorm Blockchain C2",
+      "headline": "TeamPCP hackers compromise Trivy, LiteLLM and more in a chain of attacks",
       "severity": "Critical",
       "date": "2026-03-25",
       "cves": [],
@@ -1062,7 +1116,8 @@
     {
       "id": "TB-2026-03-25-004",
       "title": "VMware Aria Operations Command Injection CVE-2026-22719 (CVSS 8.1) Added to CISA KEV: Unauthenticated RCE During Support-Assisted Migration Threatens Enterprise Cloud Management Infrastructure",
-      "severity": "Critical",
+      "headline": "VMware Aria Operations flaw is exploited and added to the CISA list",
+      "severity": "High",
       "date": "2026-03-25",
       "cves": [
         "CVE-2026-22719"
@@ -1081,6 +1136,7 @@
     {
       "id": "TB-2026-03-25-003",
       "title": "Laravel Livewire RCE CVE-2025-54068 (CVSS 9.2) Added to CISA KEV: Unauthenticated Remote Command Execution via Hydration Bypass Threatens 130,000+ Laravel Applications",
+      "headline": "Laravel Livewire code execution flaw is exploited and added to the CISA list",
       "severity": "Critical",
       "date": "2026-03-25",
       "cves": [
@@ -1100,6 +1156,7 @@
     {
       "id": "TB-2026-03-25-002",
       "title": "Interlock Ransomware Exploits Cisco Secure Firewall Management Center Zero-Day CVE-2026-20131 (CVSS 10.0): 36-Day Pre-Disclosure Exploitation Enables Unauthenticated Root Access via Java Deserialization",
+      "headline": "Interlock ransomware exploited a Cisco firewall flaw 36 days before disclosure",
       "severity": "Critical",
       "date": "2026-03-25",
       "cves": [
@@ -1119,6 +1176,7 @@
     {
       "id": "TB-2026-03-25-001",
       "title": "GlassWorm Supply-Chain Attack Expands to 72 Malicious Open VSX Extensions: Transitive Dependency Hijacking Targets Developer Environments via Solana-Based C2 Resolution",
+      "headline": "GlassWorm malware campaign spreads to 72 malicious Open VSX extensions",
       "severity": "Critical",
       "date": "2026-03-25",
       "cves": [],
@@ -1136,6 +1194,7 @@
     {
       "id": "TB-2026-03-24-006",
       "title": "32-Year-Old GNU Telnetd Buffer Overflow Enables Unauthenticated Root RCE Before Login Prompt: CVE-2026-32746 Affects FreeBSD, NetBSD, Citrix NetScaler, TrueNAS and 3,362 Internet-Exposed Hosts With No Patch Available Until April 2026",
+      "headline": "A 32-year-old GNU telnetd bug lets attackers get root before login",
       "severity": "Critical",
       "date": "2026-03-24",
       "cves": [
@@ -1155,6 +1214,7 @@
     {
       "id": "TB-2026-03-24-005",
       "title": "Laravel Livewire v3 Unauthenticated Remote Code Execution Actively Exploited by Iranian APT MuddyWater: CISA Adds CVE-2025-54068 to KEV Affecting Millions of PHP Web Applications with Federal Patch Deadline April 3, 2026",
+      "headline": "Laravel Livewire flaw lets attackers run code and Iranian hackers exploit it",
       "severity": "Critical",
       "date": "2026-03-24",
       "cves": [
@@ -1174,7 +1234,8 @@
     {
       "id": "TB-2026-03-24-004",
       "title": "DarkSword iOS Full-Chain Exploit Kit Deployed by State-Sponsored Actors and Spyware Vendors: CISA Adds Three Zero-Days to KEV as 220 Million iPhone and iPad Devices Face Complete Takeover Risk (CVE-2025-31277, CVE-2025-43510, CVE-2025-43520)",
-      "severity": "Critical",
+      "headline": "DarkSword iOS exploit kit chains three flaws to take over iPhones",
+      "severity": "High",
       "date": "2026-03-24",
       "cves": [
         "CVE-2025-31277",
@@ -1195,6 +1256,7 @@
     {
       "id": "TB-2026-03-24-003",
       "title": "Oracle Releases Emergency Out-of-Band Patch for Critical CVE-2026-21992 (CVSS 9.8): Unauthenticated RCE in Identity Manager and Web Services Manager via Missing Authentication in REST WebServices",
+      "headline": "Oracle ships an emergency patch for Identity Manager code execution flaw",
       "severity": "Critical",
       "date": "2026-03-24",
       "cves": [
@@ -1214,6 +1276,7 @@
     {
       "id": "TB-2026-03-24-002",
       "title": "Interlock Ransomware Exploits Cisco Secure Firewall Management Center Zero-Day CVE-2026-20131 (CVSS 10.0): Unauthenticated Java Deserialization Achieves Root Access on Enterprise Firewalls, Exploited 36 Days Before Patch",
+      "headline": "Interlock ransomware exploited a Cisco firewall management flaw before a patch",
       "severity": "Critical",
       "date": "2026-03-24",
       "cves": [
@@ -1233,6 +1296,7 @@
     {
       "id": "TB-2026-03-24-001",
       "title": "Critical Langflow AI Platform Flaw CVE-2026-33017 Exploited Within 20 Hours of Disclosure: Unauthenticated RCE via exec() Compromises AI Pipelines and Connected Databases Across Exposed Instances",
+      "headline": "Langflow AI platform flaw was exploited within 20 hours of disclosure",
       "severity": "Critical",
       "date": "2026-03-24",
       "cves": [
@@ -1252,6 +1316,7 @@
     {
       "id": "TB-2026-03-15-005",
       "title": "n8n Workflow Automation Platform Hit by Cascading Critical RCE Vulnerabilities: CISA Flags Active Exploitation, New Sandbox Escapes Enable Unauthenticated Credential Theft of AWS Keys and OAuth Tokens Across 24,700+ Exposed Instances (CVE-2025-68613, CVE-2026-27577, CVE-2026-27493)",
+      "headline": "n8n automation platform hit by a run of critical code execution flaws",
       "severity": "Critical",
       "date": "2026-03-15",
       "cves": [
@@ -1273,6 +1338,7 @@
     {
       "id": "TB-2026-03-15-004",
       "title": "Juniper Networks Junos OS Evolved Pre-Authentication Root RCE via Exposed Anomaly Detection REST API on PTX Series Routers: watchTowr Research Confirms Single-Packet Full Device Takeover (CVE-2026-21902)",
+      "headline": "Juniper PTX routers have a built-in diagnostic service that allows root takeover",
       "severity": "Critical",
       "date": "2026-03-15",
       "cves": [
@@ -1292,6 +1358,7 @@
     {
       "id": "TB-2026-03-15-003",
       "title": "Cisco Catalyst SD-WAN Authentication Bypass Actively Exploited Since 2023 by UAT-8616: CISA Emergency Directive 26-03 Orders Immediate Federal Patching of CVSS 10.0 Flaw Granting Full Network Fabric Control (CVE-2026-20127)",
+      "headline": "Cisco SD-WAN login bypass has been exploited by UAT-8616 since 2023",
       "severity": "Critical",
       "date": "2026-03-15",
       "cves": [
@@ -1311,6 +1378,7 @@
     {
       "id": "TB-2026-03-15-002",
       "title": "CrackArmor: Nine Critical Confused Deputy Vulnerabilities in AppArmor Linux Security Module Allow Unprivileged Local Users to Escalate to Root — 12.6 Million Enterprise Linux Systems Affected Across Ubuntu, Debian, SUSE, and Kubernetes",
+      "headline": "Nine AppArmor flaws put Ubuntu, Debian and SUSE Linux security at risk",
       "severity": "High",
       "date": "2026-03-15",
       "cves": [],
@@ -1328,6 +1396,7 @@
     {
       "id": "TB-2026-03-15-001",
       "title": "Microsoft SharePoint Server Authenticated RCE via Improper Input Validation Patched in March 2026 Patch Tuesday — On-Premises Deployments at Risk (CVE-2026-26106)",
+      "headline": "Microsoft SharePoint flaw lets logged-in users run code on the server",
       "severity": "High",
       "date": "2026-03-15",
       "cves": [
@@ -1347,6 +1416,7 @@
     {
       "id": "TB-2026-03-14-002",
       "title": "Microsoft Office Preview Pane Remote Code Execution Requires Zero User Interaction: March 2026 Patch Tuesday Discloses Critical RCE in Word, Excel, and Outlook Via Type Confusion and Pointer Dereference (CVE-2026-26110, CVE-2026-26113)",
+      "headline": "Microsoft Office flaws can be triggered just by previewing a file",
       "severity": "High",
       "date": "2026-03-14",
       "cves": [
@@ -1367,7 +1437,8 @@
     {
       "id": "TB-2026-03-14-001",
       "title": "Google Chrome Skia Out-of-Bounds Write and V8 Type Confusion Zero-Days Actively Exploited in the Wild: CISA Adds Both to KEV Catalog with Federal Patch Deadline (CVE-2026-3909, CVE-2026-3910)",
-      "severity": "Critical",
+      "headline": "Google Chrome fixes two flaws that attackers were already exploiting",
+      "severity": "High",
       "date": "2026-03-14",
       "cves": [
         "CVE-2026-3909",
@@ -1387,6 +1458,7 @@
     {
       "id": "TB-2026-03-13-006",
       "title": "Microsoft .NET Base64Url Out-of-Bounds Read Zero-Day Allows Unauthenticated Remote Denial of Service Against All .NET 9 and 10 Applications: March 2026 Patch Tuesday (CVE-2026-26127)",
+      "headline": "Microsoft .NET flaw lets remote attackers crash applications",
       "severity": "High",
       "date": "2026-03-13",
       "cves": [
@@ -1406,6 +1478,7 @@
     {
       "id": "TB-2026-03-13-005",
       "title": "Veeam Backup & Replication 7 Critical RCE Flaws Let Any Domain User Compromise Backup Infrastructure: Ransomware Groups Expected to Weaponize Within Days (CVE-2026-21666, CVE-2026-21669)",
+      "headline": "Veeam patches seven flaws that could let domain users take over backup servers",
       "severity": "Critical",
       "date": "2026-03-13",
       "cves": [
@@ -1426,6 +1499,7 @@
     {
       "id": "TB-2026-03-13-004",
       "title": "Microsoft SQL Server Elevation of Privilege Zero-Day Grants Sysadmin Access via TDS Protocol Flaw: March 2026 Patch Tuesday (CVE-2026-21262)",
+      "headline": "Microsoft SQL Server flaw disclosed before a patch lets users gain admin rights",
       "severity": "High",
       "date": "2026-03-13",
       "cves": [
@@ -1445,6 +1519,7 @@
     {
       "id": "TB-2026-03-13-003",
       "title": "Juniper Junos OS Evolved PTX Series Unauthenticated Root RCE via Exposed Anomaly Detection API: watchTowr Emergency Disclosure (CVE-2026-21902)",
+      "headline": "Juniper PTX routers could be taken over by attackers without logging in",
       "severity": "Critical",
       "date": "2026-03-13",
       "cves": [
@@ -1464,7 +1539,8 @@
     {
       "id": "TB-2026-03-13-002",
       "title": "Ivanti Endpoint Manager Pre-Auth Authentication Bypass Grants Credential Vault Access: CISA KEV Demands Federal Patch by March 23 (CVE-2026-1603)",
-      "severity": "Critical",
+      "headline": "Ivanti Endpoint Manager flaw lets attackers bypass login and reach credentials",
+      "severity": "High",
       "date": "2026-03-13",
       "cves": [
         "CVE-2026-1603"
@@ -1483,6 +1559,7 @@
     {
       "id": "TB-2026-03-13-001",
       "title": "n8n Workflow Automation Platform Critical RCE via Expression Injection Exploited in the Wild: CISA KEV Added with March 25 Federal Deadline (CVE-2025-68613)",
+      "headline": "n8n flaw lets attackers run code and is being exploited",
       "severity": "Critical",
       "date": "2026-03-13",
       "cves": [
@@ -1502,7 +1579,8 @@
     {
       "id": "TB-2026-03-10-002",
       "title": "Omnissa Workspace ONE UEM Pre-Auth SSRF Exploited in the Wild: CISA KEV Added 5 Years After Disclosure as Active Attacks Resume (CVE-2021-22054)",
-      "severity": "Critical",
+      "headline": "Omnissa Workspace ONE UEM flaw is exploited and added to the CISA list",
+      "severity": "High",
       "date": "2026-03-10",
       "cves": [
         "CVE-2021-22054"
@@ -1521,6 +1599,7 @@
     {
       "id": "TB-2026-03-10-001",
       "title": "SolarWinds Web Help Desk Third-Generation Deserialization RCE Actively Exploited: CISA KEV Mandates Federal Remediation by March 23 (CVE-2025-26399)",
+      "headline": "SolarWinds Web Help Desk flaw lets attackers run code and is exploited again",
       "severity": "Critical",
       "date": "2026-03-10",
       "cves": [
@@ -1540,6 +1619,7 @@
     {
       "id": "TB-2026-03-09-003",
       "title": "Tencent WeKnora LLM Framework Dual CVSS 10.0 RCE Zero-Days: Unauthenticated SQL Injection Bypasses PostgreSQL Protections via Nested Array Expressions, MCP Stdio Command Injection Bypasses Command Validation via npx -p Flag (CVE-2026-30860, CVE-2026-30861)",
+      "headline": "Tencent WeKnora AI framework has two maximum-severity code execution flaws",
       "severity": "Critical",
       "date": "2026-03-09",
       "cves": [
@@ -1560,7 +1640,8 @@
     {
       "id": "TB-2026-03-09-002",
       "title": "Cisco Catalyst SD-WAN Manager CVE-2026-20122 and CVE-2026-20128 Under Active Exploitation: Authenticated File Overwrite and DCA Credential Disclosure Enable Web Shell Deployment and Cross-Instance Lateral Movement in Enterprise SD-WAN Infrastructure",
-      "severity": "Critical",
+      "headline": "Cisco SD-WAN Manager flaws are being exploited by attackers",
+      "severity": "High",
       "date": "2026-03-09",
       "cves": [
         "CVE-2026-20122",
@@ -1580,6 +1661,7 @@
     {
       "id": "TB-2026-03-09-001",
       "title": "D-Link Legacy DSL Router CISA KEV Unauthenticated Command Injection via dnscfg.cgi Enables Full RCE and Mass DNS Hijacking on Hundreds of Thousands of End-of-Life Devices with No Patch Available (CVE-2026-0625, CVSS 9.8)",
+      "headline": "Attackers exploit a flaw in discontinued D-Link DSL routers",
       "severity": "Critical",
       "date": "2026-03-09",
       "cves": [
@@ -1599,7 +1681,8 @@
     {
       "id": "TB-2026-03-07-003",
       "title": "Coruna iOS Exploit Kit CISA KEV: Nation-State-Grade 23-Exploit Framework Chains CVE-2023-41974 and CVE-2023-43000 to Steal Cryptocurrency from 42,000+ iPhones via Drive-By WebKit Compromise",
-      "severity": "Critical",
+      "headline": "Coruna iOS exploit kit chains 23 flaws to hack iPhones",
+      "severity": "High",
       "date": "2026-03-07",
       "cves": [
         "CVE-2023-41974",
@@ -1619,6 +1702,7 @@
     {
       "id": "TB-2026-03-07-002",
       "title": "Rockwell Automation Logix PLC Hardcoded Cryptographic Key Authentication Bypass CISA KEV: Unauthenticated Attackers Impersonate Engineering Workstations to Modify Industrial Control System Logic (CVE-2021-22681)",
+      "headline": "Rockwell Automation PLC flaw is exploited and added to the CISA must-patch list",
       "severity": "Critical",
       "date": "2026-03-07",
       "cves": [
@@ -1638,6 +1722,7 @@
     {
       "id": "TB-2026-03-07-001",
       "title": "Hikvision IP Camera Improper Authentication CISA KEV: HiatusRAT Threat Actor Exploits CVE-2017-7921 Nine-Year-Old Authentication Bypass for Mass IoT Surveillance Network Infiltration",
+      "headline": "Hikvision camera flaw is exploited by the HiatusRAT threat actor",
       "severity": "Critical",
       "date": "2026-03-07",
       "cves": [
@@ -1657,6 +1742,7 @@
     {
       "id": "TB-2026-03-06-002",
       "title": "pac4j-jwt CVSS 10.0 Authentication Bypass via Forged Encrypted JWT Tokens: Null Check Bug Allows Attackers with RSA Public Key to Impersonate Any User Including Administrators in Java Enterprise Applications (CVE-2026-29000)",
+      "headline": "pac4j-jwt flaw lets attackers forge login tokens and bypass authentication",
       "severity": "Critical",
       "date": "2026-03-06",
       "cves": [
@@ -1676,6 +1762,7 @@
     {
       "id": "TB-2026-03-06-001",
       "title": "Cisco Secure Firewall Management Center Dual CVSS 10.0 Vulnerabilities: Unauthenticated Authentication Bypass and Java Deserialization RCE Grant Immediate Root Access to Enterprise Firewall Infrastructure (CVE-2026-20079, CVE-2026-20131)",
+      "headline": "Cisco firewall management software has two maximum-severity flaws",
       "severity": "Critical",
       "date": "2026-03-06",
       "cves": [
@@ -1696,6 +1783,7 @@
     {
       "id": "TB-2026-03-05-002",
       "title": "Gradio AI/ML Framework Unauthenticated Hugging Face Token Theft via Flawed OAuth Mocked Flow — Hardcoded Session Signing Key Exposes HF_TOKEN to Any Network Attacker Across 470,000+ Deployed Applications (CVE-2026-27167, CVSS 8.1)",
+      "headline": "Gradio flaw lets attackers steal Hugging Face access tokens",
       "severity": "High",
       "date": "2026-03-05",
       "cves": [
@@ -1716,7 +1804,8 @@
     {
       "id": "TB-2026-03-05-001",
       "title": "VMware Aria Operations Unauthenticated Command Injection Enables Full vSphere Infrastructure Takeover via Support-Assisted Migration Endpoint — CISA KEV Added March 3, 2026 with March 24 Federal Deadline (CVE-2026-22719, CVSS 8.1)",
-      "severity": "Critical",
+      "headline": "VMware Aria Operations flaw could let attackers take over virtual infrastructure",
+      "severity": "High",
       "date": "2026-03-05",
       "cves": [
         "CVE-2026-22719"
@@ -1735,6 +1824,7 @@
     {
       "id": "TB-2026-03-04-003",
       "title": "Hyland Alfresco Transformation Service Unauthenticated Argument Injection Enables SSRF and Full Remote Code Execution on Enterprise Content Management Systems Across All Versions Prior to 4.2.3 (CVE-2026-26339, CVSS 9.8)",
+      "headline": "Alfresco document conversion service flaw lets attackers send server requests",
       "severity": "Critical",
       "date": "2026-03-04",
       "cves": [
@@ -1754,6 +1844,7 @@
     {
       "id": "TB-2026-03-04-002",
       "title": "Trend Micro Apex One Critical Directory Traversal RCE: Unauthenticated Remote Code Execution on Endpoint Security Management Console Affects All On-Premises Deployments Prior to Critical Patch Build 14136 (CVE-2025-71210, CVE-2025-71211, CVSS 9.8)",
+      "headline": "Trend Micro Apex One flaw lets attackers run code without logging in",
       "severity": "Critical",
       "date": "2026-03-04",
       "cves": [
@@ -1776,7 +1867,8 @@
     {
       "id": "TB-2026-03-04-001",
       "title": "VMware Aria Operations Command Injection CISA KEV: Unauthenticated RCE During Support Migration Enables Full Infrastructure Takeover Across All Aria Operations 8.x and Cloud Foundation 9.x Deployments (CVE-2026-22719, CVSS 8.1)",
-      "severity": "Critical",
+      "headline": "VMware Aria Operations flaw lets attackers run commands and is exploited",
+      "severity": "High",
       "date": "2026-03-04",
       "cves": [
         "CVE-2026-22719"
@@ -1795,6 +1887,7 @@
     {
       "id": "TB-2026-03-03-002",
       "title": "PostgreSQL pgcrypto Extension Heap Buffer Overflow Enables Authenticated RCE as OS User Across All Major PostgreSQL Versions (CVE-2026-2005, CVSS 8.8) — Emergency Out-of-Cycle Patch Released February 26",
+      "headline": "PostgreSQL pgcrypto flaw lets logged-in users run code on the database server",
       "severity": "High",
       "date": "2026-03-03",
       "cves": [
@@ -1814,7 +1907,8 @@
     {
       "id": "TB-2026-03-03-001",
       "title": "Google Android March 2026 Security Bulletin: Actively Exploited Qualcomm Display Driver Zero-Day (CVE-2026-21385) Plus Critical No-Interaction RCE Among 129 Vulnerabilities Patched — Largest Android Update Since April 2018",
-      "severity": "Critical",
+      "headline": "Google's biggest Android update in years fixes a flaw attackers already exploit",
+      "severity": "High",
       "date": "2026-03-03",
       "cves": [
         "CVE-2026-21385",
@@ -1834,6 +1928,7 @@
     {
       "id": "TB-2026-03-02-003",
       "title": "Juniper Networks PTX Series Router Critical Unauthenticated Root RCE via On-Box Anomaly Detection Framework Misconfiguration Enables Complete Network Infrastructure Takeover (CVE-2026-21902, CVSS 9.8)",
+      "headline": "Juniper PTX routers have a flaw that lets attackers run code as root",
       "severity": "Critical",
       "date": "2026-03-02",
       "cves": [
@@ -1853,6 +1948,7 @@
     {
       "id": "TB-2026-03-02-002",
       "title": "Roundcube Webmail Critical Deserialization RCE and SVG XSS Under Active Nation-State Exploitation: CamoFei APT Deploys Godzilla Webshells Against 84,000+ Unpatched Servers (CVE-2025-49113, CVE-2025-68461, CISA KEV)",
+      "headline": "Roundcube webmail flaws are exploited by a state-backed group",
       "severity": "Critical",
       "date": "2026-03-02",
       "cves": [
@@ -1873,6 +1969,7 @@
     {
       "id": "TB-2026-03-02-001",
       "title": "Cisco Catalyst SD-WAN Controller CVSS 10.0 Authentication Bypass Zero-Day: Threat Actor UAT-8616 Exploits CVE-2026-20127 Since 2023 for Global Network Infrastructure Takeover, Triggering CISA Emergency Directive ED 26-03 and Five Eyes Joint Advisory",
+      "headline": "Cisco SD-WAN login bypass was exploited for years and prompted a CISA order",
       "severity": "Critical",
       "date": "2026-03-02",
       "cves": [
@@ -1893,6 +1990,7 @@
     {
       "id": "TB-2026-02-20-004",
       "title": "Shadow Campaigns: State-Backed APT Group TGR-STA-1030 Conducts Massive Global Cyber Espionage Operation Targeting 155 Countries, Breaching 70+ Government and Critical Infrastructure Organizations Using ShadowGuard eBPF Rootkit and Diaoyu Loader",
+      "headline": "State-backed hackers breached 70+ government and infrastructure bodies worldwide",
       "severity": "Critical",
       "date": "2026-02-20",
       "cves": [],
@@ -1910,6 +2008,7 @@
     {
       "id": "TB-2026-02-20-003",
       "title": "OpenSSL CMS AuthEnvelopedData Critical Stack Buffer Overflow (CVE-2025-15467) Enables Pre-Authentication Remote Code Execution Across All OpenSSL 3.x Deployments, Discovered by AI-Assisted Research Team AISLE",
+      "headline": "OpenSSL flaw could let attackers run code on systems that parse certain messages",
       "severity": "Critical",
       "date": "2026-02-20",
       "cves": [
@@ -1929,6 +2028,7 @@
     {
       "id": "TB-2026-02-20-002",
       "title": "Grandstream GXP1600 Series VoIP Phones Critical Unauthenticated Stack Buffer Overflow (CVE-2026-2329) Enables Remote Code Execution as Root, Silent Eavesdropping via SIP Proxy Hijacking, and Full Network Compromise",
+      "headline": "Grandstream GXP1600 phones have a flaw that lets attackers take control",
       "severity": "Critical",
       "date": "2026-02-20",
       "cves": [
@@ -1948,6 +2048,7 @@
     {
       "id": "TB-2026-02-20-001",
       "title": "PromptSpy: First Android Malware to Weaponize Google Gemini AI at Runtime for Automated Persistence, Enabling VNC Remote Access, PIN Capture, and AI-Driven UI Navigation on Infected Devices",
+      "headline": "PromptSpy Android malware uses Google Gemini to stay on infected phones",
       "severity": "High",
       "date": "2026-02-20",
       "cves": [],
@@ -1965,6 +2066,7 @@
     {
       "id": "TB-2026-02-18-003",
       "title": "Keenadu Android Firmware Backdoor: Supply Chain Compromise Embeds Multi-Stage Loader in Tablet Firmware via Signed OTA Updates, Enabling Full Remote Device Control Across 13,000+ Devices Worldwide",
+      "headline": "Android tablets shipped with the Keenadu backdoor hidden in their firmware",
       "severity": "High",
       "date": "2026-02-18",
       "cves": [],
@@ -1982,6 +2084,7 @@
     {
       "id": "TB-2026-02-18-002",
       "title": "Critical VSCode Extension Supply Chain Vulnerabilities Expose 128 Million Developer Installations to File Theft, Remote Code Execution, and Credential Exfiltration (CVE-2025-65717, CVE-2025-65715, CVE-2025-65716)",
+      "headline": "Flaws in four popular VS Code extensions could expose files and run code",
       "severity": "Critical",
       "date": "2026-02-18",
       "cves": [
@@ -2003,6 +2106,7 @@
     {
       "id": "TB-2026-02-18-001",
       "title": "Dell RecoverPoint for Virtual Machines CVSS 10.0 Zero-Day: China-Nexus UNC6201 Exploits Hardcoded Tomcat Credentials Since Mid-2024 to Deploy BRICKSTORM and GRIMBOLT Backdoors (CVE-2026-22769)",
+      "headline": "China-linked hackers exploit Dell RecoverPoint flaw to plant backdoors",
       "severity": "Critical",
       "date": "2026-02-18",
       "cves": [
@@ -2022,6 +2126,7 @@
     {
       "id": "TB-2026-02-17-003",
       "title": "BQTLock and GREENBLOOD: Emerging Ransomware Families Combine Stealth Process Injection, Rapid ChaCha8 Encryption, and TOR-Based Extortion for Maximum Business Disruption",
+      "headline": "New ransomware families BQTLock and GREENBLOOD aim for fast, stealthy attacks",
       "severity": "High",
       "date": "2026-02-17",
       "cves": [],
@@ -2039,6 +2144,7 @@
     {
       "id": "TB-2026-02-17-002",
       "title": "Google Chrome First Zero-Day of 2026: CSS Use-After-Free Vulnerability Under Active Exploitation Enables In-Sandbox Code Execution (CVE-2026-2441)",
+      "headline": "Google Chrome flaw is exploited in attacks, the first Chrome zero-day of 2026",
       "severity": "High",
       "date": "2026-02-17",
       "cves": [
@@ -2058,7 +2164,8 @@
     {
       "id": "TB-2026-02-17-001",
       "title": "Apple dyld Zero-Day Memory Corruption: Extremely Sophisticated Targeted Attacks Exploit CVE-2026-20700 Across All Apple Platforms (CISA KEV)",
-      "severity": "Critical",
+      "headline": "Apple devices hit by targeted attacks using a flaw in a core system component",
+      "severity": "High",
       "date": "2026-02-17",
       "cves": [
         "CVE-2026-20700",
@@ -2079,6 +2186,7 @@
     {
       "id": "TB-2026-02-12-004",
       "title": "Fortinet FortiClientEMS Unauthenticated SQL Injection to RCE: Public PoC Targets Enterprise Endpoint Management with xp_cmdshell Exploitation Chain (CVE-2026-21643)",
+      "headline": "Fortinet FortiClientEMS flaw can lead to code execution, exploit code is public",
       "severity": "Critical",
       "date": "2026-02-12",
       "cves": [
@@ -2098,6 +2206,7 @@
     {
       "id": "TB-2026-02-12-003",
       "title": "GNU InetUtils telnetd 11-Year Authentication Bypass: Trivial Root Shell via USER Environment Variable Under Mass Exploitation by rwxrwx Group (CVE-2026-24061, CISA KEV)",
+      "headline": "Old GNU telnetd flaw gives attackers a root shell and is widely exploited",
       "severity": "Critical",
       "date": "2026-02-12",
       "cves": [
@@ -2117,6 +2226,7 @@
     {
       "id": "TB-2026-02-12-002",
       "title": "WatchGuard Firebox IKEv2 VPN Zero-Day: Unauthenticated Out-of-Bounds Write Enables Root RCE on 125,000+ Firewalls (CVE-2025-14733, CISA KEV)",
+      "headline": "WatchGuard Firebox firewalls under attack through a VPN flaw",
       "severity": "Critical",
       "date": "2026-02-12",
       "cves": [
@@ -2136,7 +2246,8 @@
     {
       "id": "TB-2026-02-12-001",
       "title": "Microsoft February 2026 Patch Tuesday: Six Actively Exploited Zero-Days Across Windows Shell, MSHTML, Office, DWM, and Remote Desktop Services (CISA KEV)",
-      "severity": "Critical",
+      "headline": "Microsoft patches six Windows and Office flaws that attackers already exploited",
+      "severity": "High",
       "date": "2026-02-12",
       "cves": [
         "CVE-2026-21510",
@@ -2160,7 +2271,8 @@
     {
       "id": "TB-2026-02-10-002",
       "title": "Sangoma FreePBX EncystPHP Webshell Campaign: INJ3CTOR3 Threat Actor Deploys Multi-Stage VoIP Infrastructure Backdoor via CISA KEV Vulnerabilities (CVE-2025-64328)",
-      "severity": "Critical",
+      "headline": "FreePBX phone systems hit by the INJ3CTOR3 group's webshell campaign",
+      "severity": "High",
       "date": "2026-02-10",
       "cves": [
         "CVE-2025-64328",
@@ -2180,6 +2292,7 @@
     {
       "id": "TB-2026-02-10-001",
       "title": "BeyondTrust Remote Support Pre-Auth RCE: AI-Discovered CVSS 9.9 Command Injection Exposes 11,000 Enterprise Instances (CVE-2026-1731)",
+      "headline": "BeyondTrust remote support flaw lets attackers run commands without logging in",
       "severity": "Critical",
       "date": "2026-02-10",
       "cves": [
@@ -2199,7 +2312,8 @@
     {
       "id": "TB-2026-02-09-004",
       "title": "APT28 Operation Neusploit: Russian GRU Weaponizes Microsoft Office Zero-Day Within 24 Hours Against NATO-Aligned Nations (CVE-2026-21509)",
-      "severity": "Critical",
+      "headline": "Russian military hackers exploited the Office flaw within a day of disclosure",
+      "severity": "High",
       "date": "2026-02-09",
       "cves": [
         "CVE-2026-21509"
@@ -2218,6 +2332,7 @@
     {
       "id": "TB-2026-02-09-003",
       "title": "n8n Workflow Automation Sandbox Escape: Third Critical RCE in Three Months Threatens Enterprise AI Systems (CVE-2026-25049)",
+      "headline": "n8n sandbox escape is the third critical code execution flaw in three months",
       "severity": "Critical",
       "date": "2026-02-09",
       "cves": [
@@ -2241,6 +2356,7 @@
     {
       "id": "TB-2026-02-09-002",
       "title": "React Native CLI Metro4Shell: Developer Tool Command Injection Under Active Exploitation (CVE-2025-11953)",
+      "headline": "React Native developer tool flaw lets attackers run commands and is exploited",
       "severity": "Critical",
       "date": "2026-02-09",
       "cves": [
@@ -2260,6 +2376,7 @@
     {
       "id": "TB-2026-02-09-001",
       "title": "SmarterMail Unauthenticated RCE via ConnectToHub API Exploited in Ransomware Attacks (CVE-2026-24423)",
+      "headline": "SmarterMail flaw lets attackers run code and is used in ransomware attacks",
       "severity": "Critical",
       "date": "2026-02-09",
       "cves": [
@@ -2281,6 +2398,7 @@
     {
       "id": "TB-2026-02-06-003",
       "title": "vLLM Critical RCE via Video Processing Heap Overflow Threatens Millions of AI Servers (CVE-2026-22778)",
+      "headline": "vLLM AI server flaw could let attackers run code through a malicious video",
       "severity": "Critical",
       "date": "2026-02-06",
       "cves": [
@@ -2303,6 +2421,7 @@
     {
       "id": "TB-2026-02-06-002",
       "title": "SolarWinds Web Help Desk Critical Java Deserialization RCE Chain Under Active Exploitation (CVE-2025-40551)",
+      "headline": "SolarWinds Web Help Desk flaws let attackers run code and are exploited",
       "severity": "Critical",
       "date": "2026-02-06",
       "cves": [
@@ -2327,6 +2446,7 @@
     {
       "id": "TB-2026-02-06-001",
       "title": "Notepad++ Supply Chain Compromise via WinGUp Updater Hijack by Lotus Blossom APT (CVE-2025-15556)",
+      "headline": "Chinese hackers hijack Notepad++ update infrastructure to push malware",
       "severity": "High",
       "date": "2026-02-06",
       "cves": [
@@ -2346,6 +2466,7 @@
     {
       "id": "TB-2026-02-01-002",
       "title": "WordPress Modular DS Plugin CVSS 10.0 Unauthenticated Admin Takeover: 40,000+ Sites Under Active Attack with Public PoC",
+      "headline": "WordPress Modular DS plugin flaw gives attackers admin access and is exploited",
       "severity": "Critical",
       "date": "2026-02-01",
       "cves": [
@@ -2366,6 +2487,7 @@
     {
       "id": "TB-2026-02-01-001",
       "title": "Ivanti EPMM Critical Zero-Day RCE Chain: Unauthenticated Command Injection with Public PoC and Active Webshell Deployment (CISA KEV)",
+      "headline": "Ivanti mobile management flaws let attackers run code and are exploited",
       "severity": "Critical",
       "date": "2026-02-01",
       "cves": [
@@ -2386,6 +2508,7 @@
     {
       "id": "TB-2026-01-30-002",
       "title": "Trend Micro Apex Central Critical Unauthenticated RCE (CVE-2025-69258) - PoC Exploit Released",
+      "headline": "Trend Micro Apex Central flaw lets attackers run code and exploit code is public",
       "severity": "Critical",
       "date": "2026-01-07",
       "cves": [
@@ -2407,6 +2530,7 @@
     {
       "id": "TB-2026-01-30-001",
       "title": "Google Cloud Application Integration Multi-Cloud Phishing Campaign - OAuth Consent Attacks Targeting 3,200+ Businesses",
+      "headline": "Phishers abuse Google Cloud email feature to target about 3,200 businesses",
       "severity": "High",
       "date": "2026-01-21",
       "cves": [],
@@ -2425,6 +2549,7 @@
     {
       "id": "TB-2026-01-29-002",
       "title": "SmarterMail Auth Bypass to RCE Chain: 6,000+ Servers Exposed to Automated Hijacking (CISA KEV)",
+      "headline": "SmarterMail flaws chain into server takeover and are exploited",
       "severity": "Critical",
       "date": "2026-01-26",
       "cves": [
@@ -2446,6 +2571,7 @@
     {
       "id": "TB-2026-01-29-001",
       "title": "Fortinet FortiCloud SSO Zero-Day: Cross-Account Device Hijacking Under Active Exploitation (CISA KEV)",
+      "headline": "Fortinet FortiCloud flaw lets attackers hijack others' devices and is exploited",
       "severity": "Critical",
       "date": "2026-01-28",
       "cves": [
@@ -2467,6 +2593,7 @@
     {
       "id": "TB-2026-01-28-002",
       "title": "HPE OneView CVSS 10.0 RCE: RondoDox Botnet Launches 40,000+ Attack Campaign (CISA KEV)",
+      "headline": "HPE OneView flaw is hit by the RondoDox botnet in a large attack campaign",
       "severity": "Critical",
       "date": "2026-01-07",
       "cves": [
@@ -2488,7 +2615,8 @@
     {
       "id": "TB-2026-01-28-001",
       "title": "Microsoft Office Zero-Day: Emergency Patch for Actively Exploited OLE/COM Bypass (CISA KEV)",
-      "severity": "Critical",
+      "headline": "Microsoft Office flaw is exploited, so Microsoft ships an emergency fix",
+      "severity": "High",
       "date": "2026-01-27",
       "cves": [
         "CVE-2026-21509"
@@ -2509,6 +2637,7 @@
     {
       "id": "TB-2026-01-27-001",
       "title": "Cisco Unified Communications Critical Zero-Day Under Active Exploitation (CISA KEV)",
+      "headline": "Cisco Unified Communications flaw is being exploited before a patch",
       "severity": "Critical",
       "date": "2026-01-21",
       "cves": [
@@ -2530,6 +2659,7 @@
     {
       "id": "TB-2026-01-26-001",
       "title": "SAP Critical Vulnerabilities: S/4HANA SQL Injection and Wily RCE Threaten Enterprise Financial Systems",
+      "headline": "SAP patches three maximum-severity flaws in finance and monitoring systems",
       "severity": "Critical",
       "date": "2026-01-14",
       "cves": [
@@ -2551,6 +2681,7 @@
     {
       "id": "TB-2026-01-25-006",
       "title": "Chainlit AI Framework Vulnerabilities Enable Cloud Environment Breach",
+      "headline": "Chainlit AI framework flaws could let attackers breach cloud environments",
       "severity": "High",
       "date": "2026-01-21",
       "cves": [],
@@ -2567,7 +2698,8 @@
     {
       "id": "TB-2026-01-25-005",
       "title": "Zimbra Collaboration Suite PHP Remote File Inclusion - Active Exploitation (CISA KEV)",
-      "severity": "Critical",
+      "headline": "Zimbra email platform flaw lets attackers include files and is exploited",
+      "severity": "High",
       "date": "2026-01-22",
       "cves": [
         "CVE-2025-68645"
@@ -2585,7 +2717,8 @@
     {
       "id": "TB-2026-01-25-004",
       "title": "Versa Concerto SD-WAN Authentication Bypass - Active Exploitation (CISA KEV)",
-      "severity": "Critical",
+      "headline": "Versa Concerto SD-WAN login bypass is being exploited by attackers",
+      "severity": "High",
       "date": "2026-01-22",
       "cves": [
         "CVE-2025-34026"
@@ -2602,6 +2735,7 @@
     {
       "id": "TB-2026-01-25-003",
       "title": "VMware vCenter Server Remote Code Execution - Active Exploitation (CISA KEV)",
+      "headline": "VMware vCenter Server flaw lets attackers run code and is exploited",
       "severity": "Critical",
       "date": "2026-01-23",
       "cves": [
@@ -2620,6 +2754,7 @@
     {
       "id": "TB-2026-01-25-002",
       "title": "ShinyHunters SSO Vishing Campaign Targeting Cloud Identity Providers",
+      "headline": "ShinyHunters hackers use phone phishing to break into cloud login systems",
       "severity": "High",
       "date": "2026-01-23",
       "cves": [],
@@ -2637,6 +2772,7 @@
     {
       "id": "TB-2026-01-25-001",
       "title": "FortiCloud SSO Authentication Bypass - Incomplete Patch Under Active Exploitation",
+      "headline": "Fortinet firewalls under attack through an incompletely patched login bypass",
       "severity": "Critical",
       "date": "2026-01-23",
       "cves": [
@@ -2655,6 +2791,7 @@
     {
       "id": "TB-2026-01-24-001",
       "title": "ESXi Escape: Chinese APT Exploits VMware Zero-Days for Hypervisor Takeover (CISA KEV)",
+      "headline": "Chinese hackers exploit VMware ESXi flaws to escape virtual machines",
       "severity": "Critical",
       "date": "2026-01-09",
       "cves": [
@@ -2676,6 +2813,7 @@
     {
       "id": "TB-2026-01-23-003",
       "title": "SecretBreak: Critical Cross-Namespace Secret Access in External Secrets Operator (CVSS 9.3)",
+      "headline": "External Secrets Operator flaw lets Kubernetes users read other teams' secrets",
       "severity": "Critical",
       "date": "2026-01-20",
       "cves": [
@@ -2693,6 +2831,7 @@
     {
       "id": "TB-2026-01-23-002",
       "title": "ChainLeak: Critical AI Framework Vulnerabilities Enable Cloud Account Takeover",
+      "headline": "Chainlit AI framework flaws could lead to cloud account takeover",
       "severity": "Critical",
       "date": "2026-01-20",
       "cves": [
@@ -2713,6 +2852,7 @@
     {
       "id": "TB-2026-01-23-001",
       "title": "CodeBreach: AWS Console Supply Chain Attack via CodeBuild Misconfiguration",
+      "headline": "AWS CodeBuild flaw could have let attackers take over core AWS code repositories",
       "severity": "Critical",
       "date": "2026-01-15",
       "cves": [],
@@ -2730,6 +2870,7 @@
     {
       "id": "TB-2026-01-22-018",
       "title": "IngressNightmare: Critical Kubernetes RCE Chain Exposing 43% of Cloud Environments (CVSS 9.8)",
+      "headline": "Kubernetes Ingress NGINX flaws could expose many cloud clusters to takeover",
       "severity": "Critical",
       "date": "2025-04-17",
       "cves": [
@@ -2751,6 +2892,7 @@
     {
       "id": "TB-2026-01-22-017",
       "title": "Storm-0501: Cloud-Native Ransomware Targeting Hybrid Azure Environments",
+      "headline": "Storm-0501 hackers shift from on-premises ransomware to Azure cloud attacks",
       "severity": "High",
       "date": "2024-09-01",
       "cves": [],
@@ -2767,6 +2909,7 @@
     {
       "id": "TB-2026-01-22-016",
       "title": "React2Shell: Critical RCE in React Server Components (CVSS 10.0, CISA KEV)",
+      "headline": "React Server Components flaw lets attackers run code and is exploited",
       "severity": "Critical",
       "date": "2025-12-15",
       "cves": [
@@ -2785,7 +2928,8 @@
     {
       "id": "TB-2026-01-22-015",
       "title": "MongoBleed: MongoDB Memory Leak Under Active Exploitation (CISA KEV)",
-      "severity": "Critical",
+      "headline": "MongoDB memory leak lets attackers steal data and is under attack",
+      "severity": "High",
       "date": "2026-01-19",
       "cves": [
         "CVE-2025-14847"
@@ -2803,6 +2947,7 @@
     {
       "id": "TB-2026-01-22-014",
       "title": "n8n Workflow Automation Critical RCE - Ni8mare (CVSS 10.0)",
+      "headline": "n8n flaw lets attackers take over workflow automation servers",
       "severity": "Critical",
       "date": "2026-01-15",
       "cves": [

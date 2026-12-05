@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-27-001",
   "title": "PTC Windchill & FlexPLM Unauthenticated RCE CVE-2026-4681 (CVSS 10.0): Unsafe Deserialization Grants Full System Compromise — German Federal Police Launch Emergency Response as Imminent Exploitation Threat Declared",
+  "headline": "PTC Windchill and FlexPLM flaw lets attackers run code without logging in",
   "generated_date": "2026-03-27",
   "status": "ACTIVE",
   "severity": {

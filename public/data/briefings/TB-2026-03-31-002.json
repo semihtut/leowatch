@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-31-002",
   "title": "F5 BIG-IP APM Pre-Auth RCE (CVE-2025-53521) Added to CISA KEV — Six-Month-Old DoS Flaw Reclassified as Critical Remote Code Execution Under Active Exploitation",
+  "headline": "F5 BIG-IP APM flaw first rated a minor crash bug turns out to allow takeover",
   "generated_date": "2026-03-31",
   "status": "ACTIVE",
   "severity": {
@@ -28,7 +29,7 @@
     "F5 BIG-IP APM 16.1.0 - 16.1.6",
     "F5 BIG-IP APM 15.1.0 - 15.1.10"
   ],
-  "sources_analyzed": 9,
+  "sources_analyzed": 10,
   "sources": [
     {
       "name": "Help Net Security - Attackers are exploiting RCE vulnerability in BIG-IP APM systems",
@@ -83,6 +84,12 @@
       "url": "https://blog.rankiteo.com/f51774844643-f5-vulnerability-march-2026/",
       "date": "2026-03-29",
       "type": "Research"
+    },
+    {
+      "name": "F5: K000156741: BIG-IP APM vulnerability CVE-2025-53521",
+      "url": "https://my.f5.com/manage/s/article/K000156741",
+      "date": "2025-10-15",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

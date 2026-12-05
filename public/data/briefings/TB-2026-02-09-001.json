@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-09-001",
   "title": "SmarterMail Unauthenticated RCE via ConnectToHub API Exploited in Ransomware Attacks (CVE-2026-24423)",
+  "headline": "SmarterMail flaw lets attackers run code and is used in ransomware attacks",
   "generated_date": "2026-02-09",
   "status": "ACTIVE",
   "severity": {

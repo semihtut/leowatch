@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-22-014",
   "title": "n8n Workflow Automation Critical RCE - Ni8mare (CVSS 10.0)",
+  "headline": "n8n flaw lets attackers take over workflow automation servers",
   "generated_date": "2026-01-22",
   "status": "ACTIVE",
   "severity": {

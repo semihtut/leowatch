@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-20-004",
   "title": "Shadow Campaigns: State-Backed APT Group TGR-STA-1030 Conducts Massive Global Cyber Espionage Operation Targeting 155 Countries, Breaching 70+ Government and Critical Infrastructure Organizations Using ShadowGuard eBPF Rootkit and Diaoyu Loader",
+  "headline": "State-backed hackers breached 70+ government and infrastructure bodies worldwide",
   "generated_date": "2026-02-20",
   "status": "ACTIVE",
   "severity": {

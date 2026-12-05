@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-02-002",
   "title": "Roundcube Webmail Critical Deserialization RCE and SVG XSS Under Active Nation-State Exploitation: CamoFei APT Deploys Godzilla Webshells Against 84,000+ Unpatched Servers (CVE-2025-49113, CVE-2025-68461, CISA KEV)",
+  "headline": "Roundcube webmail flaws are exploited by a state-backed group",
   "generated_date": "2026-03-02",
   "status": "ACTIVE",
   "severity": {

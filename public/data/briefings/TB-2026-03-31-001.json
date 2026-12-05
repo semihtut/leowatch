@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-31-001",
   "title": "Citrix NetScaler ADC & Gateway Critical Memory Overread (CVE-2026-3055) Under Active Exploitation — SAML IDP Configurations Leaking Sensitive Data",
+  "headline": "Citrix NetScaler flaw that leaks appliance memory is under attack",
   "generated_date": "2026-03-31",
   "status": "ACTIVE",
   "severity": {
@@ -29,7 +30,7 @@
     "NetScaler ADC 13.1 before 13.1-62.23",
     "NetScaler Gateway 13.1 before 13.1-62.23"
   ],
-  "sources_analyzed": 9,
+  "sources_analyzed": 10,
   "sources": [
     {
       "name": "Rapid7 - CVE-2026-3055: Citrix NetScaler ADC and NetScaler Gateway Out-of-Bounds Read",
@@ -84,6 +85,12 @@
       "url": "https://vulert.com/blog/citrix-netscaler-active-recon-cve-2026-3055-memory/",
       "date": "2026-03-28",
       "type": "Research"
+    },
+    {
+      "name": "Citrix/Cloud Software Group: NetScaler ADC and NetScaler Gateway Security Bulletin for CVE-2026-3055 and CVE-2026-4368 (CTX696300)",
+      "url": "https://support.citrix.com/external/article/CTX696300/netscaler-adc-and-netscaler-gateway-secu.html",
+      "date": "2026-03-23",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

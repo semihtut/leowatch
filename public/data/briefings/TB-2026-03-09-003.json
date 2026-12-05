@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-09-003",
   "title": "Tencent WeKnora LLM Framework Dual CVSS 10.0 RCE Zero-Days: Unauthenticated SQL Injection Bypasses PostgreSQL Protections via Nested Array Expressions, MCP Stdio Command Injection Bypasses Command Validation via npx -p Flag (CVE-2026-30860, CVE-2026-30861)",
+  "headline": "Tencent WeKnora AI framework has two maximum-severity code execution flaws",
   "generated_date": "2026-03-09",
   "status": "ACTIVE",
   "severity": {

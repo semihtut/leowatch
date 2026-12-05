@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-31-004",
   "title": "Microsoft SharePoint Server Deserialization RCE CVE-2026-20963 (CVSS 9.8): Unauthenticated Remote Code Execution Actively Exploited — CISA KEV with Expired Federal Deadline",
+  "headline": "Microsoft SharePoint flaw lets attackers run code without logging in",
   "generated_date": "2026-03-31",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-14-002",
   "title": "Microsoft Office Preview Pane Remote Code Execution Requires Zero User Interaction: March 2026 Patch Tuesday Discloses Critical RCE in Word, Excel, and Outlook Via Type Confusion and Pointer Dereference (CVE-2026-26110, CVE-2026-26113)",
+  "headline": "Microsoft Office flaws can be triggered just by previewing a file",
   "generated_date": "2026-03-14",
   "status": "ACTIVE",
   "severity": {

@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-14-001",
   "title": "Google Chrome Skia Out-of-Bounds Write and V8 Type Confusion Zero-Days Actively Exploited in the Wild: CISA Adds Both to KEV Catalog with Federal Patch Deadline (CVE-2026-3909, CVE-2026-3910)",
+  "headline": "Google Chrome fixes two flaws that attackers were already exploiting",
   "generated_date": "2026-03-14",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-27"

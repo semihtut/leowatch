@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-10-002",
   "title": "Omnissa Workspace ONE UEM Pre-Auth SSRF Exploited in the Wild: CISA KEV Added 5 Years After Disclosure as Active Attacks Resume (CVE-2021-22054)",
+  "headline": "Omnissa Workspace ONE UEM flaw is exploited and added to the CISA list",
   "generated_date": "2026-03-10",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.5,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-23"

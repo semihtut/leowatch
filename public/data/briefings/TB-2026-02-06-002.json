@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-06-002",
   "title": "SolarWinds Web Help Desk Critical Java Deserialization RCE Chain Under Active Exploitation (CVE-2025-40551)",
+  "headline": "SolarWinds Web Help Desk flaws let attackers run code and are exploited",
   "generated_date": "2026-02-06",
   "status": "ACTIVE",
   "severity": {

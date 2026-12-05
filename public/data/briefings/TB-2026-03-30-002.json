@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-30-002",
   "title": "Spring Boot Actuator Authentication Bypass CVE-2026-22731 and CVE-2026-22733 (CVSS 8.2): Silent Unauthenticated Access to Protected Endpoints via Health Group Path Collision and CloudFoundry Namespace Misrouting — Six CVEs Patched Across Spring Ecosystem",
+  "headline": "Spring Boot and Spring Framework get fixes for six security flaws",
   "generated_date": "2026-03-30",
   "status": "ACTIVE",
   "severity": {

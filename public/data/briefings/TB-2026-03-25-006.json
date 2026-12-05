@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-25-006",
   "title": "Citrix NetScaler ADC and Gateway Critical Memory Disclosure CVE-2026-3055 (CVSS 9.3): Unauthenticated Out-of-Bounds Read via SAML IdP Configuration Leaks Session Tokens and Authentication Data — Exploitation Imminent",
+  "headline": "Citrix NetScaler flaw lets attackers read sensitive data from the appliance",
   "generated_date": "2026-03-25",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-07-002",
   "title": "Veeam Backup & Replication Critical RCE Chain (CVE-2026-21666, CVE-2026-21667, CVE-2026-21708, CVSS 9.9): Domain Users and Backup Viewers Achieve Full SYSTEM Shell on Backup Servers via CRLF Injection — Ransomware Groups Likely Reverse-Engineering Patches, Upgrade Required",
+  "headline": "Veeam patches critical flaws that could let attackers run code on backup servers",
   "generated_date": "2026-04-07",
   "status": "ACTIVE",
   "severity": {

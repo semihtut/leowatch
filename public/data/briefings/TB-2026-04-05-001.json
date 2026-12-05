@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-05-001",
   "title": "Progress ShareFile Storage Zones Controller Pre-Auth RCE Chain CVE-2026-2699 & CVE-2026-2701 (CVSS 9.8): Authentication Bypass + Arbitrary File Upload Enables Unauthenticated Full Server Compromise — watchTowr PoC Released, 30,000 Internet-Exposed Instances at Risk",
+  "headline": "Progress ShareFile flaws chain together to allow takeover without logging in",
   "generated_date": "2026-04-05",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-31-005",
   "title": "Axios npm Supply Chain Attack: DPRK-Linked UNC1069 Compromises Lead Maintainer Account to Deploy Cross-Platform RAT via Phantom Dependency — 600,000 Estimated Downloads in 3-Hour Window",
+  "headline": "North Korean hackers hijack the axios npm package maintainer account",
   "generated_date": "2026-03-31",
   "status": "ACTIVE",
   "severity": {

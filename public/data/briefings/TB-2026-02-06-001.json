@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-06-001",
   "title": "Notepad++ Supply Chain Compromise via WinGUp Updater Hijack by Lotus Blossom APT (CVE-2025-15556)",
+  "headline": "Chinese hackers hijack Notepad++ update infrastructure to push malware",
   "generated_date": "2026-02-06",
   "status": "ACTIVE",
   "severity": {

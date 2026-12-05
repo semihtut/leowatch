@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-06-001",
   "title": "Cisco Secure Firewall Management Center Dual CVSS 10.0 Vulnerabilities: Unauthenticated Authentication Bypass and Java Deserialization RCE Grant Immediate Root Access to Enterprise Firewall Infrastructure (CVE-2026-20079, CVE-2026-20131)",
+  "headline": "Cisco firewall management software has two maximum-severity flaws",
   "generated_date": "2026-03-06",
   "status": "ACTIVE",
   "severity": {

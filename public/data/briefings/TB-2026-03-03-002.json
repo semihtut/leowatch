@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-03-002",
   "title": "PostgreSQL pgcrypto Extension Heap Buffer Overflow Enables Authenticated RCE as OS User Across All Major PostgreSQL Versions (CVE-2026-2005, CVSS 8.8) — Emergency Out-of-Cycle Patch Released February 26",
+  "headline": "PostgreSQL pgcrypto flaw lets logged-in users run code on the database server",
   "generated_date": "2026-03-03",
   "status": "ACTIVE",
   "severity": {

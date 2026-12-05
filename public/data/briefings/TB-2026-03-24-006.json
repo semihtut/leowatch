@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-24-006",
   "title": "32-Year-Old GNU Telnetd Buffer Overflow Enables Unauthenticated Root RCE Before Login Prompt: CVE-2026-32746 Affects FreeBSD, NetBSD, Citrix NetScaler, TrueNAS and 3,362 Internet-Exposed Hosts With No Patch Available Until April 2026",
+  "headline": "A 32-year-old GNU telnetd bug lets attackers get root before login",
   "generated_date": "2026-03-24",
   "status": "ACTIVE",
   "severity": {

@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-03-001",
   "title": "Google Android March 2026 Security Bulletin: Actively Exploited Qualcomm Display Driver Zero-Day (CVE-2026-21385) Plus Critical No-Interaction RCE Among 129 Vulnerabilities Patched — Largest Android Update Since April 2018",
+  "headline": "Google's biggest Android update in years fixes a flaw attackers already exploit",
   "generated_date": "2026-03-03",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-10"

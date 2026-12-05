@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-15-005",
   "title": "n8n Workflow Automation Platform Hit by Cascading Critical RCE Vulnerabilities: CISA Flags Active Exploitation, New Sandbox Escapes Enable Unauthenticated Credential Theft of AWS Keys and OAuth Tokens Across 24,700+ Exposed Instances (CVE-2025-68613, CVE-2026-27577, CVE-2026-27493)",
+  "headline": "n8n automation platform hit by a run of critical code execution flaws",
   "generated_date": "2026-03-15",
   "status": "ACTIVE",
   "severity": {

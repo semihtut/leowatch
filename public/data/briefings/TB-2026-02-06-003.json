@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-06-003",
   "title": "vLLM Critical RCE via Video Processing Heap Overflow Threatens Millions of AI Servers (CVE-2026-22778)",
+  "headline": "vLLM AI server flaw could let attackers run code through a malicious video",
   "generated_date": "2026-02-06",
   "status": "ACTIVE",
   "severity": {

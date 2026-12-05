@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-01-001",
   "title": "Fortinet FortiClient EMS Pre-Auth SQL Injection CVE-2026-21643 (CVSS 9.8) Under Active Exploitation — Unauthenticated Attackers Extract Admin Credentials via Tenant-Routing HTTP Header Injection",
+  "headline": "Fortinet FortiClient EMS flaw lets attackers inject SQL without logging in",
   "generated_date": "2026-04-01",
   "status": "ACTIVE",
   "severity": {

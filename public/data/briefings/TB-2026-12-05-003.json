@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-12-05-003",
   "title": "Acronis Backup Plugin for cPanel & WHM and Plesk CVE-2026-87887 (CVSS 7.5, CISA KEV): Unauthenticated Information Disclosure Exploited in Limited Targeted Attacks — Update Linux Hosting Servers",
+  "headline": "Acronis backup add-on for cPanel and Plesk leaks data and is exploited",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.5,
     "cisa_kev": true,
     "cisa_deadline": "2026-12-17"

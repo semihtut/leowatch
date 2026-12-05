@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-24-003",
   "title": "Oracle Releases Emergency Out-of-Band Patch for Critical CVE-2026-21992 (CVSS 9.8): Unauthenticated RCE in Identity Manager and Web Services Manager via Missing Authentication in REST WebServices",
+  "headline": "Oracle ships an emergency patch for Identity Manager code execution flaw",
   "generated_date": "2026-03-24",
   "status": "ACTIVE",
   "severity": {

@@ -1,11 +1,12 @@
 {
   "briefing_id": "TB-2026-01-29-002",
   "title": "SmarterMail Auth Bypass to RCE Chain: 6,000+ Servers Exposed to Automated Hijacking (CISA KEV)",
+  "headline": "SmarterMail flaws chain into server takeover and are exploited",
   "generated_date": "2026-01-29",
   "status": "ACTIVE",
   "severity": {
     "level": "Critical",
-    "cvss": 10.0,
+    "cvss": 10,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-16"
   },

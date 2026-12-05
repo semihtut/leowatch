@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-29-001",
   "title": "Fortinet FortiCloud SSO Zero-Day: Cross-Account Device Hijacking Under Active Exploitation (CISA KEV)",
+  "headline": "Fortinet FortiCloud flaw lets attackers hijack others' devices and is exploited",
   "generated_date": "2026-01-29",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-07-001",
   "title": "Hikvision IP Camera Improper Authentication CISA KEV: HiatusRAT Threat Actor Exploits CVE-2017-7921 Nine-Year-Old Authentication Bypass for Mass IoT Surveillance Network Infiltration",
+  "headline": "Hikvision camera flaw is exploited by the HiatusRAT threat actor",
   "generated_date": "2026-03-07",
   "status": "ACTIVE",
   "severity": {

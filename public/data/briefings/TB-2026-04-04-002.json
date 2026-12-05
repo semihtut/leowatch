@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-04-002",
   "title": "Cisco IMC Critical Authentication Bypass CVE-2026-20093 (CVSS 9.8): Unauthenticated Attacker Can Reset Admin Passwords on UCS Servers — Chainable with CVE-2026-20094 for Full Root RCE Across C-Series Rack Servers and Downstream Appliances",
+  "headline": "Cisco IMC flaw lets attackers bypass login on UCS server management",
   "generated_date": "2026-04-04",
   "status": "ACTIVE",
   "severity": {

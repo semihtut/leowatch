@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-25-003",
   "title": "Laravel Livewire RCE CVE-2025-54068 (CVSS 9.2) Added to CISA KEV: Unauthenticated Remote Command Execution via Hydration Bypass Threatens 130,000+ Laravel Applications",
+  "headline": "Laravel Livewire code execution flaw is exploited and added to the CISA list",
   "generated_date": "2026-03-25",
   "status": "ACTIVE",
   "severity": {

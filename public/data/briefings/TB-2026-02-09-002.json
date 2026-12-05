@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-09-002",
   "title": "React Native CLI Metro4Shell: Developer Tool Command Injection Under Active Exploitation (CVE-2025-11953)",
+  "headline": "React Native developer tool flaw lets attackers run commands and is exploited",
   "generated_date": "2026-02-09",
   "status": "ACTIVE",
   "severity": {

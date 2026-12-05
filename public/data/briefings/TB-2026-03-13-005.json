@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-13-005",
   "title": "Veeam Backup & Replication 7 Critical RCE Flaws Let Any Domain User Compromise Backup Infrastructure: Ransomware Groups Expected to Weaponize Within Days (CVE-2026-21666, CVE-2026-21669)",
+  "headline": "Veeam patches seven flaws that could let domain users take over backup servers",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {

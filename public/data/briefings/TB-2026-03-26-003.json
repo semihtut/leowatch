@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-26-003",
   "title": "TeamPCP Trojans LiteLLM PyPI Package in Multi-Stage Supply Chain Attack: Malicious Versions 1.82.7–1.82.8 Deploy Credential Stealer, Kubernetes Lateral Movement Toolkit, and Persistent Backdoor via Python .pth Auto-Execution — 3.4 Million Daily Downloads Exposed for 3 Hours",
+  "headline": "TeamPCP hackers plant malicious versions of the LiteLLM Python package",
   "generated_date": "2026-03-26",
   "status": "ACTIVE",
   "severity": {

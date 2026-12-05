@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-26-001",
   "title": "Craft CMS Pre-Authentication RCE CVE-2025-32432 (CVSS 10.0) Added to CISA KEV: PHP Gadget Chain via Image Transform Endpoint Enables Unauthenticated Full System Compromise Across 13,000+ Exposed Instances — Mimo Threat Actor Actively Deploying Cryptominers",
+  "headline": "Craft CMS flaw lets attackers run code without logging in and is exploited",
   "generated_date": "2026-03-26",
   "status": "ACTIVE",
   "severity": {

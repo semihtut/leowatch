@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-05-001",
   "title": "VMware Aria Operations Unauthenticated Command Injection Enables Full vSphere Infrastructure Takeover via Support-Assisted Migration Endpoint — CISA KEV Added March 3, 2026 with March 24 Federal Deadline (CVE-2026-22719, CVSS 8.1)",
+  "headline": "VMware Aria Operations flaw could let attackers take over virtual infrastructure",
   "generated_date": "2026-03-05",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.1,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-24"

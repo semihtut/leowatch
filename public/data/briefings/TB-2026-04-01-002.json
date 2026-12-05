@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-01-002",
   "title": "GNU InetUtils Telnetd Pre-Auth RCE CVE-2026-32746 (CVSS 9.8): 32-Year-Old LINEMODE Buffer Overflow Grants Unauthenticated Root Access — 212,000 Internet-Exposed Telnet Services at Risk, PoC Published",
+  "headline": "A 32-year-old bug in GNU InetUtils telnet lets attackers run code before login",
   "generated_date": "2026-04-01",
   "status": "ACTIVE",
   "severity": {

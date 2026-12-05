@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-02-12-001",
   "title": "Microsoft February 2026 Patch Tuesday: Six Actively Exploited Zero-Days Across Windows Shell, MSHTML, Office, DWM, and Remote Desktop Services (CISA KEV)",
+  "headline": "Microsoft patches six Windows and Office flaws that attackers already exploited",
   "generated_date": "2026-02-12",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-03"

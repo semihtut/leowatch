@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-18-001",
   "title": "Dell RecoverPoint for Virtual Machines CVSS 10.0 Zero-Day: China-Nexus UNC6201 Exploits Hardcoded Tomcat Credentials Since Mid-2024 to Deploy BRICKSTORM and GRIMBOLT Backdoors (CVE-2026-22769)",
+  "headline": "China-linked hackers exploit Dell RecoverPoint flaw to plant backdoors",
   "generated_date": "2026-02-18",
   "status": "ACTIVE",
   "severity": {

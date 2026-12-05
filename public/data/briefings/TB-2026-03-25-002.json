@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-25-002",
   "title": "Interlock Ransomware Exploits Cisco Secure Firewall Management Center Zero-Day CVE-2026-20131 (CVSS 10.0): 36-Day Pre-Disclosure Exploitation Enables Unauthenticated Root Access via Java Deserialization",
+  "headline": "Interlock ransomware exploited a Cisco firewall flaw 36 days before disclosure",
   "generated_date": "2026-03-25",
   "status": "ACTIVE",
   "severity": {

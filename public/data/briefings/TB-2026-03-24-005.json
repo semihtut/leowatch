@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-24-005",
   "title": "Laravel Livewire v3 Unauthenticated Remote Code Execution Actively Exploited by Iranian APT MuddyWater: CISA Adds CVE-2025-54068 to KEV Affecting Millions of PHP Web Applications with Federal Patch Deadline April 3, 2026",
+  "headline": "Laravel Livewire flaw lets attackers run code and Iranian hackers exploit it",
   "generated_date": "2026-03-24",
   "status": "ACTIVE",
   "severity": {

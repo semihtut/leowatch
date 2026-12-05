@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-18-002",
   "title": "Critical VSCode Extension Supply Chain Vulnerabilities Expose 128 Million Developer Installations to File Theft, Remote Code Execution, and Credential Exfiltration (CVE-2025-65717, CVE-2025-65715, CVE-2025-65716)",
+  "headline": "Flaws in four popular VS Code extensions could expose files and run code",
   "generated_date": "2026-02-18",
   "status": "ACTIVE",
   "severity": {

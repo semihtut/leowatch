@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-23-002",
   "title": "ChainLeak: Critical AI Framework Vulnerabilities Enable Cloud Account Takeover",
+  "headline": "Chainlit AI framework flaws could lead to cloud account takeover",
   "generated_date": "2026-01-23",
   "status": "ACTIVE",
   "severity": {
@@ -30,7 +31,7 @@
     "Chainlit deployments using SQLAlchemy data layer",
     "Enterprise AI chatbots and applications"
   ],
-  "sources_analyzed": 11,
+  "sources_analyzed": 12,
   "sources": [
     {
       "name": "Zafran Labs (Original Research)",
@@ -97,6 +98,12 @@
       "url": "https://www.f5.com/labs/articles/threat-intelligence/campaign-targets-amazon-ec2-instance-metadata-via-ssrf",
       "date": "2025-03-15",
       "type": "Research"
+    },
+    {
+      "name": "Chainlit (GitHub Security Advisory GHSA-2g59-m95p-pgfq): Chainlit contain a server-side request forgery (SSRF) vulnerability (CVE-2026-22219)",
+      "url": "https://github.com/advisories/GHSA-2g59-m95p-pgfq",
+      "date": "2026-01-20",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

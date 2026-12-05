@@ -41,7 +41,6 @@ const isLowTier = (url) => onDomain(url, LOW_TIER_DOMAINS);
 const isPrimaryRecord = (url) => onDomain(url, PRIMARY_RECORD_DOMAINS);
 const countQualifyingSources = (sources) => sources.filter((s) => s && !isLowTier(s.url)).length;
 
-const rank = (level) => SEVERITY_LEVELS.length - SEVERITY_LEVELS.indexOf(level); // Critical 4 .. Low 1
 const hasCvss = (cvss) => typeof cvss === 'number' && cvss > 0;
 
 function cvssBand(cvss) {
@@ -51,12 +50,10 @@ function cvssBand(cvss) {
   return 'Low';
 }
 
-/** D2: the level a briefing should carry, or null when there is no CVSS (cannot be judged). */
+/** D2: with CVSS the level is exactly the CVSS band; null when there is no CVSS (cannot be judged). */
 function expectedLevel(severity = {}) {
   if (!hasCvss(severity.cvss)) return null;
-  const band = cvssBand(severity.cvss);
-  if (band === 'High' && (severity.cisa_kev === true || severity.exploited_in_wild === true)) return 'Critical';
-  return band;
+  return cvssBand(severity.cvss); // KEV / exploitation have their own badges and never change the level
 }
 
 function validateSeverity(severity, errors) {
@@ -76,12 +73,8 @@ function validateSeverity(severity, errors) {
   if (!SEVERITY_LEVELS.includes(severity.level) || !hasCvss(severity.cvss) || severity.cvss > 10) return;
 
   const band = expectedLevel(severity);
-  if (rank(severity.level) < rank(band)) {
-    errors.push(`Severity ${severity.level} is below the level required by CVSS ${severity.cvss} (${band})`);
-  }
-  if (severity.level === 'Critical' && severity.cvss < 9 &&
-      severity.cisa_kev !== true && severity.exploited_in_wild !== true) {
-    errors.push(`Critical with CVSS ${severity.cvss} requires cisa_kev: true or severity.exploited_in_wild: true`);
+  if (severity.level !== band) {
+    errors.push(`Severity ${severity.level} does not match CVSS ${severity.cvss}, which is ${band}`);
   }
 }
 
@@ -195,11 +188,12 @@ function buildEntry(briefing) {
   return entry;
 }
 
-/** Stats from the listed briefings only. `previous.activeExploits` is a hand-kept figure and is preserved. */
-function computeStats(briefingsDir, ids, previous = {}) {
+/** Stats from the listed briefings only. */
+function computeStats(briefingsDir, ids) {
   const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
   let cisaKev = 0;
   let totalSources = 0;
+  let activeExploits = 0;
   let total = 0;
   for (const id of ids) {
     let b;
@@ -211,6 +205,8 @@ function computeStats(briefingsDir, ids, previous = {}) {
     total++;
     if (b.severity?.level in counts) counts[b.severity.level]++;
     if (b.severity?.cisa_kev) cisaKev++;
+    if (b.severity?.cisa_kev === true || b.severity?.exploited_in_wild === true ||
+        (Array.isArray(b.tags) && b.tags.includes('actively-exploited'))) activeExploits++;
     if (b.sources_analyzed) totalSources += b.sources_analyzed;
   }
   return {
@@ -220,7 +216,7 @@ function computeStats(briefingsDir, ids, previous = {}) {
     medium: counts.Medium,
     low: counts.Low,
     cisaKev,
-    activeExploits: previous.activeExploits || 0,
+    activeExploits,
     totalSources,
   };
 }

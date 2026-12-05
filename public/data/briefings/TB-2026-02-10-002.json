@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-02-10-002",
   "title": "Sangoma FreePBX EncystPHP Webshell Campaign: INJ3CTOR3 Threat Actor Deploys Multi-Stage VoIP Infrastructure Backdoor via CISA KEV Vulnerabilities (CVE-2025-64328)",
+  "headline": "FreePBX phone systems hit by the INJ3CTOR3 group's webshell campaign",
   "generated_date": "2026-02-10",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.6,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-24"
@@ -26,7 +27,7 @@
     "Sangoma FreePBX (all versions with CVE-2019-19006 unpatched)",
     "Elastix PBX systems"
   ],
-  "sources_analyzed": 12,
+  "sources_analyzed": 13,
   "sources": [
     {
       "name": "FortiGuard Labs - Unveiling the Weaponized Web Shell EncystPHP",
@@ -99,6 +100,12 @@
       "url": "https://medium.com/@rst_cloud/rst-ti-report-digest-02-feb-2026-39cd048eecb4",
       "date": "2026-02-02",
       "type": "Research"
+    },
+    {
+      "name": "FreePBX (GitHub Security Advisory GHSA-vm9p-46mv-5xvw): Authenticated Command Injection in FreePBX Administration GUI (CVE-2025-64328)",
+      "url": "https://github.com/FreePBX/security-reporting/security/advisories/GHSA-vm9p-46mv-5xvw",
+      "date": "2025-11-05",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

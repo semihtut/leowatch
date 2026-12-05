@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-27-001",
   "title": "Cisco Unified Communications Critical Zero-Day Under Active Exploitation (CISA KEV)",
+  "headline": "Cisco Unified Communications flaw is being exploited before a patch",
   "generated_date": "2026-01-27",
   "status": "ACTIVE",
   "severity": {

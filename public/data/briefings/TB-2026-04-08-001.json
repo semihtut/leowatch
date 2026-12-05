@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-08-001",
   "title": "Fortinet FortiClient EMS Critical Pre-Auth API Access Bypass (CVE-2026-35616, CVSS 9.1): Unauthenticated Attackers Forge Certificate Headers to Gain Full RCE on Endpoint Management Servers — CISA KEV with April 9 Federal Deadline, Emergency Hotfix Required",
+  "headline": "Fortinet FortiClient EMS flaw lets attackers bypass API authentication",
   "generated_date": "2026-04-08",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-13-003",
   "title": "Juniper Junos OS Evolved PTX Series Unauthenticated Root RCE via Exposed Anomaly Detection API: watchTowr Emergency Disclosure (CVE-2026-21902)",
+  "headline": "Juniper PTX routers could be taken over by attackers without logging in",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {

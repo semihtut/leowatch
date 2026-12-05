@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-28-002",
   "title": "Ubuntu Snap Local Privilege Escalation CVE-2026-3888 (CVSS 7.8): TOCTOU Race Between snap-confine and systemd-tmpfiles Grants Unprivileged Users Full Root Access on Default Ubuntu 24.04+ Installations — Qualys Discovery, PoC Available",
+  "headline": "Ubuntu Snap flaw lets local users gain full system control",
   "generated_date": "2026-03-28",
   "status": "ACTIVE",
   "severity": {

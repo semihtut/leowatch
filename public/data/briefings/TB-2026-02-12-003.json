@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-12-003",
   "title": "GNU InetUtils telnetd 11-Year Authentication Bypass: Trivial Root Shell via USER Environment Variable Under Mass Exploitation by rwxrwx Group (CVE-2026-24061, CISA KEV)",
+  "headline": "Old GNU telnetd flaw gives attackers a root shell and is widely exploited",
   "generated_date": "2026-02-12",
   "status": "ACTIVE",
   "severity": {

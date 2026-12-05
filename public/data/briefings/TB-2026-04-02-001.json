@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-04-02-001",
   "title": "Google Chrome WebGPU Use-After-Free Zero-Day CVE-2026-5281 (CISA KEV): Dawn Component Memory Corruption Enables Sandbox Escape — Fourth Actively Exploited Chrome Zero-Day of 2026, Federal Patch Deadline April 15",
+  "headline": "Google Chrome WebGPU flaw is exploited, prompting an emergency update",
   "generated_date": "2026-04-02",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-04-15"

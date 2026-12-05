@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-02-003",
   "title": "Juniper Networks PTX Series Router Critical Unauthenticated Root RCE via On-Box Anomaly Detection Framework Misconfiguration Enables Complete Network Infrastructure Takeover (CVE-2026-21902, CVSS 9.8)",
+  "headline": "Juniper PTX routers have a flaw that lets attackers run code as root",
   "generated_date": "2026-03-02",
   "status": "ACTIVE",
   "severity": {

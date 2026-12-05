@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-17-003",
   "title": "BQTLock and GREENBLOOD: Emerging Ransomware Families Combine Stealth Process Injection, Rapid ChaCha8 Encryption, and TOR-Based Extortion for Maximum Business Disruption",
+  "headline": "New ransomware families BQTLock and GREENBLOOD aim for fast, stealthy attacks",
   "generated_date": "2026-02-17",
   "status": "ACTIVE",
   "severity": {

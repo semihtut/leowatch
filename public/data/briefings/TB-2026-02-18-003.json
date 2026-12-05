@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-18-003",
   "title": "Keenadu Android Firmware Backdoor: Supply Chain Compromise Embeds Multi-Stage Loader in Tablet Firmware via Signed OTA Updates, Enabling Full Remote Device Control Across 13,000+ Devices Worldwide",
+  "headline": "Android tablets shipped with the Keenadu backdoor hidden in their firmware",
   "generated_date": "2026-02-18",
   "status": "ACTIVE",
   "severity": {

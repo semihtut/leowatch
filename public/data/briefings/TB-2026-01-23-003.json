@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-23-003",
   "title": "SecretBreak: Critical Cross-Namespace Secret Access in External Secrets Operator (CVSS 9.3)",
+  "headline": "External Secrets Operator flaw lets Kubernetes users read other teams' secrets",
   "generated_date": "2026-01-23",
   "status": "ACTIVE",
   "severity": {

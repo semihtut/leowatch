@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-12-002",
   "title": "WatchGuard Firebox IKEv2 VPN Zero-Day: Unauthenticated Out-of-Bounds Write Enables Root RCE on 125,000+ Firewalls (CVE-2025-14733, CISA KEV)",
+  "headline": "WatchGuard Firebox firewalls under attack through a VPN flaw",
   "generated_date": "2026-02-12",
   "status": "ACTIVE",
   "severity": {

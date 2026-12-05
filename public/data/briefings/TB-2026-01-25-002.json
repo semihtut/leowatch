@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-25-002",
   "title": "ShinyHunters SSO Vishing Campaign Targeting Cloud Identity Providers",
+  "headline": "ShinyHunters hackers use phone phishing to break into cloud login systems",
   "generated_date": "2026-01-25",
   "status": "ACTIVE",
   "severity": {
@@ -10,7 +11,17 @@
     "cisa_deadline": null
   },
   "cves": [],
-  "tags": ["cloud", "identity", "okta", "microsoft-entra", "google-workspace", "sso", "vishing", "social-engineering", "saas"],
+  "tags": [
+    "cloud",
+    "identity",
+    "okta",
+    "microsoft-entra",
+    "google-workspace",
+    "sso",
+    "vishing",
+    "social-engineering",
+    "saas"
+  ],
   "affected_products": [
     "Okta Identity Cloud",
     "Microsoft Entra ID (Azure AD)",
@@ -39,11 +50,26 @@
     }
   ],
   "timeline": [
-    {"date": "2026-01-15", "event": "Initial reports of targeted vishing calls impersonating IT support"},
-    {"date": "2026-01-20", "event": "Okta detects pattern of SSO credential theft via voice phishing"},
-    {"date": "2026-01-22", "event": "Okta issues security advisory about custom vishing kits"},
-    {"date": "2026-01-23", "event": "ShinyHunters claims responsibility for campaign on dark web"},
-    {"date": "2026-01-24", "event": "Multiple organizations report SaaS data breaches linked to SSO compromise"}
+    {
+      "date": "2026-01-15",
+      "event": "Initial reports of targeted vishing calls impersonating IT support"
+    },
+    {
+      "date": "2026-01-20",
+      "event": "Okta detects pattern of SSO credential theft via voice phishing"
+    },
+    {
+      "date": "2026-01-22",
+      "event": "Okta issues security advisory about custom vishing kits"
+    },
+    {
+      "date": "2026-01-23",
+      "event": "ShinyHunters claims responsibility for campaign on dark web"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "Multiple organizations report SaaS data breaches linked to SSO compromise"
+    }
   ],
   "simple_summary": {
     "what_happened": "The ShinyHunters extortion gang has launched a sophisticated voice phishing (vishing) campaign targeting employees at organizations using cloud identity providers. Attackers call victims pretending to be IT support, using custom phishing kits designed for voice-based social engineering. They capture SSO credentials and real-time MFA codes to breach corporate SaaS platforms and steal data for extortion.",
@@ -62,34 +88,120 @@
   },
   "mitre_attack": {
     "tactics": [
-      {"tactic": "Initial Access", "technique_id": "T1566.004", "technique_name": "Phishing: Spearphishing Voice", "description": "Voice calls impersonating IT support to socially engineer credentials"},
-      {"tactic": "Credential Access", "technique_id": "T1111", "technique_name": "Multi-Factor Authentication Interception", "description": "Real-time MFA codes captured during phone call"},
-      {"tactic": "Initial Access", "technique_id": "T1078.004", "technique_name": "Valid Accounts: Cloud Accounts", "description": "Stolen SSO credentials provide legitimate cloud access"},
-      {"tactic": "Collection", "technique_id": "T1530", "technique_name": "Data from Cloud Storage Object", "description": "Data exfiltration from connected SaaS platforms"},
-      {"tactic": "Exfiltration", "technique_id": "T1567.002", "technique_name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage", "description": "Data stolen through legitimate cloud services"}
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1566.004",
+        "technique_name": "Phishing: Spearphishing Voice",
+        "description": "Voice calls impersonating IT support to socially engineer credentials"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1111",
+        "technique_name": "Multi-Factor Authentication Interception",
+        "description": "Real-time MFA codes captured during phone call"
+      },
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1078.004",
+        "technique_name": "Valid Accounts: Cloud Accounts",
+        "description": "Stolen SSO credentials provide legitimate cloud access"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1530",
+        "technique_name": "Data from Cloud Storage Object",
+        "description": "Data exfiltration from connected SaaS platforms"
+      },
+      {
+        "tactic": "Exfiltration",
+        "technique_id": "T1567.002",
+        "technique_name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+        "description": "Data stolen through legitimate cloud services"
+      }
     ]
   },
   "detection_guidance": {
     "summary": "Monitor for anomalous SSO authentication patterns including unusual login times, geographic impossibilities, new device registrations, and bulk access to multiple SaaS applications. Correlate with helpdesk ticket systems to identify social engineering attempts.",
     "log_sources": [
-      {"source": "Okta System Log", "description": "Authentication events and MFA challenges", "priority": "Critical"},
-      {"source": "Microsoft Entra Sign-in Logs", "description": "Azure AD authentication and conditional access", "priority": "Critical"},
-      {"source": "Google Workspace Admin Logs", "description": "Login events and security alerts", "priority": "Critical"},
-      {"source": "SaaS Application Audit Logs", "description": "Access logs from connected apps", "priority": "High"}
+      {
+        "source": "Okta System Log",
+        "description": "Authentication events and MFA challenges",
+        "priority": "Critical"
+      },
+      {
+        "source": "Microsoft Entra Sign-in Logs",
+        "description": "Azure AD authentication and conditional access",
+        "priority": "Critical"
+      },
+      {
+        "source": "Google Workspace Admin Logs",
+        "description": "Login events and security alerts",
+        "priority": "Critical"
+      },
+      {
+        "source": "SaaS Application Audit Logs",
+        "description": "Access logs from connected apps",
+        "priority": "High"
+      }
     ],
     "what_to_look_for": [
-      {"indicator": "Impossible travel", "log_field": "geo.distance > 500km AND time.delta < 1h", "severity": "Critical"},
-      {"indicator": "New device + sensitive app access", "log_field": "device.registered=false FOLLOWED BY app.name IN sensitive_apps", "severity": "Critical"},
-      {"indicator": "Bulk application access", "log_field": "event='app.access' COUNT > 10 WITHIN 30m", "severity": "High"},
-      {"indicator": "MFA fatigue pattern", "log_field": "event='mfa.challenge' COUNT > 3 WITHIN 5m", "severity": "High"},
-      {"indicator": "Bulk data download", "log_field": "event='data.export' size > threshold", "severity": "Critical"}
+      {
+        "indicator": "Impossible travel",
+        "log_field": "geo.distance > 500km AND time.delta < 1h",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "New device + sensitive app access",
+        "log_field": "device.registered=false FOLLOWED BY app.name IN sensitive_apps",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Bulk application access",
+        "log_field": "event='app.access' COUNT > 10 WITHIN 30m",
+        "severity": "High"
+      },
+      {
+        "indicator": "MFA fatigue pattern",
+        "log_field": "event='mfa.challenge' COUNT > 3 WITHIN 5m",
+        "severity": "High"
+      },
+      {
+        "indicator": "Bulk data download",
+        "log_field": "event='data.export' size > threshold",
+        "severity": "Critical"
+      }
     ]
   },
   "immediate_actions": [
-    {"priority": 1, "action": "Send vishing awareness alert", "description": "Notify all employees about ongoing campaign immediately", "command": null},
-    {"priority": 2, "action": "Deploy phishing-resistant MFA", "description": "Roll out FIDO2/WebAuthn hardware keys for privileged users", "command": null},
-    {"priority": 3, "action": "Enable MFA number matching", "description": "Require number matching for push notifications in Okta/Entra", "command": null},
-    {"priority": 4, "action": "Review recent SSO logins", "description": "Audit last 7 days for anomalies - new devices, locations", "command": null},
-    {"priority": 5, "action": "Enable impossible travel alerts", "description": "Configure identity provider alerting for geographic anomalies", "command": null}
+    {
+      "priority": 1,
+      "action": "Send vishing awareness alert",
+      "description": "Notify all employees about ongoing campaign immediately",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Deploy phishing-resistant MFA",
+      "description": "Roll out FIDO2/WebAuthn hardware keys for privileged users",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Enable MFA number matching",
+      "description": "Require number matching for push notifications in Okta/Entra",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Review recent SSO logins",
+      "description": "Audit last 7 days for anomalies - new devices, locations",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Enable impossible travel alerts",
+      "description": "Configure identity provider alerting for geographic anomalies",
+      "command": null
+    }
   ]
 }

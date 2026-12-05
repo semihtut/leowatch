@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-02-002",
   "title": "n8n Workflow Automation Platform Critical RCE CVE-2026-21858 (CVSS 10.0) \"Ni8mare\": Content-Type Confusion in Form Webhook Enables Unauthenticated Full System Compromise — 100,000 Exposed Instances, PoC Published, CISA KEV Linked Chain",
+  "headline": "n8n flaw nicknamed Ni8mare lets attackers take over servers",
   "generated_date": "2026-04-02",
   "status": "ACTIVE",
   "severity": {

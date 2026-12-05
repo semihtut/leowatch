@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-01-28-001",
   "title": "Microsoft Office Zero-Day: Emergency Patch for Actively Exploited OLE/COM Bypass (CISA KEV)",
+  "headline": "Microsoft Office flaw is exploited, so Microsoft ships an emergency fix",
   "generated_date": "2026-01-28",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-16"

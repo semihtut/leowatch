@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-09-001",
   "title": "D-Link Legacy DSL Router CISA KEV Unauthenticated Command Injection via dnscfg.cgi Enables Full RCE and Mass DNS Hijacking on Hundreds of Thousands of End-of-Life Devices with No Patch Available (CVE-2026-0625, CVSS 9.8)",
+  "headline": "Attackers exploit a flaw in discontinued D-Link DSL routers",
   "generated_date": "2026-03-09",
   "status": "ACTIVE",
   "severity": {

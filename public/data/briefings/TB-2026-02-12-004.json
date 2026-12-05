@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-12-004",
   "title": "Fortinet FortiClientEMS Unauthenticated SQL Injection to RCE: Public PoC Targets Enterprise Endpoint Management with xp_cmdshell Exploitation Chain (CVE-2026-21643)",
+  "headline": "Fortinet FortiClientEMS flaw can lead to code execution, exploit code is public",
   "generated_date": "2026-02-12",
   "status": "ACTIVE",
   "severity": {
@@ -26,7 +27,7 @@
     "Organizations using FortiClientEMS for endpoint management",
     "Microsoft SQL Server (backend database component)"
   ],
-  "sources_analyzed": 15,
+  "sources_analyzed": 16,
   "sources": [
     {
       "name": "NVD - CVE-2026-21643",
@@ -117,6 +118,12 @@
       "url": "https://cvefeed.io/vuln/detail/CVE-2026-21643",
       "date": "2026-02-06",
       "type": "Research"
+    },
+    {
+      "name": "Fortinet PSIRT FG-IR-25-1142: SQLi in administrative interface (CVE-2026-21643)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-25-1142",
+      "date": "2026-02-06",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

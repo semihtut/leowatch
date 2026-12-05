@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-09-002",
   "title": "Cisco Catalyst SD-WAN Manager CVE-2026-20122 and CVE-2026-20128 Under Active Exploitation: Authenticated File Overwrite and DCA Credential Disclosure Enable Web Shell Deployment and Cross-Instance Lateral Movement in Enterprise SD-WAN Infrastructure",
+  "headline": "Cisco SD-WAN Manager flaws are being exploited by attackers",
   "generated_date": "2026-03-09",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.5,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-26"

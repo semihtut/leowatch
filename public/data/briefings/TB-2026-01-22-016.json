@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-22-016",
   "title": "React2Shell: Critical RCE in React Server Components (CVSS 10.0, CISA KEV)",
+  "headline": "React Server Components flaw lets attackers run code and is exploited",
   "generated_date": "2026-01-22",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-20-001",
   "title": "PromptSpy: First Android Malware to Weaponize Google Gemini AI at Runtime for Automated Persistence, Enabling VNC Remote Access, PIN Capture, and AI-Driven UI Navigation on Infected Devices",
+  "headline": "PromptSpy Android malware uses Google Gemini to stay on infected phones",
   "generated_date": "2026-02-20",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-07-002",
   "title": "Rockwell Automation Logix PLC Hardcoded Cryptographic Key Authentication Bypass CISA KEV: Unauthenticated Attackers Impersonate Engineering Workstations to Modify Industrial Control System Logic (CVE-2021-22681)",
+  "headline": "Rockwell Automation PLC flaw is exploited and added to the CISA must-patch list",
   "generated_date": "2026-03-07",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-15-001",
   "title": "Microsoft SharePoint Server Authenticated RCE via Improper Input Validation Patched in March 2026 Patch Tuesday — On-Premises Deployments at Risk (CVE-2026-26106)",
+  "headline": "Microsoft SharePoint flaw lets logged-in users run code on the server",
   "generated_date": "2026-03-15",
   "status": "ACTIVE",
   "severity": {

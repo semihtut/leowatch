@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-08-002",
   "title": "Flowise AI Agent Builder Maximum Severity RCE (CVE-2025-59528, CVSS 10.0): Unauthenticated Attackers Inject Arbitrary Node.js Code via CustomMCP Endpoint to Achieve Full System Compromise — 12,000+ Exposed Instances, Active Exploitation Confirmed, Upgrade to 3.0.6 Required",
+  "headline": "Flowise AI agent builder has a maximum-severity code execution flaw",
   "generated_date": "2026-04-08",
   "status": "ACTIVE",
   "severity": {

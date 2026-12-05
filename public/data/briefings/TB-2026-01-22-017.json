@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-22-017",
   "title": "Storm-0501: Cloud-Native Ransomware Targeting Hybrid Azure Environments",
+  "headline": "Storm-0501 hackers shift from on-premises ransomware to Azure cloud attacks",
   "generated_date": "2026-01-22",
   "status": "ACTIVE",
   "severity": {

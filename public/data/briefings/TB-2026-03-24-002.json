@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-24-002",
   "title": "Interlock Ransomware Exploits Cisco Secure Firewall Management Center Zero-Day CVE-2026-20131 (CVSS 10.0): Unauthenticated Java Deserialization Achieves Root Access on Enterprise Firewalls, Exploited 36 Days Before Patch",
+  "headline": "Interlock ransomware exploited a Cisco firewall management flaw before a patch",
   "generated_date": "2026-03-24",
   "status": "ACTIVE",
   "severity": {
@@ -27,7 +28,7 @@
     "Cisco Secure Firewall Management Center (FMC) - versions prior to the March 4, 2026 patch",
     "Enterprise networks managed by vulnerable Cisco FMC deployments"
   ],
-  "sources_analyzed": 14,
+  "sources_analyzed": 8,
   "sources": [
     {
       "name": "The Hacker News: Interlock Ransomware Exploits Cisco FMC Zero-Day CVE-2026-20131 for Root Access",
@@ -70,6 +71,12 @@
       "url": "https://blog.lufsec.com/cisco-cve-2026-20131-zero-day-exploited-by-interlock-ransomware/",
       "date": "2026-03-18",
       "type": "Research"
+    },
+    {
+      "name": "Cisco: Cisco Secure Firewall Management Center Software Remote Code Execution Vulnerability (cisco-sa-fmc-rce-NKhnULJh)",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-rce-NKhnULJh",
+      "date": "2026-03-04",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

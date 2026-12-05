@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-25-001",
   "title": "GlassWorm Supply-Chain Attack Expands to 72 Malicious Open VSX Extensions: Transitive Dependency Hijacking Targets Developer Environments via Solana-Based C2 Resolution",
+  "headline": "GlassWorm malware campaign spreads to 72 malicious Open VSX extensions",
   "generated_date": "2026-03-25",
   "status": "ACTIVE",
   "severity": {

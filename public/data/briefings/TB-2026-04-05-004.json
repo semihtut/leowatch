@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-05-004",
   "title": "F5 BIG-IP APM Unauthenticated RCE CVE-2025-53521 (CISA KEV, Deadline March 30): Pre-Auth Stack Overflow Reclassified from DoS — Nation-State Exploitation Confirmed, 14,000+ Internet-Exposed Instances, Web Shells Deployed",
+  "headline": "F5 BIG-IP APM flaw once rated minor is now exploited and on the CISA list",
   "generated_date": "2026-04-05",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-13-001",
   "title": "n8n Workflow Automation Platform Critical RCE via Expression Injection Exploited in the Wild: CISA KEV Added with March 25 Federal Deadline (CVE-2025-68613)",
+  "headline": "n8n flaw lets attackers run code and is being exploited",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {

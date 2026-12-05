@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-01-25-005",
   "title": "Zimbra Collaboration Suite PHP Remote File Inclusion - Active Exploitation (CISA KEV)",
+  "headline": "Zimbra email platform flaw lets attackers include files and is exploited",
   "generated_date": "2026-01-25",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.1,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-12"
@@ -24,7 +25,7 @@
   "affected_products": [
     "Synacor Zimbra Collaboration Suite (ZCS)"
   ],
-  "sources_analyzed": 2,
+  "sources_analyzed": 3,
   "sources": [
     {
       "name": "CISA KEV Catalog",
@@ -37,6 +38,12 @@
       "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-active-exploitation-of-four-enterprise-software-bugs/",
       "date": "2026-01-23",
       "type": "News"
+    },
+    {
+      "name": "Zimbra: Zimbra Releases/10.1.13 (Security Fixes table lists CVE-2025-68645)",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Releases/10.1.13",
+      "date": "2025-11-06",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-26-002",
   "title": "APT28 Exploits Zimbra ZCS Stored XSS CVE-2025-66376 in Zero-Click Operation GhostMail: Russian State Hackers Steal Session Tokens and 90 Days of Email Data from Ukrainian Government Agencies — CISA KEV Deadline April 1",
+  "headline": "Russian military hackers exploit a Zimbra email flaw in a zero-click campaign",
   "generated_date": "2026-03-26",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.2,
     "cisa_kev": true,
     "cisa_deadline": "2026-04-01"

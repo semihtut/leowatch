@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-07-003",
   "title": "Mbed TLS / TF-PSA-Crypto Critical FFDH Key Exchange Vulnerability (CVE-2026-34872, CVSS 9.1): Attacker Forces Predictable Diffie-Hellman Shared Secret to Break Encryption — IoT and Embedded Devices at Mass Risk, Upgrade to 3.6.6 Required",
+  "headline": "Mbed TLS flaw in key exchange puts IoT and embedded devices at risk",
   "generated_date": "2026-04-07",
   "status": "ACTIVE",
   "severity": {

@@ -41,32 +41,30 @@ test('expectedLevel: CVSS band table', () => {
   for (const [cvss, level] of t) assert.equal(rules.expectedLevel({ cvss }), level, `cvss ${cvss}`);
 });
 
-test('expectedLevel: KEV / exploited exception only lifts High to Critical', () => {
-  assert.equal(rules.expectedLevel({ cvss: 7.5, cisa_kev: true }), 'Critical');
-  assert.equal(rules.expectedLevel({ cvss: 8.9, exploited_in_wild: true }), 'Critical');
+test('expectedLevel: KEV / exploited_in_wild do not change the level', () => {
+  assert.equal(rules.expectedLevel({ cvss: 7.5, cisa_kev: true }), 'High');
+  assert.equal(rules.expectedLevel({ cvss: 8.9, exploited_in_wild: true }), 'High');
   assert.equal(rules.expectedLevel({ cvss: 6.9, cisa_kev: true }), 'Medium');
-  assert.equal(rules.expectedLevel({ cvss: 7.5, cisa_kev: false }), 'High');
+  assert.equal(rules.expectedLevel({ cvss: 9.1, cisa_kev: false }), 'Critical');
 });
 
 test('expectedLevel: no CVSS (missing, null or 0) is not judged', () => {
   for (const cvss of [undefined, null, 0]) assert.equal(rules.expectedLevel({ cvss }), null);
 });
 
-test('validator accepts a briefing that follows the rule', () => {
+test('validator accepts a level equal to the CVSS band', () => {
   assert.equal(errs(make()), '');
-  assert.equal(errs(sev('Critical', 7.5, { cisa_kev: true })), '');
-  assert.equal(errs(sev('Critical', 8.0, { exploited_in_wild: true })), '');
-  assert.equal(errs(sev('High', 7.5)), '');
+  assert.equal(errs(sev('High', 7.5, { cisa_kev: true })), '');
+  assert.equal(errs(sev('High', 8.0, { exploited_in_wild: true })), '');
+  assert.equal(errs(sev('Medium', 5.0)), '');
 });
 
-test('validator rejects a level below the CVSS band', () => {
-  assert.match(errs(sev('High', 9.8)), /below/i);
-  assert.match(errs(sev('Medium', 7.5)), /below/i);
-});
-
-test('validator rejects Critical with CVSS < 9 and no KEV / exploited_in_wild', () => {
-  assert.match(errs(sev('Critical', 8.8)), /Critical/);
-  assert.match(errs(sev('Critical', 7.7)), /Critical/);
+test('validator rejects a level that differs from the CVSS band', () => {
+  assert.match(errs(sev('High', 9.8)), /CVSS/);
+  assert.match(errs(sev('Medium', 7.5)), /CVSS/);
+  assert.match(errs(sev('Critical', 8.8)), /CVSS/);
+  assert.match(errs(sev('Critical', 7.7, { cisa_kev: true })), /CVSS/);
+  assert.match(errs(sev('Critical', 8.0, { exploited_in_wild: true })), /CVSS/);
 });
 
 test('validator does not judge level when there is no CVSS', () => {
@@ -182,11 +180,23 @@ test('computeStats counts only listed briefings', (t) => {
   write(dir, make({ briefing_id: 'TB-2026-01-01-001' }));
   write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: { level: 'Critical', cvss: 9.8, cisa_kev: true } }));
   write(dir, make({ briefing_id: 'TB-2026-01-01-003' }));
-  const stats = rules.computeStats(dir, ['TB-2026-01-01-001', 'TB-2026-01-01-002'], { activeExploits: 15 });
+  const stats = rules.computeStats(dir, ['TB-2026-01-01-001', 'TB-2026-01-01-002']);
   assert.equal(stats.total, 2);
   assert.equal(stats.critical, 2);
   assert.equal(stats.cisaKev, 1);
-  assert.equal(stats.activeExploits, 15);
+  assert.equal(stats.activeExploits, 1);
+});
+
+test('activeExploits counts KEV, exploited_in_wild or actively-exploited tag, listed only', (t) => {
+  const { dir } = sandbox(t);
+  const sv = (extra) => ({ level: 'High', cvss: 7.5, ...extra });
+  write(dir, make({ briefing_id: 'TB-2026-01-01-001', severity: sv({ cisa_kev: true }) }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: sv({ exploited_in_wild: true }) }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-003', severity: sv({}), tags: ['x', 'actively-exploited'] }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-004', severity: sv({}) }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-005', severity: sv({ cisa_kev: true }) })); // unlisted
+  const ids = ['TB-2026-01-01-001', 'TB-2026-01-01-002', 'TB-2026-01-01-003', 'TB-2026-01-01-004'];
+  assert.equal(rules.computeStats(dir, ids).activeExploits, 3);
 });
 
 test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
@@ -196,7 +206,7 @@ test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
     fs.copyFileSync(path.join(__dirname, f), path.join(root, 'scripts', f));
   }
   write(dir, make({ briefing_id: 'TB-2026-01-01-001', severity: { level: 'Critical', cvss: 7.7, cisa_kev: false } }));
-  write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: { level: 'High', cvss: 7.5, cisa_kev: true } }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: { level: 'Medium', cvss: 7.5, cisa_kev: true } }));
   write(dir, make({ briefing_id: 'TB-2026-01-01-003', cves: [], severity: { level: 'High', cvss: null } }));
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(['TB-2026-01-01-002', 'TB-2026-01-01-001']));
   seedMain(root);
@@ -209,11 +219,11 @@ test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
   const first = run();
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /TB-2026-01-01-001: Critical -> High/);
-  assert.match(first.stdout, /TB-2026-01-01-002: High -> Critical/);
+  assert.match(first.stdout, /TB-2026-01-01-002: Medium -> High/);
   assert.match(first.stdout, /no CVSS[\s\S]*TB-2026-01-01-003/);
   const level = (id) => JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8')).severity.level;
   assert.equal(level('TB-2026-01-01-001'), 'High');
-  assert.equal(level('TB-2026-01-01-002'), 'Critical');
+  assert.equal(level('TB-2026-01-01-002'), 'High');
   assert.equal(level('TB-2026-01-01-003'), 'High');
   const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
   assert.ok(Array.isArray(index));
@@ -225,8 +235,9 @@ test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
   assert.doesNotMatch(second.stdout, / -> /);
   const main = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8'));
   assert.equal(main.stats.total, 3);
-  assert.equal(main.stats.high, 2);
-  assert.equal(main.stats.critical, 1);
+  assert.equal(main.stats.high, 3);
+  assert.equal(main.stats.critical, 0);
+  assert.equal(main.stats.activeExploits, 1);
   assert.deepEqual(fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).slice(0, 3), snapshot.slice(0, 3));
 });
 
@@ -243,8 +254,8 @@ test('migrate-briefings: --headlines validates length, --vendor appends once', (
   const hl = path.join(root, 'h.json');
   fs.writeFileSync(hl, JSON.stringify({ 'TB-2026-01-01-001': 'Short headline', 'TB-2026-01-01-002': 'y'.repeat(81) }));
   const vd = path.join(root, 'v.json');
-  const vendor = { name: 'Vendor X', url: 'https://x.example.org/adv', date: '2026-01-03', type: 'Vendor Advisory' };
-  fs.writeFileSync(vd, JSON.stringify({ 'TB-2026-01-01-001': vendor, 'TB-2026-01-01-002': null }));
+  const vendor = { name: 'Vendor X', url: 'https://x.example.org/adv', date: '2026-01-03', type: 'Vendor Advisory', verified: true };
+  fs.writeFileSync(vd, JSON.stringify({ 'TB-2026-01-01-001': vendor, 'TB-2026-01-01-002': { none: 'no advisory' } }));
   const run = () => spawnSync(process.execPath, [path.join(root, 'scripts/migrate-briefings.cjs'), '--headlines', hl, '--vendor', vd], { encoding: 'utf8' });
   const r = run();
   assert.equal(r.status, 0, r.stderr);
@@ -256,6 +267,8 @@ test('migrate-briefings: --headlines validates length, --vendor appends once', (
   assert.equal(b2.headline, 'Vendor patches critical flaw'); // unchanged
   assert.equal(b1.sources.length, 9);
   assert.equal(b1.sources_analyzed, 9);
+  assert.ok(!('verified' in b1.sources[8]));
+  assert.equal(b2.sources.length, 8);
   const main = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8'));
   assert.equal(main.briefings.find((b) => b.id === 'TB-2026-01-01-001').headline, 'Short headline');
 });

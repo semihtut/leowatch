@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-05-006",
   "title": "Aqua Security Trivy Supply Chain Compromise CVE-2026-33634 (CISA KEV, Deadline April 9): TeamPCP Backdoors 76 GitHub Action Version Tags — 1,000+ Cloud Environments Infected, 500K+ Credentials Exfiltrated via Poisoned Security Scanner",
+  "headline": "Trivy security scanner turned into a malware carrier in a TeamPCP attack",
   "generated_date": "2026-04-05",
   "status": "ACTIVE",
   "severity": {

@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-27-003",
   "title": "Ubiquiti UniFi Network Application Path Traversal CVE-2026-22557 (CVSS 10.0): Unauthenticated Account Takeover Threatens 88,000 Internet-Exposed Controllers — Chained with NoSQL Injection CVE-2026-22558 for Full Admin Compromise",
+  "headline": "Ubiquiti UniFi Network Application flaw gives attackers unauthenticated access",
   "generated_date": "2026-03-27",
   "status": "ACTIVE",
   "severity": {

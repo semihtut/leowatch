@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-09-003",
   "title": "North Korean UNC1069 (Sapphire Sleet) Contagious Interview Expansion: 1,700 Malicious Packages Distributed Across npm, PyPI, Go, Rust, and PHP Ecosystems via Developer Social Engineering — WAVESHAPER.V2 RAT Harvests Cloud Credentials and CI/CD Pipeline Secrets at Scale",
+  "headline": "North Korean hackers push about 1,700 malicious software packages to developers",
   "generated_date": "2026-04-09",
   "status": "ACTIVE",
   "severity": {

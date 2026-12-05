@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-002",
   "title": "Ping Identity PingIDM Flaws CVE-2026-80325 and CVE-2026-80326 (CVSS 9.3, CISA KEV): Low-Privileged Users Can Run Scripts and Bypass Access Controls — Patch and Update Policy Configuration by December 7",
+  "headline": "PingIDM flaws let low-level users exceed their permissions and are exploited",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {

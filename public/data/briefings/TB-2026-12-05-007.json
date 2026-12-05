@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-007",
   "title": "Mitel MiCollab AWV: Five Unauthenticated Flaws (CVE-2026-133323, CVSS 10.0, CISA KEV) Exploited Before Patch to Reach Active Directory — Patch, Hunt, and Note a Newer Unpatched Mitel Warning",
+  "headline": "Mitel MiCollab flaws let attackers in without logging in and are exploited",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {

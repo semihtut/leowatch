@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-30-001",
   "title": "TeamPCP Telnyx PyPI Supply Chain Attack: WAV Steganography Credential Stealer Targets 742,000+ Downloads in Escalating Multi-Package Campaign — Pivot to Vect Ransomware Monetization",
+  "headline": "TeamPCP hackers publish malicious versions of the telnyx Python package",
   "generated_date": "2026-03-30",
   "status": "ACTIVE",
   "severity": {

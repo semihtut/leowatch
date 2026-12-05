@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-28-001",
   "title": "Aqua Security Trivy Supply Chain Attack CVE-2026-33634 (CVSS 9.4): TeamPCP Injects CanisterWorm Credential-Stealing Malware into 76 Version Tags — Blockchain-Based C2 Infrastructure Propagates to 141+ npm Packages",
+  "headline": "Trivy security scanner was secretly compromised by the TeamPCP hacking group",
   "generated_date": "2026-03-28",
   "status": "ACTIVE",
   "severity": {

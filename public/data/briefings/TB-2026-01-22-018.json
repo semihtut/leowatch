@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-22-018",
   "title": "IngressNightmare: Critical Kubernetes RCE Chain Exposing 43% of Cloud Environments (CVSS 9.8)",
+  "headline": "Kubernetes Ingress NGINX flaws could expose many cloud clusters to takeover",
   "generated_date": "2026-01-22",
   "status": "ACTIVE",
   "severity": {

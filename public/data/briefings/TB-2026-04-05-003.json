@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-04-05-003",
   "title": "Cisco Secure Firewall Management Center Unauthenticated RCE CVE-2026-20131 (CVSS 10.0, CISA KEV): Insecure Java Deserialization Grants Root Access — Interlock Ransomware Exploited as Zero-Day 36 Days Before Disclosure, Entire Managed Firewall Estate at Risk",
+  "headline": "Cisco Firewall Management Center flaw allows code execution without logging in",
   "generated_date": "2026-04-05",
   "status": "ACTIVE",
   "severity": {

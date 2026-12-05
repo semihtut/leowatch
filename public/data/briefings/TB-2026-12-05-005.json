@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-005",
   "title": "Rejetto HTTP File Server CVE-2026-61500 (CISA KEV): Weak Random Numbers Let Attackers Forge Admin Sessions and Run Code — Upgrade HFS to 3.2.1 or Later and Check for Compromise",
+  "headline": "Rejetto HTTP File Server login sessions can be forged due to weak randomness",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {

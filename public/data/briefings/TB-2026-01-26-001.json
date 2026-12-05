@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-01-26-001",
   "title": "SAP Critical Vulnerabilities: S/4HANA SQL Injection and Wily RCE Threaten Enterprise Financial Systems",
+  "headline": "SAP patches three maximum-severity flaws in finance and monitoring systems",
   "generated_date": "2026-01-26",
   "status": "ACTIVE",
   "severity": {

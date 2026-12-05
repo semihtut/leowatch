@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-03-31-003",
   "title": "Langflow AI Platform Critical RCE (CVE-2026-33017) Exploited Within 20 Hours of Disclosure — CISA KEV Added, JFrog Reports Patch Bypass in Latest Version",
+  "headline": "Langflow AI platform flaw was exploited within 20 hours of disclosure",
   "generated_date": "2026-03-31",
   "status": "ACTIVE",
   "severity": {
@@ -27,7 +28,7 @@
     "Langflow 1.9.0 (JFrog reports patch bypass still possible)",
     "Any cloud or self-hosted Langflow instance with public flow build endpoints exposed"
   ],
-  "sources_analyzed": 10,
+  "sources_analyzed": 11,
   "sources": [
     {
       "name": "Sysdig - CVE-2026-33017: How attackers compromised Langflow AI pipelines in 20 hours",
@@ -88,6 +89,12 @@
       "url": "https://www.anavem.com/en/news/cybersecurity/langflow-cve-2026-33017-exploited-20-hours-after-disclosure",
       "date": "2026-03-26",
       "type": "News"
+    },
+    {
+      "name": "Langflow (GitHub Security Advisory GHSA-vwmf-pq79-vjvx): Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
+      "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx",
+      "date": "2026-03-16",
+      "type": "Vendor Advisory"
     }
   ],
   "timeline": [

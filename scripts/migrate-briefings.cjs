@@ -4,7 +4,7 @@
  *
  *   node scripts/migrate-briefings.cjs [--dry-run] [--headlines <file.json>] [--vendor <file.json>]
  *
- * (a) applies the D2 severity rule to every briefing with a CVSS score (no-CVSS ones are only listed),
+ * (a) sets level = CVSS band (D2) for to every briefing with a CVSS score (no-CVSS ones are only listed),
  * (b) --headlines: map id -> headline (<= 80 chars; invalid ones are skipped and reported),
  * (c) --vendor: map id -> {name,url,date,type} | null (appended if the URL is not already a source),
  * (d) rebuilds briefings/index.json (plain array) and index.json briefings[] + stats from listed briefings.
@@ -32,7 +32,6 @@ const writeJson = (file, data) => {
   if (!dryRun) fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
 };
 const say = (m) => console.log(m);
-const IN_WILD = /exploited in the wild|actively exploited|in-the-wild|in the wild/i;
 
 function main() {
   const headlines = argValue('--headlines') ? readJson(argValue('--headlines')) : {};
@@ -44,7 +43,6 @@ function main() {
   if (!Array.isArray(listed)) throw new Error('briefings/index.json is not a plain array');
 
   const noCvss = [];
-  const downgradedMaybeExploited = [];
   const changes = { severity: 0, headline: 0, vendor: 0 };
   const briefings = new Map();
 
@@ -59,10 +57,6 @@ function main() {
       noCvss.push(`${id}: ${b.severity?.level} | cves=${(b.cves || []).length} | ${b.headline || b.title}`);
     } else if (b.severity.level !== want) {
       say(`${id}: ${b.severity.level} -> ${want} (cvss ${b.severity.cvss}, kev ${!!b.severity.cisa_kev})`);
-      if (rules.SEVERITY_LEVELS.indexOf(want) > rules.SEVERITY_LEVELS.indexOf(b.severity.level)) {
-        const text = JSON.stringify([b.simple_summary, b.timeline]);
-        if (IN_WILD.test(text)) downgradedMaybeExploited.push(id);
-      }
       b.severity.level = want;
       changes.severity++;
       dirty = true;
@@ -91,7 +85,7 @@ function main() {
 
     // (c) vendor advisory
     const v = vendors[id];
-    if (v) {
+    if (v && !v.none) {
       if (!v.name || !v.url || !v.date || !v.type) {
         say(`${id}: invalid vendor source skipped (needs name,url,date,type)`);
       } else if (!b.sources.some((s) => s.url === v.url)) {
@@ -164,7 +158,7 @@ function main() {
     }
   }
   const oldStats = main.stats;
-  main.stats = rules.computeStats(BRIEFINGS_DIR, ids, oldStats);
+  main.stats = rules.computeStats(BRIEFINGS_DIR, ids);
   if (JSON.stringify(oldStats) !== JSON.stringify(main.stats)) {
     say(`stats: ${JSON.stringify(oldStats)}\n    -> ${JSON.stringify(main.stats)}`);
   }
@@ -173,9 +167,6 @@ function main() {
   writeJson(MAIN_INDEX_FILE, main);
 
   say(`\nSummary: severity changes ${changes.severity}, headlines ${changes.headline}, vendor sources ${changes.vendor}`);
-  if (downgradedMaybeExploited.length) {
-    say(`\nDowngraded but text mentions in-the-wild exploitation (lead may set severity.exploited_in_wild: true and rerun): ${downgradedMaybeExploited.join(', ')}`);
-  }
   if (noCvss.length) {
     say(`\nBriefings with no CVSS (level left as is, review manually): ${noCvss.length}`);
     noCvss.forEach((l) => say(`  ${l}`));

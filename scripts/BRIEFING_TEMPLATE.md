@@ -113,11 +113,10 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 9. Severity kurali (asagida), kaynak kalite kurali (asagida)
 
 ### Severity rule (D2, enforced by add-briefing.cjs)
-- With a CVSS score, `severity.level` is the CVSS band: 9.0-10 Critical, 7.0-8.9 High, 4.0-6.9 Medium, 0.1-3.9 Low.
-- Exception: CVSS 7.0-8.9 AND (`cisa_kev: true` OR `exploited_in_wild: true`) is Critical.
-- `exploited_in_wild` (optional boolean) is true only when the briefing's own text or timeline says exploitation was observed, not merely possible.
-- The validator rejects a level below the band, and Critical with CVSS < 9 unless `cisa_kev` or `exploited_in_wild` is true.
-- No CVSS (breach, campaign): Critical = confirmed mass impact or active widespread exploitation of many orgs; High = confirmed incident, limited or unclear scope; Medium = credible but unconfirmed; Low = informational. Set `cvss` to null.
+- With a CVSS score, `severity.level` is exactly the CVSS band: 9.0-10 Critical, 7.0-8.9 High, 4.0-6.9 Medium, 0.1-3.9 Low. The validator rejects any other level.
+- CISA KEV and exploitation never change the level; they have their own badges. `cisa_kev` and `exploited_in_wild` (optional boolean, true only when the briefing's own text or timeline says exploitation was observed) are informational.
+- No CVSS (breach, campaign): set `cvss` to null. Critical = confirmed mass impact or active widespread exploitation of many orgs; High = confirmed incident, limited or unclear scope; Medium = credible but unconfirmed; Low = informational.
+- `stats.activeExploits` counts briefings with `cisa_kev`, `exploited_in_wild` or the tag `actively-exploited`.
 
 ### Source quality rule (D4, enforced by add-briefing.cjs)
 - Minimum 8 sources, not counting low-tier domains (forums, aggregators, SEO blogs): windowsforum.com, cyberkendra.com, threadlinqs.com, brandefense.io, medium.com, linkedin.com, reddit.com, youtube.com. They may be listed but do not count. The list is `LOW_TIER_DOMAINS` in `scripts/lib/briefing-rules.cjs`.

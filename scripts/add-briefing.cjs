@@ -101,7 +101,7 @@ function updateMainIndex(briefing) {
 
   // Stats come from the briefings listed in briefings/index.json only (not stray files)
   const listedIds = fs.existsSync(INDEX_FILE) ? JSON.parse(fs.readFileSync(INDEX_FILE, 'utf-8')) : [];
-  mainIndex.stats = computeStats(BRIEFINGS_DIR, listedIds, mainIndex.stats || {});
+  mainIndex.stats = computeStats(BRIEFINGS_DIR, listedIds);
 
   mainIndex.lastUpdated = new Date().toISOString();
   mainIndex.date = new Date().toISOString().split('T')[0];

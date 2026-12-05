@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-04-04-003",
   "title": "Operation TrueChaos: Chinese-Nexus Threat Actor Exploits TrueConf Zero-Day CVE-2026-3502 (CISA KEV, Deadline April 16) to Deliver Havoc C2 via Malicious Software Updates — Supply Chain Attack Compromises Southeast Asian Government Networks",
+  "headline": "Chinese-linked hackers exploited a TrueConf video conferencing zero-day",
   "generated_date": "2026-04-04",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-04-16"

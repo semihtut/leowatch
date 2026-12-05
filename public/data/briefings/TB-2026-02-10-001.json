@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-10-001",
   "title": "BeyondTrust Remote Support Pre-Auth RCE: AI-Discovered CVSS 9.9 Command Injection Exposes 11,000 Enterprise Instances (CVE-2026-1731)",
+  "headline": "BeyondTrust remote support flaw lets attackers run commands without logging in",
   "generated_date": "2026-02-10",
   "status": "ACTIVE",
   "severity": {

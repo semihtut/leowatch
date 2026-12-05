@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-07-003",
   "title": "Coruna iOS Exploit Kit CISA KEV: Nation-State-Grade 23-Exploit Framework Chains CVE-2023-41974 and CVE-2023-43000 to Steal Cryptocurrency from 42,000+ iPhones via Drive-By WebKit Compromise",
+  "headline": "Coruna iOS exploit kit chains 23 flaws to hack iPhones",
   "generated_date": "2026-03-07",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.8,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-26"

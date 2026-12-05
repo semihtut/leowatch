@@ -1,10 +1,11 @@
 {
   "briefing_id": "TB-2026-03-13-002",
   "title": "Ivanti Endpoint Manager Pre-Auth Authentication Bypass Grants Credential Vault Access: CISA KEV Demands Federal Patch by March 23 (CVE-2026-1603)",
+  "headline": "Ivanti Endpoint Manager flaw lets attackers bypass login and reach credentials",
   "generated_date": "2026-03-13",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 8.6,
     "cisa_kev": true,
     "cisa_deadline": "2026-03-23"

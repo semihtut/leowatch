@@ -1,6 +1,7 @@
 {
   "briefing_id": "TB-2026-02-17-002",
   "title": "Google Chrome First Zero-Day of 2026: CSS Use-After-Free Vulnerability Under Active Exploitation Enables In-Sandbox Code Execution (CVE-2026-2441)",
+  "headline": "Google Chrome flaw is exploited in attacks, the first Chrome zero-day of 2026",
   "generated_date": "2026-02-17",
   "status": "ACTIVE",
   "severity": {
