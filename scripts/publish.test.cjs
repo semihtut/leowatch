@@ -32,7 +32,11 @@ function makeRepo(t) {
   const repo = path.join(root, 'repo');
   git(root, 'init', '-q', '--bare', '-b', 'main', remote);
   git(root, 'init', '-q', '-b', 'main', repo);
-  for (const file of [INDEX, LIST, OLD, 'src/main.jsx']) write(repo, file);
+  // As in the real data, HEAD's indexes and files need not match one-to-one.
+  write(repo, OLD, briefing(OLD));
+  writeIndexes(repo, ['TB-2026-01-01-001', 'TB-2025-12-31-001']);
+  write(repo, 'public/data/briefings/TB-2025-12-30-001.json', briefing('TB-2025-12-30-001'));
+  write(repo, 'src/main.jsx');
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'init');
   git(repo, 'remote', 'add', 'origin', remote);
@@ -40,10 +44,19 @@ function makeRepo(t) {
   return { root, remote, repo };
 }
 
-function addBriefing(repo, file = NEW) {
-  write(repo, file, '{}\n');
-  write(repo, INDEX, 'updated\n');
-  write(repo, LIST, 'updated\n');
+const idOf = (file) => path.basename(file, '.json');
+const briefing = (file) => `${JSON.stringify({ briefing_id: idOf(file) })}\n`;
+const readList = (repo) => JSON.parse(fs.readFileSync(path.join(repo, LIST), 'utf8'));
+
+function writeIndexes(repo, ids) {
+  write(repo, INDEX, `${JSON.stringify({ briefings: ids.map((id) => ({ id })) })}\n`);
+  write(repo, LIST, `${JSON.stringify(ids)}\n`);
+}
+
+function addBriefing(repo, ...files) {
+  if (!files.length) files = [NEW];
+  for (const file of files) write(repo, file, briefing(file));
+  writeIndexes(repo, [...files.map(idOf), ...readList(repo)]);
 }
 
 const heads = ({ repo, remote }) => [git(repo, 'rev-parse', 'HEAD'), git(remote, 'rev-parse', 'main')];
@@ -63,9 +76,8 @@ function localDate() {
 test('commits only data files and pushes', (t) => {
   const repos = makeRepo(t);
   const { repo } = repos;
-  addBriefing(repo);
   const second = 'public/data/briefings/TB-2026-01-02-002.json';
-  write(repo, second, '{}\n');
+  addBriefing(repo, NEW, second);
   const dates = [localDate()];
 
   assert.deepEqual(publish(repo), { ids: ['TB-2026-01-02-001', 'TB-2026-01-02-002'] });
@@ -133,7 +145,7 @@ test('rejects when nothing is new', async (t) => {
   await t.test('clean', (t) => assertRejected(makeRepo(t), /nothing new/i));
   await t.test('only the indexes changed', (t) => {
     const repos = makeRepo(t);
-    write(repos.repo, INDEX, 'updated\n');
+    write(repos.repo, INDEX, '{"briefings":[]}\n');
     assertRejected(repos, /nothing new/i);
   });
 });
@@ -172,8 +184,13 @@ test('rejects when the remote is ahead, even with a stale tracking ref', (t) => 
   assertRejected(repos, /does not match origin\/main/);
 });
 
+const MARKERS = [
+  'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD',
+  'BISECT_LOG', 'rebase-apply', 'rebase-merge', 'sequencer',
+];
+
 test('rejects an operation in progress', async (t) => {
-  for (const marker of ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD']) {
+  for (const marker of MARKERS) {
     await t.test(marker, (t) => {
       const repos = makeRepo(t);
       addBriefing(repos.repo);
@@ -240,4 +257,112 @@ test('CLI prints the ids, and exits 1 on failure', (t) => {
   assert.equal(failed.status, 1);
   assert.equal(failed.stdout, '');
   assert.match(failed.stderr, /nothing new/i);
+});
+
+// Rejected before anything is staged.
+function assertInvalid(repos, pattern) {
+  assertRejected(repos, pattern);
+  assert.equal(git(repos.repo, 'diff', '--cached', '--name-only'), '', 'nothing staged');
+}
+
+test('rejects a broken new briefing', async (t) => {
+  const cases = {
+    'invalid JSON': [(file) => fs.writeFileSync(file, '{oops'), /TB-2026-01-02-001.*JSON/],
+    'null': [(file) => fs.writeFileSync(file, 'null'), /TB-2026-01-02-001.*briefing_id/],
+    'wrong id': [(file) => fs.writeFileSync(file, '{"briefing_id":"TB-2026-01-02-002"}'), /briefing_id/],
+    symlink: [
+      (file, root) => {
+        fs.renameSync(file, path.join(root, 'target.json'));
+        fs.symlinkSync(path.join(root, 'target.json'), file);
+      },
+      /TB-2026-01-02-001.*regular file/,
+    ],
+  };
+  for (const [name, [damage, pattern]] of Object.entries(cases)) {
+    await t.test(name, (t) => {
+      const repos = makeRepo(t);
+      addBriefing(repos.repo);
+      damage(path.join(repos.repo, NEW), repos.root);
+      assertInvalid(repos, pattern);
+    });
+  }
+});
+
+test('rejects a broken index', async (t) => {
+  const good = ['TB-2026-01-02-001', 'TB-2026-01-01-001', 'TB-2025-12-31-001'];
+  const bad = {
+    'invalid JSON': () => '<<<<<<<',
+    'wrong shape': (file) => (file === INDEX ? '[]' : '{"briefings":[]}'),
+    'bad entry': (file) => (file === INDEX ? '{"briefings":[null]}' : '[1]'),
+  };
+  const idSets = {
+    'new id missing': good.slice(1),
+    'old id dropped': good.slice(0, 2),
+    'unknown id added': [...good, 'TB-2026-01-09-001'],
+    'duplicate id': [...good, good[0]],
+    // On disk, but not in HEAD's index: still not allowed to appear.
+    'unindexed old file added': [...good, 'TB-2025-12-30-001'],
+  };
+  const render = (file, ids) =>
+    JSON.stringify(file === INDEX ? { briefings: ids.map((id) => ({ id })) } : ids);
+  for (const [name, ids] of Object.entries(idSets)) bad[name] = (file) => render(file, ids);
+
+  for (const target of [INDEX, LIST]) {
+    for (const [name, content] of Object.entries(bad)) {
+      await t.test(`${target}: ${name}`, (t) => {
+        const repos = makeRepo(t);
+        addBriefing(repos.repo);
+        write(repos.repo, target, content(target));
+        assertInvalid(repos, new RegExp(target.replaceAll('.', '\\.')));
+      });
+    }
+    await t.test(`${target}: left unchanged`, (t) => {
+      const repos = makeRepo(t);
+      addBriefing(repos.repo);
+      git(repos.repo, 'checkout', '-q', '--', target);
+      assertInvalid(repos, new RegExp(target.replaceAll('.', '\\.')));
+    });
+  }
+});
+
+function hook(repo, name, script) {
+  const file = path.join(repo, '.git/hooks', name);
+  fs.writeFileSync(file, `#!/bin/sh\n${script}\n`);
+  fs.chmodSync(file, 0o755);
+}
+
+test('a failed add says what failed', (t) => {
+  const repos = makeRepo(t);
+  addBriefing(repos.repo);
+  fs.writeFileSync(path.join(repos.repo, '.git/index.lock'), '');
+  assertRejected(repos, /git add failed[\s\S]*left staged[\s\S]*index\.lock/);
+});
+
+test('a failed commit says what failed and that files stay staged', (t) => {
+  const repos = makeRepo(t);
+  addBriefing(repos.repo);
+  hook(repos.repo, 'pre-commit', 'echo hook says no >&2; exit 1');
+  assertRejected(repos, /git commit failed[\s\S]*left staged[\s\S]*hook says no/);
+  assert.match(git(repos.repo, 'diff', '--cached', '--name-only'), /TB-2026-01-02-001/);
+});
+
+test('does not push a commit that differs from what was validated', async (t) => {
+  const cases = {
+    'extra file': ['pre-commit', 'echo x > stray.txt; git add stray.txt'],
+    'dropped file': ['pre-commit', `git rm -q --cached '${NEW}'`],
+    'wrong parent': [
+      'post-commit',
+      'git update-ref HEAD "$(git commit-tree HEAD^{tree} -p "$(git commit-tree HEAD~1^{tree} -p HEAD~1 -m sneaked)" -m top)"',
+    ],
+  };
+  for (const [name, [hookName, script]] of Object.entries(cases)) {
+    await t.test(name, (t) => {
+      const repos = makeRepo(t);
+      addBriefing(repos.repo);
+      hook(repos.repo, hookName, script);
+      const remoteHead = git(repos.remote, 'rev-parse', 'main');
+      assert.throws(() => publish(repos.repo), /not pushed/i);
+      assert.equal(git(repos.remote, 'rev-parse', 'main'), remoteHead);
+    });
+  }
 });

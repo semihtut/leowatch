@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * Waits until the live site lists the given briefing ids.
+ * Waits until the live site lists the given briefing ids and serves their files.
  *
  * Usage: node scripts/verify-deploy.cjs <id>...   (exit 1 listing missing ids)
  */
 
-const INDEX_URL = 'https://intelleo.net/data/index.json';
+const DATA_URL = 'https://intelleo.net/data';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -33,6 +33,22 @@ async function withDeadline(fetchJson, url, ms) {
   }
 }
 
+/** Throws if the index cannot be read; a failing briefing file only marks its id missing. */
+async function findMissing(ids, get) {
+  const index = await get('index.json');
+  const listed = new Set(index.briefings.map((briefing) => briefing.id));
+  const live = await Promise.all(ids.map(async (id) => {
+    if (!listed.has(id)) return false;
+    try {
+      const briefing = await get(`briefings/${encodeURIComponent(id)}.json`);
+      return briefing.briefing_id === id;
+    } catch {
+      return false;
+    }
+  }));
+  return ids.filter((_, i) => !live[i]);
+}
+
 /** @returns {Promise<string[]>} ids still not live when time ran out; empty means all are. */
 async function verifyDeploy(ids, {
   fetchJson = fetchLiveJson,
@@ -44,12 +60,13 @@ async function verifyDeploy(ids, {
   let missing = [...ids];
 
   for (let attempt = 1; ; attempt++) {
-    const limit = Math.max(1, Math.min(requestTimeoutMs, deadline - Date.now()));
+    const get = (file) => withDeadline(
+      fetchJson,
+      `${DATA_URL}/${file}?t=${Date.now()}-${attempt}`,
+      Math.max(1, Math.min(requestTimeoutMs, deadline - Date.now()))
+    );
     try {
-      const url = `${INDEX_URL}?t=${Date.now()}-${attempt}`;
-      const index = await withDeadline(fetchJson, url, limit);
-      const live = new Set(index.briefings.map((briefing) => briefing.id));
-      missing = ids.filter((id) => !live.has(id));
+      missing = await findMissing(ids, get);
     } catch {
       // Offline, mid-deploy or malformed: poll again.
     }

@@ -239,3 +239,15 @@ test('inherited GIT_DIR, GIT_WORK_TREE and GIT_INDEX_FILE are ignored', async (t
     });
   }
 });
+
+test('bisect, rebase or sequencer in progress', async (t) => {
+  for (const marker of ['BISECT_LOG', 'rebase-apply', 'rebase-merge', 'sequencer']) {
+    await t.test(marker, (t) => {
+      const { repo } = makeRepo(t);
+      const target = path.join(repo, '.git', marker);
+      if (marker === 'BISECT_LOG') fs.writeFileSync(target, '');
+      else fs.mkdirSync(target);
+      assertOneProblem(repo, new RegExp(`in progress.*${marker}`));
+    });
+  }
+});

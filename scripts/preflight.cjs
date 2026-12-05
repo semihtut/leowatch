@@ -15,7 +15,10 @@ const BRANCH = 'main';
 const CORE_FILES = ['package.json', '.github/workflows/deploy.yml', 'src/main.jsx'];
 const LOCK_FILES = ['index.lock', 'HEAD.lock'];
 const TEMP_FILE = /^briefing-temp-.*\.json$/;
-const OPERATION_MARKERS = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD'];
+const OPERATION_MARKERS = [
+  'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD',
+  'BISECT_LOG', 'rebase-apply', 'rebase-merge', 'sequencer',
+];
 
 function git(repoDir, args) {
   // Inherited overrides would point git at a different repository than repoDir.

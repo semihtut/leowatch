@@ -7,10 +7,15 @@ const { spawnSync } = require('node:child_process');
 const verifyDeploy = (...args) => require('./verify-deploy.cjs').verifyDeploy(...args);
 const index = (...ids) => ({ briefings: ids.map((id) => ({ id })) });
 
-// Answers each poll with the next response; the last one repeats.
+const fileId = (url) => /\/data\/briefings\/([^/?]+)\.json\?/.exec(url)?.[1];
+
+// Answers each index poll with the next response (the last one repeats);
+// briefing files answer with their own id.
 function fake(...responses) {
   const urls = [];
   const fetchJson = async (url) => {
+    const id = fileId(url);
+    if (id) return { briefing_id: id };
     urls.push(url);
     const response = responses[Math.min(urls.length, responses.length) - 1];
     if (response instanceof Error) throw response;
@@ -47,6 +52,37 @@ test('fetch errors are retried, not thrown', async (t) => {
   });
 });
 
+test('an indexed id is live only once its own file matches', async (t) => {
+  const cases = {
+    'file not found': () => { throw new Error('HTTP 404'); },
+    'other briefing': () => ({ briefing_id: 'a' }),
+    'null': () => null,
+    'hung': () => new Promise(() => {}),
+  };
+  for (const [name, answer] of Object.entries(cases)) {
+    await t.test(name, { timeout: 2000 }, async () => {
+      const fetchJson = async (url) => {
+        const id = fileId(url);
+        if (!id) return index('a', 'b');
+        return id === 'a' ? { briefing_id: 'a' } : answer();
+      };
+      assert.deepEqual(await verifyDeploy(['a', 'b'], { fetchJson, ...brief }), ['b']);
+    });
+  }
+  await t.test('appears later, with cache busting', async () => {
+    const urls = [];
+    const fetchJson = async (url) => {
+      if (!fileId(url)) return index('a');
+      urls.push(url);
+      if (urls.length === 1) throw new Error('HTTP 404');
+      return { briefing_id: 'a' };
+    };
+    assert.deepEqual(await verifyDeploy(['a'], { fetchJson, ...fast }), []);
+    assert.equal(new Set(urls).size, 2);
+    for (const url of urls) assert.match(url, /^https:\/\/intelleo\.net\/data\/briefings\/a\.json\?/);
+  });
+});
+
 test('a hung fetch does not outlast the timeout', { timeout: 2000 }, async () => {
   const signals = [];
   const fetchJson = (url, { signal }) => {
@@ -59,7 +95,10 @@ test('a hung fetch does not outlast the timeout', { timeout: 2000 }, async () =>
 
 test('a hung request is abandoned and retried', { timeout: 2000 }, async () => {
   let calls = 0;
-  const fetchJson = () => (++calls === 1 ? new Promise(() => {}) : Promise.resolve(index('a')));
+  const fetchJson = (url) => {
+    if (fileId(url)) return Promise.resolve({ briefing_id: 'a' });
+    return ++calls === 1 ? new Promise(() => {}) : Promise.resolve(index('a'));
+  };
   assert.deepEqual(await verifyDeploy(['a'], { fetchJson, ...fast, requestTimeoutMs: 20 }), []);
   assert.equal(calls, 2);
 });
@@ -67,7 +106,7 @@ test('a hung request is abandoned and retried', { timeout: 2000 }, async () => {
 test('CLI', async (t) => {
   const script = path.join(__dirname, 'verify-deploy.cjs');
   // Replaces the network in the child process.
-  const stub = `data:text/javascript,globalThis.fetch=async()=>new Response('{"briefings":[{"id":"a"}]}')`;
+  const stub = `data:text/javascript,globalThis.fetch=async()=>new Response('{"briefings":[{"id":"a"}],"briefing_id":"a"}')`;
   const run = (...args) =>
     spawnSync(process.execPath, ['--import', stub, script, ...args], {
       cwd: os.tmpdir(), encoding: 'utf8', timeout: 5000,
