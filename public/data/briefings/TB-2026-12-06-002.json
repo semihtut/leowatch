@@ -1,0 +1,211 @@
+{
+  "briefing_id": "TB-2026-12-06-002",
+  "title": "Record number of Microsoft 365 account takeovers in Finland in November 2026, NCSC-FI reports",
+  "headline": "Finland saw a record number of Microsoft 365 account takeovers in November",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "cloud",
+    "nordic",
+    "finland",
+    "microsoft-365",
+    "phishing",
+    "identity"
+  ],
+  "affected_products": [
+    "Microsoft 365",
+    "Microsoft Entra ID"
+  ],
+  "sources": [
+    {
+      "name": "NCSC-FI weekly review 49/2026 (Finnish)",
+      "url": "https://www.kyberturvallisuuskeskus.fi/fi/uutiset/kyberturvallisuuskeskuksen-viikkokatsaus-492026",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "NCSC-FI weekly review 2/2026",
+      "url": "https://www.kyberturvallisuuskeskus.fi/en/news/weekly-review-national-cyber-security-centre-finland-ncsc-fi-22026",
+      "date": "2026-01-19",
+      "type": "Government"
+    },
+    {
+      "name": "NCSC-FI Cyber Weather April 2026",
+      "url": "https://www.kyberturvallisuuskeskus.fi/en/uutiset/huhtikuun-kybersaa-2026",
+      "date": "2026-06-04",
+      "type": "Government"
+    },
+    {
+      "name": "Verkkouutiset: warning about Microsoft 365 account breaches (Finnish)",
+      "url": "https://www.verkkouutiset.fi/a/varoitus-microsoft-365-tilimurroista",
+      "date": "2026-09-05",
+      "type": "News"
+    },
+    {
+      "name": "Microsoft: Inside Tycoon2FA",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/03/04/inside-tycoon2fa-how-a-leading-aitm-phishing-kit-operated-at-scale",
+      "date": "2026-03-04",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft: AI-enabled device code phishing campaign",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/06/ai-enabled-device-code-phishing-campaign/",
+      "date": "2026-04-06",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft: Unmasking EvilTokens",
+      "url": "https://microsoft.com/en-us/security/blog/2026/09/22/unmasking-eviltokens-getting-to-the-root-of-device-code-phishing",
+      "date": "2026-09-22",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: Block authentication flows with Conditional Access",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows",
+      "date": "2026-04-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "The Register: device code phishing attacks",
+      "url": "https://www.theregister.com/2026/04/07/microsoft_device_code_phishing/",
+      "date": "2026-04-07",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-09-09",
+      "event": "NCSC-FI issues a severe alert about Microsoft 365 account breaches"
+    },
+    {
+      "date": "2026-04-06",
+      "event": "Microsoft reports a large device code phishing campaign"
+    },
+    {
+      "date": "2026-09-22",
+      "event": "Microsoft describes the EvilTokens device code phishing service"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "NCSC-FI reports a record month: November takeovers more than 60% above October"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Finland's National Cyber Security Centre (NCSC-FI) reports that it saw more than 60% more Microsoft 365 account takeovers in November 2026 than in October. It is the highest monthly number it has observed, above the previous record in September. Exact counts were not published.",
+    "who_is_affected": "Any organisation using Microsoft 365. NCSC-FI says several smaller organisations, especially in real estate and construction, have been targeted recently, and expects more phishing and breaches in other sectors too.",
+    "what_attackers_do": "Step 1: Send a phishing message that leads to a genuine-looking sign-in page. Step 2: Use the sign-in the user has already approved to get past multi-factor authentication. Step 3: Take over email and other Microsoft 365 services. Step 4: Send new phishing messages to business partners, change account numbers on invoices or collect confidential data.",
+    "what_you_should_do": [
+      "Move to phishing-resistant sign-in such as FIDO2 keys or Windows Hello for Business",
+      "Block device code sign-in with Conditional Access if you do not need it",
+      "Monitor sign-in logs and check for unusual mailbox rules",
+      "Tell staff never to enter sign-in codes or credentials through a link in a message",
+      "If an account is compromised, change the password, revoke sessions and report the phishing message to NCSC-FI"
+    ],
+    "why_this_is_serious": "Ordinary multi-factor authentication is not always enough. Hijacked mailboxes are used for invoice fraud and to attack partners. NCSC-FI does not name a phishing kit. The Microsoft research cited here on Tycoon2FA and device code phishing is background on the technique, not a confirmed link to the Finnish cases."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1566.002",
+        "technique_name": "Spearphishing Link",
+        "description": "Phishing messages lead to a fake sign-in page (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1539",
+        "technique_name": "Steal Web Session Cookie",
+        "description": "Approved sign-ins are reused to bypass MFA (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "description": "Device code phishing yields tokens (analyst mapping, background technique)"
+      },
+      {
+        "tactic": "Defense Evasion",
+        "technique_id": "T1564.008",
+        "technique_name": "Email Hiding Rules",
+        "description": "Mailbox rules after takeover (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Look for risky sign-ins followed by mailbox rule changes, and for device code sign-ins you do not expect.",
+    "log_sources": [
+      {
+        "source": "Entra ID sign-in logs",
+        "description": "Risky sign-ins, unfamiliar devices, device code flow",
+        "priority": "Critical"
+      },
+      {
+        "source": "Microsoft 365 unified audit log",
+        "description": "Inbox rules and mail access",
+        "priority": "Critical"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Device code sign-ins",
+        "description": "Unexpected use of the device code flow",
+        "log_field": "authenticationProtocol='deviceCode'",
+        "severity": "High"
+      },
+      {
+        "indicator": "New inbox rules after a risky sign-in",
+        "description": "Attackers hide replies or forward mail",
+        "log_field": "Operation='New-InboxRule'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Risky sign-in from an unmanaged, non-compliant browser session",
+        "description": "Pattern Microsoft describes for adversary-in-the-middle phishing",
+        "log_field": "riskLevelDuringSignIn",
+        "severity": "High"
+      },
+      {
+        "indicator": "New device registrations",
+        "description": "Can be used to keep access",
+        "log_field": "Entra audit log",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Block device code flow",
+      "description": "Conditional Access > Conditions > Authentication flows > Device code flow > Block. Start in report-only mode.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Require phishing-resistant MFA",
+      "description": "Use Conditional Access authentication strength, starting with finance and administrator accounts.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Revoke sessions of compromised accounts",
+      "description": "A password reset alone may not end attacker access.",
+      "command": "POST https://graph.microsoft.com/v1.0/users/{user-id}/revokeSignInSessions"
+    },
+    {
+      "priority": 4,
+      "action": "Review mailboxes",
+      "description": "Check inbox and forwarding rules and confirm recent changes to invoice account numbers by phone.",
+      "command": null
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 9
+}

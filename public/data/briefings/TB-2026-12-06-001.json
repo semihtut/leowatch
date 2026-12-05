@@ -1,0 +1,200 @@
+{
+  "briefing_id": "TB-2026-12-06-001",
+  "title": "Veeam Service Provider Console flaws (CVE-2026-58072, CVE-2026-58073) reported exploited, per the Canadian Cyber Centre",
+  "headline": "Veeam service provider console flaws are reported to be under attack",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.5,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-58073",
+    "CVE-2026-58072"
+  ],
+  "tags": [
+    "veeam",
+    "backup",
+    "msp",
+    "actively-exploited",
+    "rce",
+    "supply-chain"
+  ],
+  "affected_products": [
+    "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds (fixed in 9.3.0.35057)"
+  ],
+  "sources": [
+    {
+      "name": "Veeam KB4893",
+      "url": "https://www.veeam.com/kb4893",
+      "date": "2026-08-04",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "NVD CVE-2026-58072",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+      "date": "2026-08-04",
+      "type": "Government"
+    },
+    {
+      "name": "NVD CVE-2026-58073",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
+      "date": "2026-08-04",
+      "type": "Government"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security AV26-777 (Update 1)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+      "date": "2026-12-02",
+      "type": "Government"
+    },
+    {
+      "name": "Bishop Fox: A GUID is Not a Credential",
+      "url": "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console",
+      "date": "2026-08-26",
+      "type": "Research"
+    },
+    {
+      "name": "Field Effect: Veeam Service Provider Console vulnerabilities",
+      "url": "https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "HOL: CVE-2026-58073 agent impersonation",
+      "url": "https://hol.org/blog/cve-2026-58073-veeam-vspc-agent-impersonation",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "SecurityWeek: In Other News",
+      "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-04",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-08-04",
+      "event": "Veeam publishes fixes for CVE-2026-58072 and CVE-2026-58073"
+    },
+    {
+      "date": "2026-08-26",
+      "event": "Bishop Fox publishes root cause analysis and a lab remote code execution chain"
+    },
+    {
+      "date": "2026-12-02",
+      "event": "Canadian Cyber Centre updates its advisory: open-source reporting indicates both flaws are exploited"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "CISA KEV catalog (version 2026.12.04) lists neither CVE"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Veeam Service Provider Console, which service providers use to manage backups for their customers, has two critical flaws that were patched in August 2026. On 2 December the Canadian Cyber Centre said open-source reporting indicates both are now being exploited. No victims, attacker or indicators of compromise have been published, Veeam's advisory does not mention exploitation, and CISA has not listed either flaw as known exploited.",
+    "who_is_affected": "Organisations running Veeam Service Provider Console 9.2.1.33875 or earlier version 9 builds, mainly managed service providers. A compromised console can put customer environments at risk.",
+    "what_attackers_do": "Step 1: Connect to the console's agent channel without credentials. Step 2: Impersonate a managed agent, because the console checks that the agent identifier is known rather than that the connection belongs to it. Step 3: Obtain that agent's certificate and credentials. Step 4: Abuse a file write flaw to place files on the management server. Step 5: In a lab, researchers turned this into code execution through the web server folder. This chain has not been confirmed in real attacks.",
+    "what_you_should_do": [
+      "Upgrade to Veeam Service Provider Console 9.3.0.35057 or later",
+      "Restrict network access to the agent and web ports until patched",
+      "Search console logs for the signs listed under detection",
+      "Review agent certificates and credentials if you were exposed"
+    ],
+    "why_this_is_serious": "A management console used by service providers sits above many customer backup environments. Veeam scores the agent impersonation flaw 9.5 and the file write flaw 9.0 (CVSS 4.0). The exploitation claim rests on a single government sentence citing open-source reporting, so treat its strength as limited."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated access through the agent channel or gateway (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1649",
+        "technique_name": "Steal or Forge Authentication Certificates",
+        "description": "The console issues a certificate for an impersonated agent (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1505.003",
+        "technique_name": "Web Shell",
+        "description": "The lab chain wrote a page into the web server root (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Check console logs for unexpected agent certificate issuance and file writes outside share folders. Strings come from Bishop Fox research.",
+    "log_sources": [
+      {
+        "source": "Veeam console logs",
+        "description": "%ProgramData%\\Veeam\\Veeam Availability Console\\Log\\",
+        "priority": "Critical"
+      },
+      {
+        "source": "Process creation logs",
+        "description": "Child processes of console and web server processes",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Suspicios call from channel Id:",
+        "description": "On patched servers, marks blocked file write attempts (spelling is as logged)",
+        "log_field": "message",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "FromVmbpDownloader: Saving file outside share folders",
+        "description": "On unpatched servers, e.g. a path under C:\\inetpub\\wwwroot",
+        "log_field": "message",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Certificate validation failure, channel replacement and IssueCertificateForAgent within seconds",
+        "description": "Possible agent impersonation (AgentAuthorization.log, Agent_Communication.log)",
+        "log_field": "message",
+        "severity": "High"
+      },
+      {
+        "indicator": "w3wp.exe, Veeam.VSPortal.exe or Veeam.Manager.Agent.exe starting cmd.exe or powershell.exe",
+        "description": "Possible code execution",
+        "log_field": "parent_process",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Upgrade the console",
+      "description": "Install 9.3.0.35057 or later. Veeam lists no workaround.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Limit exposure",
+      "description": "Restrict TCP 9999 (agent channel), 1280 (web UI default) and 6180 (gateway) to trusted sources.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Hunt in logs",
+      "description": "Search the console log folder for the strings above.",
+      "command": "findstr /S /C:\"Suspicios call from channel Id:\" \"%ProgramData%\\Veeam\\Veeam Availability Console\\Log\\*\""
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 9
+}

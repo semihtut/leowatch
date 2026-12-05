@@ -1,0 +1,182 @@
+{
+  "briefing_id": "TB-2026-12-06-003",
+  "title": "Linux kernel Netfilter connection tracking flaw lets crafted IPv6 fragments bypass firewall rules (CVE-2026-139281)",
+  "headline": "A 20-year-old Linux flaw lets crafted IPv6 traffic slip past firewall rules",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.1,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-139281"
+  ],
+  "tags": [
+    "cloud",
+    "linux",
+    "netfilter",
+    "ipv6",
+    "firewall",
+    "kubernetes"
+  ],
+  "affected_products": [
+    "Linux kernel from 2.6.15 before 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1",
+    "Distribution kernels: RHEL, Ubuntu, Debian, SUSE, Amazon Linux (fix status varies)"
+  ],
+  "sources": [
+    {
+      "name": "CVE.org record CVE-2026-139281",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-139281",
+      "date": "2026-11-30",
+      "type": "Government"
+    },
+    {
+      "name": "Red Hat CVE page",
+      "url": "https://access.redhat.com/security/cve/cve-2026-139281",
+      "date": "2026-11-30",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Red Hat RHSA-2026:107608",
+      "url": "https://access.redhat.com/errata/RHSA-2026:107608",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Debian Security Tracker",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-139281",
+      "date": "2026-11-30",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Ubuntu CVE page",
+      "url": "https://ubuntu.com/security/CVE-2026-139281",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Amazon Linux ALAS",
+      "url": "https://explore.alas.aws.amazon.com/CVE-2026-139281.html",
+      "date": "2026-12-01",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "SUSE CVE page",
+      "url": "https://www.suse.com/security/cve/CVE-2026-139281.html",
+      "date": "2026-12-05",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Linux netdev patch submission",
+      "url": "https://lists.openwall.net/netdev/2026/08/22/172",
+      "date": "2026-08-22",
+      "type": "Research"
+    },
+    {
+      "name": "Ostorlab analysis",
+      "url": "https://blog.ostorlab.co/linux-kernel-ipv6-firewall-bypass-cve-2026-139281.html",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer",
+      "url": "https://bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules",
+      "date": "2026-12-03",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-08-22",
+      "event": "A fix is posted publicly to the Linux netdev mailing list"
+    },
+    {
+      "date": "2026-11-30",
+      "event": "CVE-2026-139281 is published"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Red Hat releases a Critical kernel update for RHEL 8"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Amazon Linux 2 fixes the 5.15 extra kernel; other Amazon Linux kernels are still pending"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "A flaw in the part of the Linux kernel that tracks network connections lets specially built IPv6 fragments be recorded as one kind of traffic while being delivered as another. Firewall rules that depend on that tracking can then be bypassed. The bug dates back to kernel 2.6.15. Neither a public exploit nor exploitation has been reported.",
+    "who_is_affected": "Linux systems that use connection tracking for filtering and receive IPv6 traffic, including cloud virtual machines and container hosts. Containers share the host kernel, so the host must be patched.",
+    "what_attackers_do": "Step 1: Send IPv6 fragments with a very long chain of extension headers. Step 2: A position value in the kernel overflows during reassembly. Step 3: Connection tracking records a different port than the one actually used. Step 4: The traffic passes firewall rules and reaches a service that should have been blocked.",
+    "what_you_should_do": [
+      "Install your distribution's fixed kernel and reboot",
+      "Where no fix exists yet, consider disabling IPv6 only if the system does not need it",
+      "Do not rely on connection tracking alone: add network-level filtering such as cloud security groups",
+      "Track distribution advisories, as many are still pending"
+    ],
+    "why_this_is_serious": "The kernel CVE team and Red Hat score it 9.1. Scores differ: Amazon and SUSE give 7.5 and Ubuntu rates it Medium. It affects a very wide range of systems, and the fix has been visible in public since August."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Crafted packets reach a service behind a bypassed host firewall (analyst mapping, a loose fit)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators of compromise are published and the patch adds no log message, so a successful bypass is hard to see. Focus on finding unpatched kernels.",
+    "log_sources": [
+      {
+        "source": "Asset inventory",
+        "description": "Running kernel versions",
+        "priority": "Critical"
+      },
+      {
+        "source": "Service and connection tracking logs",
+        "description": "Compare the port a service saw with the port the firewall recorded",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Mismatch between service destination port and tracked port",
+        "description": "A lead only, not proof",
+        "log_field": "destination_port",
+        "severity": "Medium"
+      },
+      {
+        "indicator": "IPv6 fragments with unusually long extension header chains",
+        "description": "Matches the flaw's trigger (analyst inference)",
+        "log_field": "packet capture",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Find affected hosts",
+      "description": "Compare running kernels with your distribution's fixed version.",
+      "command": "uname -r"
+    },
+    {
+      "priority": 2,
+      "action": "Patch and reboot",
+      "description": "RHEL 8 fix is kernel-4.18.0-553.193.1.el8_10 (RHSA-2026:107608).",
+      "command": "sudo dnf update kernel && sudo reboot"
+    },
+    {
+      "priority": 3,
+      "action": "Interim mitigation where IPv6 is not needed",
+      "description": "Red Hat suggests disabling IPv6. This breaks IPv6 connectivity and does not fix the kernel.",
+      "command": "sysctl -w net.ipv6.conf.all.disable_ipv6=1"
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 10
+}

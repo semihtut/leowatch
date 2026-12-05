@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-05T08:24:05.784Z",
+  "lastUpdated": "2026-12-05T22:19:32.591Z",
   "date": "2026-12-05",
   "stats": {
-    "total": 145,
-    "critical": 99,
-    "high": 45,
-    "medium": 1,
+    "total": 149,
+    "critical": 101,
+    "high": 46,
+    "medium": 2,
     "low": 0,
     "cisaKev": 67,
-    "activeExploits": 69,
-    "totalSources": 1908
+    "activeExploits": 71,
+    "totalSources": 1946
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,85 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-05-007",
+  "featuredBriefing": "TB-2026-12-06-003",
   "briefings": [
+    {
+      "id": "TB-2026-12-06-004",
+      "title": "US and Nordic authorities urge faster post-quantum migration after AI-driven cryptography discoveries",
+      "headline": "Governments urge an immediate start on quantum-safe encryption after AI advances",
+      "severity": "Medium",
+      "date": "2026-12-06",
+      "cves": [],
+      "tags": [
+        "hot-topic",
+        "cloud",
+        "nordic",
+        "norway",
+        "sweden",
+        "cryptography"
+      ],
+      "sourcesCount": 10,
+      "excerpt": "US authorities say AI companies have disclosed discoveries that affect the security of some cryptography in use, and urge a faster move to post-quantum cryptography. Norway's NSM now says every organi..."
+    },
+    {
+      "id": "TB-2026-12-06-003",
+      "title": "Linux kernel Netfilter connection tracking flaw lets crafted IPv6 fragments bypass firewall rules (CVE-2026-139281)",
+      "headline": "A 20-year-old Linux flaw lets crafted IPv6 traffic slip past firewall rules",
+      "severity": "Critical",
+      "date": "2026-12-06",
+      "cves": [
+        "CVE-2026-139281"
+      ],
+      "tags": [
+        "cloud",
+        "linux",
+        "netfilter",
+        "ipv6",
+        "firewall",
+        "kubernetes"
+      ],
+      "sourcesCount": 10,
+      "excerpt": "A flaw in the part of the Linux kernel that tracks network connections lets specially built IPv6 fragments be recorded as one kind of traffic while being delivered as another. Firewall rules that depe..."
+    },
+    {
+      "id": "TB-2026-12-06-002",
+      "title": "Record number of Microsoft 365 account takeovers in Finland in November 2026, NCSC-FI reports",
+      "headline": "Finland saw a record number of Microsoft 365 account takeovers in November",
+      "severity": "High",
+      "date": "2026-12-06",
+      "cves": [],
+      "tags": [
+        "cloud",
+        "nordic",
+        "finland",
+        "microsoft-365",
+        "phishing",
+        "identity"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Finland's National Cyber Security Centre (NCSC-FI) reports that it saw more than 60% more Microsoft 365 account takeovers in November 2026 than in October. It is the highest monthly number it has obse..."
+    },
+    {
+      "id": "TB-2026-12-06-001",
+      "title": "Veeam Service Provider Console flaws (CVE-2026-58072, CVE-2026-58073) reported exploited, per the Canadian Cyber Centre",
+      "headline": "Veeam service provider console flaws are reported to be under attack",
+      "severity": "Critical",
+      "date": "2026-12-06",
+      "cves": [
+        "CVE-2026-58073",
+        "CVE-2026-58072"
+      ],
+      "tags": [
+        "veeam",
+        "backup",
+        "msp",
+        "actively-exploited",
+        "rce",
+        "supply-chain"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Veeam Service Provider Console, which service providers use to manage backups for their customers, has two critical flaws that were patched in August 2026. On 2 December the Canadian Cyber Centre said..."
+    },
     {
       "id": "TB-2026-12-05-008",
       "title": "Woolworths Australia Customer Database Breach: Names, Birth Dates, Contact Details and Everyday Rewards Numbers Accessed From a Database of About 14 Million Records",
