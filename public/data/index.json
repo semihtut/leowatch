@@ -9,7 +9,7 @@
     "low": 0,
     "cisaKev": 67,
     "activeExploits": 69,
-    "totalSources": 1909
+    "totalSources": 1908
   },
   "topTags": [
     "cloud",
@@ -190,7 +190,7 @@
         "authentication-bypass",
         "devops"
       ],
-      "sourcesCount": 15,
+      "sourcesCount": 16,
       "excerpt": "A flaw in TeamCity, a server that builds and ships software, let someone without a login pretend to be an existing build agent. JetBrains fixed it on December 2, and researchers saw attackers trying i..."
     },
     {
@@ -772,7 +772,7 @@
         "active-exploitation",
         "unauthenticated"
       ],
-      "sourcesCount": 10,
+      "sourcesCount": 11,
       "excerpt": "A critical vulnerability was discovered in Langflow, the popular open-source platform used to build AI agents and RAG (Retrieval-Augmented Generation) pipelines. The flaw (CVE-2026-33017) allows anyon..."
     },
     {
@@ -792,7 +792,7 @@
         "cisa-kev",
         "active-exploitation"
       ],
-      "sourcesCount": 9,
+      "sourcesCount": 10,
       "excerpt": "A vulnerability in F5 BIG-IP Access Policy Manager (APM) that was originally reported in October 2025 as a moderate denial-of-service issue has been reclassified as a critical pre-authentication remot..."
     },
     {
@@ -813,7 +813,7 @@
         "active-exploitation",
         "network-infrastructure"
       ],
-      "sourcesCount": 9,
+      "sourcesCount": 10,
       "excerpt": "Citrix disclosed a critical vulnerability (CVE-2026-3055) in NetScaler ADC and NetScaler Gateway that allows unauthenticated remote attackers to read sensitive data directly from the appliance's memor..."
     },
     {
@@ -891,7 +891,7 @@
         "cisa-kev",
         "nation-state"
       ],
-      "sourcesCount": 15,
+      "sourcesCount": 16,
       "excerpt": "A critical vulnerability in F5 BIG-IP Access Policy Manager (APM) — a widely used network security appliance deployed at Fortune 500 companies and government agencies — allows attackers to take comple..."
     },
     {
@@ -1013,7 +1013,7 @@
         "unauthenticated",
         "code-injection"
       ],
-      "sourcesCount": 12,
+      "sourcesCount": 13,
       "excerpt": "A critical security vulnerability was discovered in Langflow, a popular open-source tool for building AI application workflows and chatbots. The flaw allows anyone on the internet to execute arbitrary..."
     },
     {
@@ -1290,7 +1290,7 @@
         "interlock",
         "zero-day"
       ],
-      "sourcesCount": 14,
+      "sourcesCount": 8,
       "excerpt": "The Interlock ransomware group discovered and exploited a maximum-severity vulnerability in Cisco's Secure Firewall Management Center (FMC) as a zero-day, starting on January 26, 2026 - a full 36 days..."
     },
     {
@@ -1310,7 +1310,7 @@
         "unauthenticated",
         "actively-exploited"
       ],
-      "sourcesCount": 12,
+      "sourcesCount": 6,
       "excerpt": "Langflow, a popular open-source platform used by organizations to build AI agents and Retrieval-Augmented Generation (RAG) pipelines, was found to have a critical vulnerability that lets attackers run..."
     },
     {
@@ -1613,7 +1613,7 @@
         "java",
         "supply-chain"
       ],
-      "sourcesCount": 11,
+      "sourcesCount": 12,
       "excerpt": "SolarWinds Web Help Desk, a popular IT service management platform used by thousands of enterprises, contains a critical vulnerability that allows attackers to run malicious code on affected servers w..."
     },
     {
@@ -2180,7 +2180,7 @@
         "macos",
         "memory-corruption"
       ],
-      "sourcesCount": 12,
+      "sourcesCount": 13,
       "excerpt": "A critical zero-day vulnerability was discovered in Apple's dyld component, which is the Dynamic Link Editor responsible for loading software libraries on every Apple device. The flaw allows attackers..."
     },
     {
@@ -2200,7 +2200,7 @@
         "endpoint-management",
         "enterprise"
       ],
-      "sourcesCount": 15,
+      "sourcesCount": 16,
       "excerpt": "A critical SQL injection vulnerability was discovered in Fortinet FortiClientEMS, the enterprise platform used to centrally manage FortiClient endpoint security agents across organizations. The flaw a..."
     },
     {
@@ -2286,7 +2286,7 @@
         "active-exploitation",
         "persistence"
       ],
-      "sourcesCount": 12,
+      "sourcesCount": 13,
       "excerpt": "A sophisticated threat actor group known as INJ3CTOR3, active since 2020, launched a new campaign in December 2025 targeting FreePBX VoIP phone systems used by businesses worldwide. The attackers expl..."
     },
     {
@@ -2481,7 +2481,7 @@
         "CMS",
         "web"
       ],
-      "sourcesCount": 10,
+      "sourcesCount": 11,
       "excerpt": "A maximum-severity vulnerability was discovered in the Modular DS WordPress plugin, which is installed on over 40,000 websites. The plugin is designed to let site owners and hosting providers remotely..."
     },
     {
@@ -2502,7 +2502,7 @@
         "command-injection",
         "mobile-device-management"
       ],
-      "sourcesCount": 12,
+      "sourcesCount": 13,
       "excerpt": "Two critical zero-day vulnerabilities were discovered in Ivanti Endpoint Manager Mobile (EPMM), the enterprise platform used to manage corporate mobile devices. Attackers found they could inject malic..."
     },
     {
@@ -2692,7 +2692,7 @@
         "kubernetes",
         "credential-theft"
       ],
-      "sourcesCount": 1,
+      "sourcesCount": 2,
       "excerpt": "Two high-severity vulnerabilities in Chainlit AI framework allow attackers to read arbitrary files and steal cloud credentials..."
     },
     {
@@ -2711,7 +2711,7 @@
         "zimbra",
         "rfi"
       ],
-      "sourcesCount": 2,
+      "sourcesCount": 3,
       "excerpt": "Zimbra Collaboration Suite has a PHP remote file inclusion vulnerability in /h/rest endpoint..."
     },
     {
@@ -2846,7 +2846,7 @@
         "SSRF",
         "credential-theft"
       ],
-      "sourcesCount": 11,
+      "sourcesCount": 12,
       "excerpt": "Security researchers at Zafran Labs discovered two critical vulnerabilities in Chainlit AI framework..."
     },
     {

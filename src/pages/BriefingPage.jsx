@@ -71,6 +71,7 @@ export default function BriefingPage() {
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     } catch (err) {
       console.error('PDF export failed', err);
+      window.alert('The PDF could not be created. Please try again, or use Print instead.');
     } finally {
       setPdfLoading(false);
     }
@@ -78,7 +79,7 @@ export default function BriefingPage() {
 
   // Dynamic SEO meta tags
   useDocumentMeta({
-    title: briefing ? `${briefing.title}` : 'Loading...',
+    title: briefing ? `${briefing.headline ?? briefing.title}` : 'Loading...',
     description: briefing
       ? `${briefing.severity?.level} severity. ${briefing.simple_summary?.what_happened?.slice(0, 150) || ''}`
       : undefined,

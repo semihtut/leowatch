@@ -11,6 +11,7 @@
  *   --no-git       Skip git commit/push prompt
  *   --overwrite    Auto-overwrite existing briefings without prompting
  *   --check-all    Validate every existing briefing (headline optional), write nothing
+ *   --validate-only  Validate one briefing and check its ID is unused, write nothing
  *
  * Examples:
  *   node scripts/add-briefing.js ~/Downloads/new-briefing.json
@@ -216,6 +217,7 @@ async function main() {
     console.log('  --no-git       Skip git commit/push prompt');
     console.log('  --overwrite    Auto-overwrite existing briefings');
     console.log('  --check-all    Validate all existing briefings, write nothing');
+    console.log('  --validate-only  Validate one briefing and check its ID is unused, write nothing');
     console.log('\nExamples:');
     console.log('  node scripts/add-briefing.js ~/Downloads/briefing.json');
     console.log('  node scripts/add-briefing.js ~/Downloads/briefing.json --no-git --overwrite');
@@ -266,6 +268,15 @@ async function main() {
   // Check if file already exists
   const fileName = `${briefing.briefing_id}.json`;
   const filePath = path.join(BRIEFINGS_DIR, fileName);
+
+  if (flags.includes('--validate-only')) {
+    if (fs.existsSync(filePath)) {
+      log(`Briefing ${briefing.briefing_id} already exists!`, 'error');
+      process.exit(1);
+    }
+    log('Validate-only: ID is unused, nothing written', 'success');
+    process.exit(0);
+  }
 
   if (fs.existsSync(filePath)) {
     log(`Briefing ${briefing.briefing_id} already exists!`, 'warning');

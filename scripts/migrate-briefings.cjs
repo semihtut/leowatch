@@ -135,8 +135,8 @@ function main() {
       order.splice(next ? order.indexOf(next) : order.length, 0, id);
     }
   }
-  // Existing entries keep their fields (some early ones were curated by hand); only severity and
-  // headline follow the briefing file. New entries are built from the file.
+  // Existing entries keep their fields (some early ones were curated by hand); only severity,
+  // sourcesCount and headline follow the briefing file. New entries are built from the file.
   const nextEntries = order.map((id) => {
     const b = briefings.get(id);
     const prev = old.get(id);
@@ -144,7 +144,7 @@ function main() {
     const entry = {};
     for (const [k, v] of Object.entries(prev)) {
       if (k === 'headline') continue;
-      entry[k] = k === 'severity' ? b.severity.level : v;
+      entry[k] = k === 'severity' ? b.severity.level : k === 'sourcesCount' ? b.sources_analyzed : v;
       if (k === 'title' && b.headline) entry.headline = b.headline;
     }
     return entry;

@@ -28,7 +28,7 @@
     "MikroTik Routers (multiple models)",
     "Microsoft Outlook Web Access (credential target)"
   ],
-  "sources_analyzed": 13,
+  "sources_analyzed": 12,
   "sources": [
     {
       "name": "Microsoft Security Blog — SOHO Router Compromise Leads to DNS Hijacking and AiTM Attacks",
@@ -101,12 +101,6 @@
       "url": "https://htxt.co.za/2026/04/how-home-and-office-routers-are-being-hacked-for-surveillance/",
       "date": "2026-04-08",
       "type": "News"
-    },
-    {
-      "name": "TP-Link: Security Advisory for CVE-2023-50224 - Impact on Legacy TP-Link Router and Access Point Products",
-      "url": "https://www.tp-link.com/us/support/faq/5058/",
-      "date": "2026-05-12",
-      "type": "Vendor Advisory"
     }
   ],
   "timeline": [
