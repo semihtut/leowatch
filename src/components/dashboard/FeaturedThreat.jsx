@@ -42,7 +42,7 @@ export default function FeaturedThreat({ briefing }) {
           </div>
 
           <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">
-            {briefing.title}
+            {briefing.headline ?? briefing.title}
           </h2>
 
           <p className="text-[var(--text-secondary)] mb-4 line-clamp-2">

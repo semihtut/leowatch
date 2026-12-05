@@ -97,7 +97,7 @@ export default function RelatedBriefings({ briefing, mitreAttack }) {
               </div>
 
               <h4 className="text-sm font-medium text-[var(--text-primary)] line-clamp-2 group-hover:text-pink-400 transition-colors mb-2">
-                {item.title}
+                {item.headline ?? item.title}
               </h4>
 
               {item.cves?.length > 0 && (

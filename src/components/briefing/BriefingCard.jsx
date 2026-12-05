@@ -6,7 +6,7 @@ import { useFavorites } from '../../hooks/useFavorites';
 import { getRelativeTime, getFullDate } from '../../utils/relativeTime';
 
 export default function BriefingCard({ briefing, index = 0, showFavorite = true }) {
-  const { id, title, severity, date, tags = [], sourcesCount, excerpt, cves = [] } = briefing;
+  const { id, headline, severity, date, tags = [], sourcesCount, excerpt, cves = [] } = briefing;
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(id);
 
@@ -50,7 +50,7 @@ export default function BriefingCard({ briefing, index = 0, showFavorite = true 
 
           {/* Title */}
           <h3 className="text-[var(--text-primary)] font-semibold text-lg mb-2 line-clamp-2 group-hover:text-pink-400 transition-colors">
-            {title}
+            {headline ?? briefing.title}
           </h3>
 
           {/* CVEs */}

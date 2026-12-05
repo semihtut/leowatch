@@ -167,14 +167,6 @@ export default function AttackFlow({ attackText }) {
             );
           })}
         </div>
-
-        {/* Impact indicator at the end */}
-        <div className="mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30">
-          <div className="flex items-center gap-2 text-red-400">
-            <AlertTriangle className="w-4 h-4" />
-            <span className="text-sm font-medium">Full Compromise Achieved</span>
-          </div>
-        </div>
       </div>
     </div>
   );

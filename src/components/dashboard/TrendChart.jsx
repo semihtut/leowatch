@@ -40,32 +40,30 @@ function CustomTooltip({ active, payload, label }) {
 
 export default function TrendChart({ briefings = [] }) {
   const chartData = useMemo(() => {
-    // Group briefings by date
-    const dateMap = {};
+    // Zero-filled daily series for the last 30 calendar days ending today (local date)
+    const pad = (n) => String(n).padStart(2, '0');
+    const toKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const now = new Date();
+    const days = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      days.push({
+        date: toKey(d),
+        label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        Critical: 0, High: 0, Medium: 0, Low: 0, total: 0,
+      });
+    }
+    const byDate = Object.fromEntries(days.map((d) => [d.date, d]));
     briefings.forEach((b) => {
-      const date = b.date;
-      if (!dateMap[date]) {
-        dateMap[date] = { date, Critical: 0, High: 0, Medium: 0, Low: 0, total: 0 };
-      }
-      const severity = b.severity || 'Low';
-      dateMap[date][severity] = (dateMap[date][severity] || 0) + 1;
-      dateMap[date].total += 1;
+      const slot = byDate[b.date];
+      if (!slot) return;
+      const severity = slot[b.severity] !== undefined ? b.severity : 'Low';
+      slot[severity] += 1;
+      slot.total += 1;
     });
-
-    // Sort by date and take last 10 dates max
-    return Object.values(dateMap)
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .slice(-10)
-      .map((d) => ({
-        ...d,
-        label: new Date(d.date + 'T00:00:00').toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-        }),
-      }));
+    return days;
   }, [briefings]);
 
-  if (chartData.length < 2) return null;
 
   return (
     <motion.div
@@ -76,7 +74,7 @@ export default function TrendChart({ briefings = [] }) {
     >
       <h3 className="text-lg font-semibold text-[var(--text-primary)] flex items-center gap-2 mb-4">
         <TrendingUp className="w-5 h-5 text-pink-500" />
-        Threat Trend
+        Threat Trend (last 30 days)
       </h3>
 
       <div className="h-[200px]">
@@ -85,6 +83,8 @@ export default function TrendChart({ briefings = [] }) {
             <XAxis
               dataKey="label"
               tick={{ fill: 'var(--text-muted)', fontSize: 11 }}
+              interval="preserveStartEnd"
+              minTickGap={24}
               axisLine={{ stroke: 'var(--border-default)' }}
               tickLine={false}
             />

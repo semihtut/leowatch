@@ -22,6 +22,7 @@ const severityColors = {
 export default function ThreatPulse() {
   const { briefings, loading, error } = useBriefings();
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [monthInitialised, setMonthInitialised] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedSeverity, setSelectedSeverity] = useState(null);
   const { t, language } = useLanguage();
@@ -31,6 +32,18 @@ export default function ThreatPulse() {
     description: 'Calendar view of cybersecurity threat briefings. Track daily threat activity and severity trends.',
     path: '/pulse',
   });
+
+  // Open on the latest month that has briefings if the current month has none
+  if (!monthInitialised && briefings.length > 0) {
+    setMonthInitialised(true);
+    const now = new Date();
+    const sameMonth = (d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    const dates = briefings.map((b) => new Date(b.date + 'T00:00:00')).filter((d) => !isNaN(d));
+    if (dates.length > 0 && !dates.some(sameMonth)) {
+      const latest = new Date(Math.max(...dates));
+      setCurrentDate(new Date(latest.getFullYear(), latest.getMonth(), 1));
+    }
+  }
 
   // Filter briefings by severity first
   const filteredBriefings = useMemo(() => {
@@ -384,7 +397,7 @@ export default function ThreatPulse() {
                     )}
                   </div>
                   <h4 className="text-base font-medium text-[var(--text-primary)] group-hover:text-pink-400 transition-colors line-clamp-2 mb-2">
-                    {briefing.title}
+                    {briefing.headline ?? briefing.title}
                   </h4>
                   {briefing.cves && briefing.cves.length > 0 && (
                     <p className="text-cyan-400 text-xs font-mono">
