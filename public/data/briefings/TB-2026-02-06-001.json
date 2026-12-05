@@ -4,7 +4,7 @@
   "generated_date": "2026-02-06",
   "status": "ACTIVE",
   "severity": {
-    "level": "Critical",
+    "level": "High",
     "cvss": 7.7,
     "cisa_kev": false,
     "cisa_deadline": null

@@ -1,0 +1,237 @@
+/**
+ * Shared briefing rules: validation (severity D2, sources D4, headline D5) and
+ * the index entry / stats builders used by add-briefing.cjs and migrate-briefings.cjs.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const REQUIRED_FIELDS = [
+  'briefing_id', 'title', 'generated_date', 'status', 'severity', 'cves', 'tags',
+  'affected_products', 'sources_analyzed', 'sources', 'timeline', 'simple_summary',
+  'mitre_attack', 'detection_guidance', 'immediate_actions',
+];
+const SEVERITY_LEVELS = ['Critical', 'High', 'Medium', 'Low'];
+const SOURCE_TYPES = ['Research', 'Vendor Advisory', 'Government', 'News'];
+
+const MIN_SOURCES = 8;
+const MAX_HEADLINE = 80;
+
+// Forums, aggregators and SEO blogs. They may stay in `sources` but do not count toward MIN_SOURCES.
+const LOW_TIER_DOMAINS = [
+  'windowsforum.com', 'cyberkendra.com', 'threadlinqs.com', 'brandefense.io',
+  'medium.com', 'linkedin.com', 'reddit.com', 'youtube.com', 'youtu.be',
+];
+// Primary records for a CVE.
+const PRIMARY_RECORD_DOMAINS = [
+  'cve.org', 'cve.mitre.org', 'nvd.nist.gov', 'cisa.gov', 'cert.europa.eu', 'cert.org',
+];
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+const onDomain = (url, domains) => {
+  const host = hostOf(url);
+  return domains.some((d) => host === d || host.endsWith(`.${d}`));
+};
+const isLowTier = (url) => onDomain(url, LOW_TIER_DOMAINS);
+const isPrimaryRecord = (url) => onDomain(url, PRIMARY_RECORD_DOMAINS);
+const countQualifyingSources = (sources) => sources.filter((s) => s && !isLowTier(s.url)).length;
+
+const rank = (level) => SEVERITY_LEVELS.length - SEVERITY_LEVELS.indexOf(level); // Critical 4 .. Low 1
+const hasCvss = (cvss) => typeof cvss === 'number' && cvss > 0;
+
+function cvssBand(cvss) {
+  if (cvss >= 9.0) return 'Critical';
+  if (cvss >= 7.0) return 'High';
+  if (cvss >= 4.0) return 'Medium';
+  return 'Low';
+}
+
+/** D2: the level a briefing should carry, or null when there is no CVSS (cannot be judged). */
+function expectedLevel(severity = {}) {
+  if (!hasCvss(severity.cvss)) return null;
+  const band = cvssBand(severity.cvss);
+  if (band === 'High' && (severity.cisa_kev === true || severity.exploited_in_wild === true)) return 'Critical';
+  return band;
+}
+
+function validateSeverity(severity, errors) {
+  if (!severity || typeof severity !== 'object') {
+    errors.push('severity must be an object');
+    return;
+  }
+  if (!SEVERITY_LEVELS.includes(severity.level)) {
+    errors.push(`Invalid severity level. Expected one of: ${SEVERITY_LEVELS.join(', ')}`);
+  }
+  if (severity.cvss != null && (typeof severity.cvss !== 'number' || severity.cvss < 0 || severity.cvss > 10)) {
+    errors.push('Invalid CVSS score. Must be between 0 and 10');
+  }
+  if ('exploited_in_wild' in severity && typeof severity.exploited_in_wild !== 'boolean') {
+    errors.push('severity.exploited_in_wild must be a boolean');
+  }
+  if (!SEVERITY_LEVELS.includes(severity.level) || !hasCvss(severity.cvss) || severity.cvss > 10) return;
+
+  const band = expectedLevel(severity);
+  if (rank(severity.level) < rank(band)) {
+    errors.push(`Severity ${severity.level} is below the level required by CVSS ${severity.cvss} (${band})`);
+  }
+  if (severity.level === 'Critical' && severity.cvss < 9 &&
+      severity.cisa_kev !== true && severity.exploited_in_wild !== true) {
+    errors.push(`Critical with CVSS ${severity.cvss} requires cisa_kev: true or severity.exploited_in_wild: true`);
+  }
+}
+
+/**
+ * options.requireHeadline: headline mandatory (new adds). Default false.
+ * Returns errors (blocking) plus warnings. `qualityErrors` are the source-quality subset of
+ * `errors`, so callers can tell structural breakage from content-quality failures.
+ */
+function validateBriefing(briefing, options = {}) {
+  const { requireHeadline = false } = options;
+  const errors = [];
+  const warnings = [];
+  const qualityErrors = [];
+  const done = () => ({ valid: errors.length === 0, errors, warnings, qualityErrors });
+
+  for (const field of REQUIRED_FIELDS) {
+    if (!(field in briefing)) errors.push(`Missing required field: ${field}`);
+  }
+  if (errors.length > 0) return done();
+
+  if (!/^TB-\d{4}-\d{2}-\d{2}-\d{3}$/.test(briefing.briefing_id)) {
+    errors.push(`Invalid briefing_id format. Expected: TB-YYYY-MM-DD-XXX, got: ${briefing.briefing_id}`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(briefing.generated_date)) {
+    errors.push('Invalid generated_date format. Expected: YYYY-MM-DD');
+  }
+
+  validateSeverity(briefing.severity, errors);
+
+  // Headline (D5)
+  if (briefing.headline == null || briefing.headline === '') {
+    if (requireHeadline) errors.push(`Missing headline (required, max ${MAX_HEADLINE} characters)`);
+  } else if (typeof briefing.headline !== 'string') {
+    errors.push('headline must be a string');
+  } else {
+    if (briefing.headline.length > MAX_HEADLINE) {
+      errors.push(`headline is ${briefing.headline.length} characters (max ${MAX_HEADLINE})`);
+    }
+    if (/CVE-\d{4}-\d+/i.test(briefing.headline)) warnings.push('headline should not list CVE IDs');
+    if (/cvss/i.test(briefing.headline)) warnings.push('headline should not mention CVSS');
+    if ((briefing.headline.match(/[—–]/g) || []).length > 1) warnings.push('headline has a dash chain; keep it plain');
+  }
+
+  // Sources
+  const sources = Array.isArray(briefing.sources) ? briefing.sources : [];
+  sources.forEach((source, i) => {
+    if (!source.name || !source.url || !source.date || !source.type) {
+      errors.push(`Source ${i + 1} missing required fields (name, url, date, type)`);
+    }
+    if (source.type && !SOURCE_TYPES.includes(source.type)) {
+      warnings.push(`Source ${i + 1} has non-standard type: ${source.type}`);
+    }
+  });
+
+  const quality = (message) => {
+    errors.push(message);
+    qualityErrors.push(message);
+  };
+  const qualifying = countQualifyingSources(sources.filter((s) => s && s.url));
+  if (qualifying < MIN_SOURCES) {
+    quality(`Needs at least ${MIN_SOURCES} sources excluding low-tier domains (${LOW_TIER_DOMAINS.join(', ')}); found ${qualifying}`);
+  }
+  if (briefing.sources_analyzed !== sources.length) {
+    warnings.push(`sources_analyzed (${briefing.sources_analyzed}) differs from sources.length (${sources.length})`);
+  }
+
+  const hasVendor = sources.some((s) => s.type === 'Vendor Advisory');
+  const hasPrimary = sources.some((s) => s.url && isPrimaryRecord(s.url));
+  if (Array.isArray(briefing.cves) && briefing.cves.length > 0) {
+    if (!hasVendor && !hasPrimary) {
+      quality('CVE briefing needs a Vendor Advisory source or a primary record (CVE.org, NVD, CISA, CERT)');
+    } else if (!hasVendor) {
+      warnings.push('No Vendor Advisory source (add one when a vendor product is affected)');
+    } else if (!hasPrimary) {
+      warnings.push('No primary record source (CVE.org, NVD, CISA, CERT) for a CVE briefing');
+    }
+  } else if (!hasVendor) {
+    warnings.push('No Vendor Advisory source (add one when a vendor product is affected)');
+  }
+
+  if (briefing.simple_summary) {
+    const summaryFields = ['what_happened', 'who_is_affected', 'what_attackers_do', 'what_you_should_do', 'why_this_is_serious'];
+    for (const field of summaryFields) {
+      if (!(field in briefing.simple_summary)) errors.push(`Missing simple_summary.${field}`);
+    }
+    if (briefing.simple_summary.what_attackers_do && !briefing.simple_summary.what_attackers_do.includes('Step')) {
+      warnings.push('what_attackers_do should use "Step 1:", "Step 2:" format for proper visualization');
+    }
+  }
+
+  if (Array.isArray(briefing.immediate_actions)) {
+    briefing.immediate_actions.forEach((action, i) => {
+      if (typeof action.priority !== 'number') warnings.push(`Immediate action ${i + 1} missing numeric priority`);
+    });
+  }
+  return done();
+}
+
+/** Index card for public/data/index.json (headline only when present). */
+function buildEntry(briefing) {
+  const entry = { id: briefing.briefing_id, title: briefing.title };
+  if (briefing.headline) entry.headline = briefing.headline;
+  Object.assign(entry, {
+    severity: briefing.severity.level,
+    date: briefing.generated_date,
+    cves: briefing.cves,
+    tags: briefing.tags.slice(0, 6),
+    sourcesCount: briefing.sources_analyzed,
+    excerpt: briefing.simple_summary.what_happened.substring(0, 200) + '...',
+  });
+  return entry;
+}
+
+/** Stats from the listed briefings only. `previous.activeExploits` is a hand-kept figure and is preserved. */
+function computeStats(briefingsDir, ids, previous = {}) {
+  const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
+  let cisaKev = 0;
+  let totalSources = 0;
+  let total = 0;
+  for (const id of ids) {
+    let b;
+    try {
+      b = JSON.parse(fs.readFileSync(path.join(briefingsDir, `${id}.json`), 'utf-8'));
+    } catch {
+      continue; // listed but unreadable: not counted
+    }
+    total++;
+    if (b.severity?.level in counts) counts[b.severity.level]++;
+    if (b.severity?.cisa_kev) cisaKev++;
+    if (b.sources_analyzed) totalSources += b.sources_analyzed;
+  }
+  return {
+    total,
+    critical: counts.Critical,
+    high: counts.High,
+    medium: counts.Medium,
+    low: counts.Low,
+    cisaKev,
+    activeExploits: previous.activeExploits || 0,
+    totalSources,
+  };
+}
+
+function featuredId(entries) {
+  return entries.find((b) => b.severity === 'Critical')?.id ?? null;
+}
+
+module.exports = {
+  REQUIRED_FIELDS, SEVERITY_LEVELS, SOURCE_TYPES, MIN_SOURCES, MAX_HEADLINE,
+  LOW_TIER_DOMAINS, PRIMARY_RECORD_DOMAINS,
+  isLowTier, isPrimaryRecord, countQualifyingSources,
+  cvssBand, expectedLevel, hasCvss, validateBriefing, buildEntry, computeStats, featuredId,
+};

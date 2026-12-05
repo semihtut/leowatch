@@ -12,11 +12,15 @@ test('exits 1 when adding fails unexpectedly', (t) => {
   const script = path.join(root, 'scripts/add-briefing.cjs');
   fs.mkdirSync(path.dirname(script));
   fs.copyFileSync(path.join(__dirname, 'add-briefing.cjs'), script);
+  fs.mkdirSync(path.join(root, 'scripts/lib'));
+  fs.copyFileSync(path.join(__dirname, 'lib/briefing-rules.cjs'), path.join(root, 'scripts/lib/briefing-rules.cjs'));
   const input = path.join(root, 'input.json');
   fs.writeFileSync(input, JSON.stringify({
-    briefing_id: 'TB-2026-01-02-001', title: 't', generated_date: '2026-01-02', status: 's',
-    severity: { level: 'High' }, cves: [], tags: [], affected_products: [], sources_analyzed: 10,
-    sources: [], timeline: [], mitre_attack: {}, detection_guidance: {}, immediate_actions: [],
+    briefing_id: 'TB-2026-01-02-001', title: 't', headline: 'h', generated_date: '2026-01-02', status: 's',
+    severity: { level: 'High' }, cves: [], tags: [], affected_products: [], sources_analyzed: 8,
+    sources: Array.from({ length: 8 }, (_, i) => ({
+      name: `s${i}`, url: `https://s${i}.example.com/`, date: '2026-01-02', type: 'Vendor Advisory',
+    })), timeline: [], mitre_attack: {}, detection_guidance: {}, immediate_actions: [],
     simple_summary: {
       what_happened: 'x', who_is_affected: 'x', what_attackers_do: 'Step 1: x',
       what_you_should_do: 'x', why_this_is_serious: 'x',

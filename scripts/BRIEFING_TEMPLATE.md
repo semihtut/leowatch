@@ -11,13 +11,15 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 ```json
 {
   "briefing_id": "TB-2026-01-23-001",
-  "title": "Vulnerability veya Threat Basligi",
+  "title": "Vulnerability veya Threat Basligi (long, shown as the subtitle)",
+  "headline": "Short plain-English headline, max 80 characters",
   "generated_date": "2026-01-23",
   "status": "ACTIVE",
   "severity": {
     "level": "Critical|High|Medium|Low",
     "cvss": 9.8,
     "cisa_kev": false,
+    "exploited_in_wild": false,
     "cisa_deadline": null
   },
   "cves": ["CVE-2026-XXXXX"],
@@ -107,6 +109,21 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 5. Tarihler YYYY-MM-DD formatinda olmali
 6. `severity.level`: Critical, High, Medium, Low'dan biri
 7. `sources.type`: Research, Vendor Advisory, Government, News'dan biri
+8. `headline` zorunlu (yeni briefing), en fazla 80 karakter, duz Ingilizce; CVE listesi, CVSS, uzun tire zinciri yok. Uzun `title` altbaslik olarak kalir
+9. Severity kurali (asagida), kaynak kalite kurali (asagida)
+
+### Severity rule (D2, enforced by add-briefing.cjs)
+- With a CVSS score, `severity.level` is the CVSS band: 9.0-10 Critical, 7.0-8.9 High, 4.0-6.9 Medium, 0.1-3.9 Low.
+- Exception: CVSS 7.0-8.9 AND (`cisa_kev: true` OR `exploited_in_wild: true`) is Critical.
+- `exploited_in_wild` (optional boolean) is true only when the briefing's own text or timeline says exploitation was observed, not merely possible.
+- The validator rejects a level below the band, and Critical with CVSS < 9 unless `cisa_kev` or `exploited_in_wild` is true.
+- No CVSS (breach, campaign): Critical = confirmed mass impact or active widespread exploitation of many orgs; High = confirmed incident, limited or unclear scope; Medium = credible but unconfirmed; Low = informational. Set `cvss` to null.
+
+### Source quality rule (D4, enforced by add-briefing.cjs)
+- Minimum 8 sources, not counting low-tier domains (forums, aggregators, SEO blogs): windowsforum.com, cyberkendra.com, threadlinqs.com, brandefense.io, medium.com, linkedin.com, reddit.com, youtube.com. They may be listed but do not count. The list is `LOW_TIER_DOMAINS` in `scripts/lib/briefing-rules.cjs`.
+- Include a `Vendor Advisory` source when a vendor product is affected, and a primary record (CVE.org, NVD, CISA, CERT) when there is a CVE.
+- A CVE briefing with neither a Vendor Advisory nor a primary record is rejected. Missing only one of them, or no vendor advisory on a non-CVE briefing, is a warning.
+- Keep `sources_analyzed` equal to `sources.length`.
 
 ---
 

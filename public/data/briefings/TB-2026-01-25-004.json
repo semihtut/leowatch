@@ -4,14 +4,25 @@
   "generated_date": "2026-01-25",
   "status": "ACTIVE",
   "severity": {
-    "level": "High",
+    "level": "Critical",
     "cvss": 8.6,
     "cisa_kev": true,
     "cisa_deadline": "2026-02-12"
   },
-  "cves": ["CVE-2025-34026"],
-  "tags": ["cloud", "sd-wan", "network", "authentication-bypass", "traefik", "orchestration"],
-  "affected_products": ["Versa Concerto SD-WAN Orchestration Platform"],
+  "cves": [
+    "CVE-2025-34026"
+  ],
+  "tags": [
+    "cloud",
+    "sd-wan",
+    "network",
+    "authentication-bypass",
+    "traefik",
+    "orchestration"
+  ],
+  "affected_products": [
+    "Versa Concerto SD-WAN Orchestration Platform"
+  ],
   "sources_analyzed": 2,
   "sources": [
     {
@@ -28,9 +39,18 @@
     }
   ],
   "timeline": [
-    {"date": "2026-01-22", "event": "CISA adds CVE-2025-34026 to KEV catalog"},
-    {"date": "2026-01-23", "event": "Active exploitation confirmed"},
-    {"date": "2026-02-12", "event": "CISA remediation deadline"}
+    {
+      "date": "2026-01-22",
+      "event": "CISA adds CVE-2025-34026 to KEV catalog"
+    },
+    {
+      "date": "2026-01-23",
+      "event": "Active exploitation confirmed"
+    },
+    {
+      "date": "2026-02-12",
+      "event": "CISA remediation deadline"
+    }
   ],
   "simple_summary": {
     "what_happened": "Versa Concerto SD-WAN orchestration platform contains an authentication bypass vulnerability in its Traefik reverse proxy configuration. Attackers can access administrative endpoints without authentication and retrieve sensitive data including heap dumps and trace logs containing credentials.",
@@ -47,28 +67,87 @@
   },
   "mitre_attack": {
     "tactics": [
-      {"tactic": "Initial Access", "technique_id": "T1190", "technique_name": "Exploit Public-Facing Application", "description": "Authentication bypass via Traefik misconfiguration"},
-      {"tactic": "Credential Access", "technique_id": "T1552.001", "technique_name": "Unsecured Credentials: Credentials In Files", "description": "Credentials extracted from heap dumps"},
-      {"tactic": "Lateral Movement", "technique_id": "T1021.007", "technique_name": "Remote Services: Cloud Services", "description": "Pivot to SD-WAN managed network infrastructure"}
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Authentication bypass via Traefik misconfiguration"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.001",
+        "technique_name": "Unsecured Credentials: Credentials In Files",
+        "description": "Credentials extracted from heap dumps"
+      },
+      {
+        "tactic": "Lateral Movement",
+        "technique_id": "T1021.007",
+        "technique_name": "Remote Services: Cloud Services",
+        "description": "Pivot to SD-WAN managed network infrastructure"
+      }
     ]
   },
   "detection_guidance": {
     "summary": "Monitor access to Concerto management interface for unauthorized requests to /actuator endpoints. Watch for unusual API calls and credential usage patterns.",
     "log_sources": [
-      {"source": "Versa Concerto Logs", "description": "Management API access logs", "priority": "Critical"},
-      {"source": "Network Firewall Logs", "description": "Traffic to management interface", "priority": "High"},
-      {"source": "WAF Logs", "description": "Detect /actuator endpoint access attempts", "priority": "High"}
+      {
+        "source": "Versa Concerto Logs",
+        "description": "Management API access logs",
+        "priority": "Critical"
+      },
+      {
+        "source": "Network Firewall Logs",
+        "description": "Traffic to management interface",
+        "priority": "High"
+      },
+      {
+        "source": "WAF Logs",
+        "description": "Detect /actuator endpoint access attempts",
+        "priority": "High"
+      }
     ],
     "what_to_look_for": [
-      {"indicator": "Access to /actuator endpoints", "log_field": "request.path CONTAINS '/actuator'", "severity": "Critical"},
-      {"indicator": "Heap dump requests", "log_field": "request.path CONTAINS 'heapdump'", "severity": "Critical"},
-      {"indicator": "Unauthenticated admin API calls", "log_field": "auth=null AND endpoint IN admin_endpoints", "severity": "Critical"}
+      {
+        "indicator": "Access to /actuator endpoints",
+        "log_field": "request.path CONTAINS '/actuator'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Heap dump requests",
+        "log_field": "request.path CONTAINS 'heapdump'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unauthenticated admin API calls",
+        "log_field": "auth=null AND endpoint IN admin_endpoints",
+        "severity": "Critical"
+      }
     ]
   },
   "immediate_actions": [
-    {"priority": 1, "action": "Patch Versa Concerto", "description": "Apply vendor security updates immediately", "command": null},
-    {"priority": 2, "action": "Restrict management access", "description": "Block public access to Concerto interface", "command": null},
-    {"priority": 3, "action": "Rotate credentials", "description": "Change all passwords that may have been in heap dumps", "command": null},
-    {"priority": 4, "action": "Review access logs", "description": "Check for /actuator endpoint access in past 30 days", "command": null}
+    {
+      "priority": 1,
+      "action": "Patch Versa Concerto",
+      "description": "Apply vendor security updates immediately",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Restrict management access",
+      "description": "Block public access to Concerto interface",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Rotate credentials",
+      "description": "Change all passwords that may have been in heap dumps",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Review access logs",
+      "description": "Check for /actuator endpoint access in past 30 days",
+      "command": null
+    }
   ]
 }

@@ -1,0 +1,261 @@
+// Tests for the severity, source-quality and headline rules and the index/stats builders.
+// Run: node --test scripts/test-briefing-rules.cjs
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const rules = require('./lib/briefing-rules.cjs');
+
+const src = (n, type = 'Research', host = `site${n}.example.com`) => ({
+  name: `S${n}`, url: `https://${host}/p${n}`, date: '2026-01-02', type,
+});
+
+function make(over = {}) {
+  const sources = [
+    src(1, 'Vendor Advisory', 'vendor.example.com'),
+    { name: 'NVD', url: 'https://nvd.nist.gov/vuln/detail/CVE-2026-0001', date: '2026-01-02', type: 'Government' },
+    ...[3, 4, 5, 6, 7, 8].map((n) => src(n)),
+  ];
+  return {
+    briefing_id: 'TB-2026-01-02-001', title: 'Long descriptive title (CVE-2026-0001, CVSS 9.8)',
+    headline: 'Vendor patches critical flaw', generated_date: '2026-01-02', status: 'ACTIVE',
+    severity: { level: 'Critical', cvss: 9.8, cisa_kev: false, cisa_deadline: null },
+    cves: ['CVE-2026-0001'], tags: ['x'], affected_products: ['P'],
+    sources_analyzed: sources.length, sources, timeline: [{ date: '2026-01-01', event: 'e' }],
+    mitre_attack: { tactics: [] }, detection_guidance: {}, immediate_actions: [{ priority: 1, action: 'a' }],
+    simple_summary: {
+      what_happened: 'x', who_is_affected: 'x', what_attackers_do: 'Step 1: x',
+      what_you_should_do: ['x'], why_this_is_serious: 'x',
+    },
+    ...over,
+  };
+}
+const sev = (level, cvss, extra = {}) => make({ severity: { level, cvss, cisa_kev: false, ...extra } });
+const errs = (b, opts) => rules.validateBriefing(b, opts).errors.join(' | ');
+
+test('expectedLevel: CVSS band table', () => {
+  const t = [[10, 'Critical'], [9.0, 'Critical'], [8.9, 'High'], [7.0, 'High'], [6.9, 'Medium'],
+    [4.0, 'Medium'], [3.9, 'Low'], [0.1, 'Low']];
+  for (const [cvss, level] of t) assert.equal(rules.expectedLevel({ cvss }), level, `cvss ${cvss}`);
+});
+
+test('expectedLevel: KEV / exploited exception only lifts High to Critical', () => {
+  assert.equal(rules.expectedLevel({ cvss: 7.5, cisa_kev: true }), 'Critical');
+  assert.equal(rules.expectedLevel({ cvss: 8.9, exploited_in_wild: true }), 'Critical');
+  assert.equal(rules.expectedLevel({ cvss: 6.9, cisa_kev: true }), 'Medium');
+  assert.equal(rules.expectedLevel({ cvss: 7.5, cisa_kev: false }), 'High');
+});
+
+test('expectedLevel: no CVSS (missing, null or 0) is not judged', () => {
+  for (const cvss of [undefined, null, 0]) assert.equal(rules.expectedLevel({ cvss }), null);
+});
+
+test('validator accepts a briefing that follows the rule', () => {
+  assert.equal(errs(make()), '');
+  assert.equal(errs(sev('Critical', 7.5, { cisa_kev: true })), '');
+  assert.equal(errs(sev('Critical', 8.0, { exploited_in_wild: true })), '');
+  assert.equal(errs(sev('High', 7.5)), '');
+});
+
+test('validator rejects a level below the CVSS band', () => {
+  assert.match(errs(sev('High', 9.8)), /below/i);
+  assert.match(errs(sev('Medium', 7.5)), /below/i);
+});
+
+test('validator rejects Critical with CVSS < 9 and no KEV / exploited_in_wild', () => {
+  assert.match(errs(sev('Critical', 8.8)), /Critical/);
+  assert.match(errs(sev('Critical', 7.7)), /Critical/);
+});
+
+test('validator does not judge level when there is no CVSS', () => {
+  assert.equal(errs(make({ severity: { level: 'High', cvss: null }, cves: [] })), '');
+  assert.equal(errs(make({ severity: { level: 'Critical', cvss: 0 }, cves: [] })), '');
+});
+
+test('exploited_in_wild must be boolean when present', () => {
+  assert.match(errs(sev('Critical', 8.0, { exploited_in_wild: 'yes' })), /exploited_in_wild/);
+});
+
+test('low-tier sources do not count toward the minimum of 8', () => {
+  const b = make();
+  b.sources = b.sources.slice(0, 7).concat([
+    src(9, 'News', 'windowsforum.com'), src(10, 'News', 'medium.com'), src(11, 'News', 'www.reddit.com'),
+  ]);
+  b.sources_analyzed = b.sources.length;
+  assert.equal(rules.countQualifyingSources(b.sources), 7);
+  assert.match(errs(b), /at least 8/);
+  b.sources.push(src(12));
+  b.sources_analyzed = b.sources.length;
+  assert.equal(errs(b), '');
+});
+
+test('low-tier matching is by hostname, including subdomains', () => {
+  assert.ok(rules.isLowTier('https://www.youtube.com/watch?v=1'));
+  assert.ok(rules.isLowTier('https://blog.medium.com/x'));
+  assert.ok(!rules.isLowTier('https://notmedium.com/x'));
+  assert.ok(!rules.isLowTier('https://www.bleepingcomputer.com/x'));
+});
+
+test('CVE briefing without Vendor Advisory and primary record is rejected', () => {
+  const b = make();
+  b.sources = [...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => src(n))];
+  b.sources_analyzed = 8;
+  assert.match(errs(b), /Vendor Advisory.*primary|primary.*Vendor Advisory/i);
+});
+
+test('CVE briefing with only one of vendor / primary passes with a warning', () => {
+  const b = make();
+  b.sources[0] = src(1); // drop vendor advisory, keep NVD
+  const r = rules.validateBriefing(b);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /Vendor Advisory/.test(w)));
+});
+
+test('no-CVE briefing without vendor advisory only warns', () => {
+  const b = make({ cves: [] });
+  b.sources = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => src(n));
+  b.sources_analyzed = 8;
+  const r = rules.validateBriefing(b);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /Vendor Advisory/.test(w)));
+});
+
+test('headline over 80 characters is rejected', () => {
+  assert.match(errs(make({ headline: 'x'.repeat(81) })), /headline/);
+  assert.equal(errs(make({ headline: 'x'.repeat(80) })), '');
+});
+
+test('headline is required for new adds but optional for existing briefings', () => {
+  const b = make();
+  delete b.headline;
+  assert.match(errs(b, { requireHeadline: true }), /headline/);
+  assert.equal(errs(b, { requireHeadline: false }), '');
+});
+
+function sandbox(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const dir = path.join(root, 'public/data/briefings');
+  fs.mkdirSync(dir, { recursive: true });
+  return { root, dir };
+}
+const seedMain = (root, entries = []) => fs.writeFileSync(path.join(root, 'public/data/index.json'),
+  JSON.stringify({ stats: { activeExploits: 3 }, featuredBriefing: null, briefings: entries }));
+const write = (dir, b) => fs.writeFileSync(path.join(dir, `${b.briefing_id}.json`), JSON.stringify(b));
+
+test('index stays a plain array and stats equal listed counts (add-briefing)', (t) => {
+  const { root, dir } = sandbox(t);
+  fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  for (const f of ['add-briefing.cjs', 'lib/briefing-rules.cjs']) {
+    fs.copyFileSync(path.join(__dirname, f), path.join(root, 'scripts', f));
+  }
+  // An unlisted orphan must not be counted.
+  write(dir, make({ briefing_id: 'TB-2026-01-01-009' }));
+  const listed = make({ briefing_id: 'TB-2026-01-01-001', severity: { level: 'High', cvss: 7.5, cisa_kev: false } });
+  write(dir, listed);
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(['TB-2026-01-01-001']));
+  seedMain(root, [rules.buildEntry(listed)]);
+  const mainPath = path.join(root, 'public/data/index.json');
+
+  const input = path.join(root, 'in.json');
+  fs.writeFileSync(input, JSON.stringify(make()));
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/add-briefing.cjs'), input, '--no-git'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /Updated main index\.json/);
+
+  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  assert.ok(Array.isArray(index));
+  assert.deepEqual(index, ['TB-2026-01-02-001', 'TB-2026-01-01-001']);
+  const main = JSON.parse(fs.readFileSync(mainPath, 'utf8'));
+  assert.deepEqual(main.briefings.map((b) => b.id), index);
+  assert.equal(main.briefings[0].headline, 'Vendor patches critical flaw');
+  assert.equal(main.stats.total, 2);
+  assert.equal(main.stats.critical, 1);
+  assert.equal(main.stats.high, 1);
+  assert.equal(main.stats.totalSources, 8 + 8);
+});
+
+test('computeStats counts only listed briefings', (t) => {
+  const { dir } = sandbox(t);
+  write(dir, make({ briefing_id: 'TB-2026-01-01-001' }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: { level: 'Critical', cvss: 9.8, cisa_kev: true } }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-003' }));
+  const stats = rules.computeStats(dir, ['TB-2026-01-01-001', 'TB-2026-01-01-002'], { activeExploits: 15 });
+  assert.equal(stats.total, 2);
+  assert.equal(stats.critical, 2);
+  assert.equal(stats.cisaKev, 1);
+  assert.equal(stats.activeExploits, 15);
+});
+
+test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
+  const { root, dir } = sandbox(t);
+  fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  for (const f of ['migrate-briefings.cjs', 'lib/briefing-rules.cjs']) {
+    fs.copyFileSync(path.join(__dirname, f), path.join(root, 'scripts', f));
+  }
+  write(dir, make({ briefing_id: 'TB-2026-01-01-001', severity: { level: 'Critical', cvss: 7.7, cisa_kev: false } }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-002', severity: { level: 'High', cvss: 7.5, cisa_kev: true } }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-003', cves: [], severity: { level: 'High', cvss: null } }));
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(['TB-2026-01-01-002', 'TB-2026-01-01-001']));
+  seedMain(root);
+  const run = (...a) => spawnSync(process.execPath, [path.join(root, 'scripts/migrate-briefings.cjs'), ...a], { encoding: 'utf8' });
+
+  const dry = run('--dry-run');
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'TB-2026-01-01-001.json'), 'utf8')).severity.level, 'Critical');
+
+  const first = run();
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(first.stdout, /TB-2026-01-01-001: Critical -> High/);
+  assert.match(first.stdout, /TB-2026-01-01-002: High -> Critical/);
+  assert.match(first.stdout, /no CVSS[\s\S]*TB-2026-01-01-003/);
+  const level = (id) => JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8')).severity.level;
+  assert.equal(level('TB-2026-01-01-001'), 'High');
+  assert.equal(level('TB-2026-01-01-002'), 'Critical');
+  assert.equal(level('TB-2026-01-01-003'), 'High');
+  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  assert.ok(Array.isArray(index));
+  assert.equal(index.length, 3); // orphan 003 is valid, so it is listed
+
+  const snapshot = fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8'));
+  const second = run();
+  assert.equal(second.status, 0, second.stderr);
+  assert.doesNotMatch(second.stdout, / -> /);
+  const main = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8'));
+  assert.equal(main.stats.total, 3);
+  assert.equal(main.stats.high, 2);
+  assert.equal(main.stats.critical, 1);
+  assert.deepEqual(fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).slice(0, 3), snapshot.slice(0, 3));
+});
+
+test('migrate-briefings: --headlines validates length, --vendor appends once', (t) => {
+  const { root, dir } = sandbox(t);
+  fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  for (const f of ['migrate-briefings.cjs', 'lib/briefing-rules.cjs']) {
+    fs.copyFileSync(path.join(__dirname, f), path.join(root, 'scripts', f));
+  }
+  write(dir, make({ briefing_id: 'TB-2026-01-01-001' }));
+  write(dir, make({ briefing_id: 'TB-2026-01-01-002' }));
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(['TB-2026-01-01-002', 'TB-2026-01-01-001']));
+  seedMain(root);
+  const hl = path.join(root, 'h.json');
+  fs.writeFileSync(hl, JSON.stringify({ 'TB-2026-01-01-001': 'Short headline', 'TB-2026-01-01-002': 'y'.repeat(81) }));
+  const vd = path.join(root, 'v.json');
+  const vendor = { name: 'Vendor X', url: 'https://x.example.org/adv', date: '2026-01-03', type: 'Vendor Advisory' };
+  fs.writeFileSync(vd, JSON.stringify({ 'TB-2026-01-01-001': vendor, 'TB-2026-01-01-002': null }));
+  const run = () => spawnSync(process.execPath, [path.join(root, 'scripts/migrate-briefings.cjs'), '--headlines', hl, '--vendor', vd], { encoding: 'utf8' });
+  const r = run();
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /invalid headline.*TB-2026-01-01-002|TB-2026-01-01-002.*invalid headline/i);
+  run();
+  const b1 = JSON.parse(fs.readFileSync(path.join(dir, 'TB-2026-01-01-001.json'), 'utf8'));
+  const b2 = JSON.parse(fs.readFileSync(path.join(dir, 'TB-2026-01-01-002.json'), 'utf8'));
+  assert.equal(b1.headline, 'Short headline');
+  assert.equal(b2.headline, 'Vendor patches critical flaw'); // unchanged
+  assert.equal(b1.sources.length, 9);
+  assert.equal(b1.sources_analyzed, 9);
+  const main = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8'));
+  assert.equal(main.briefings.find((b) => b.id === 'TB-2026-01-01-001').headline, 'Short headline');
+});

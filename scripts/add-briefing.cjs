@@ -10,6 +10,7 @@
  * Flags:
  *   --no-git       Skip git commit/push prompt
  *   --overwrite    Auto-overwrite existing briefings without prompting
+ *   --check-all    Validate every existing briefing (headline optional), write nothing
  *
  * Examples:
  *   node scripts/add-briefing.js ~/Downloads/new-briefing.json
@@ -26,27 +27,9 @@ const BRIEFINGS_DIR = path.join(__dirname, '../public/data/briefings');
 const INDEX_FILE = path.join(BRIEFINGS_DIR, 'index.json');
 const MAIN_INDEX_FILE = path.join(__dirname, '../public/data/index.json');
 
-// Required fields for validation
-const REQUIRED_FIELDS = [
-  'briefing_id',
-  'title',
-  'generated_date',
-  'status',
-  'severity',
-  'cves',
-  'tags',
-  'affected_products',
-  'sources_analyzed',
-  'sources',
-  'timeline',
-  'simple_summary',
-  'mitre_attack',
-  'detection_guidance',
-  'immediate_actions'
-];
-
-const SEVERITY_LEVELS = ['Critical', 'High', 'Medium', 'Low'];
-const SOURCE_TYPES = ['Research', 'Vendor Advisory', 'Government', 'News'];
+const {
+  validateBriefing: validateWithRules, buildEntry, computeStats, featuredId,
+} = require('./lib/briefing-rules.cjs');
 
 // Colors for terminal output
 const colors = {
@@ -67,82 +50,9 @@ function log(message, type = 'info') {
   console.log(`${prefix[type]} ${message}`);
 }
 
-function validateBriefing(briefing) {
-  const errors = [];
-  const warnings = [];
-
-  // Check required fields
-  for (const field of REQUIRED_FIELDS) {
-    if (!(field in briefing)) {
-      errors.push(`Missing required field: ${field}`);
-    }
-  }
-
-  if (errors.length > 0) {
-    return { valid: false, errors, warnings };
-  }
-
-  // Validate briefing_id format
-  if (!/^TB-\d{4}-\d{2}-\d{2}-\d{3}$/.test(briefing.briefing_id)) {
-    errors.push(`Invalid briefing_id format. Expected: TB-YYYY-MM-DD-XXX, got: ${briefing.briefing_id}`);
-  }
-
-  // Validate date format
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(briefing.generated_date)) {
-    errors.push(`Invalid generated_date format. Expected: YYYY-MM-DD`);
-  }
-
-  // Validate severity
-  if (briefing.severity) {
-    if (!SEVERITY_LEVELS.includes(briefing.severity.level)) {
-      errors.push(`Invalid severity level. Expected one of: ${SEVERITY_LEVELS.join(', ')}`);
-    }
-    if (briefing.severity.cvss && (briefing.severity.cvss < 0 || briefing.severity.cvss > 10)) {
-      errors.push(`Invalid CVSS score. Must be between 0 and 10`);
-    }
-  }
-
-  // Validate sources
-  if (briefing.sources && Array.isArray(briefing.sources)) {
-    briefing.sources.forEach((source, i) => {
-      if (!source.name || !source.url || !source.date || !source.type) {
-        errors.push(`Source ${i + 1} missing required fields (name, url, date, type)`);
-      }
-      if (source.type && !SOURCE_TYPES.includes(source.type)) {
-        warnings.push(`Source ${i + 1} has non-standard type: ${source.type}`);
-      }
-    });
-  }
-
-  // Validate simple_summary
-  if (briefing.simple_summary) {
-    const summaryFields = ['what_happened', 'who_is_affected', 'what_attackers_do', 'what_you_should_do', 'why_this_is_serious'];
-    for (const field of summaryFields) {
-      if (!(field in briefing.simple_summary)) {
-        errors.push(`Missing simple_summary.${field}`);
-      }
-    }
-    // Check what_attackers_do format
-    if (briefing.simple_summary.what_attackers_do &&
-        !briefing.simple_summary.what_attackers_do.includes('Step')) {
-      warnings.push(`what_attackers_do should use "Step 1:", "Step 2:" format for proper visualization`);
-    }
-  }
-
-  // Validate immediate_actions have priority
-  if (briefing.immediate_actions && Array.isArray(briefing.immediate_actions)) {
-    briefing.immediate_actions.forEach((action, i) => {
-      if (typeof action.priority !== 'number') {
-        warnings.push(`Immediate action ${i + 1} missing numeric priority`);
-      }
-    });
-  }
-
-  return {
-    valid: errors.length === 0,
-    errors,
-    warnings
-  };
+// New adds must carry a headline; --check-all audits existing files, which may predate it.
+function validateBriefing(briefing, options = { requireHeadline: true }) {
+  return validateWithRules(briefing, options);
 }
 
 function updateIndex(briefingId) {
@@ -181,67 +91,23 @@ function updateMainIndex(briefing) {
   // Check if briefing already exists
   const existingIndex = mainIndex.briefings.findIndex(b => b.id === briefing.briefing_id);
 
-  // Create summary object for the briefing
-  const briefingSummary = {
-    id: briefing.briefing_id,
-    title: briefing.title,
-    severity: briefing.severity.level,
-    date: briefing.generated_date,
-    cves: briefing.cves,
-    tags: briefing.tags.slice(0, 6),
-    sourcesCount: briefing.sources_analyzed,
-    excerpt: briefing.simple_summary.what_happened.substring(0, 200) + '...'
-  };
+  const briefingSummary = buildEntry(briefing);
 
   if (existingIndex >= 0) {
-    // Update existing
     mainIndex.briefings[existingIndex] = briefingSummary;
   } else {
-    // Add new at the beginning
     mainIndex.briefings.unshift(briefingSummary);
   }
 
-  // Update stats
-  const severityCounts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
-  let cisaKevCount = 0;
-  let totalSources = 0;
-
-  // Re-read all briefing files to calculate accurate stats
-  const briefingFiles = fs.readdirSync(BRIEFINGS_DIR).filter(f => f.endsWith('.json') && f !== 'index.json');
-
-  for (const file of briefingFiles) {
-    try {
-      const content = fs.readFileSync(path.join(BRIEFINGS_DIR, file), 'utf-8');
-      const b = JSON.parse(content);
-      if (b.severity?.level) {
-        severityCounts[b.severity.level] = (severityCounts[b.severity.level] || 0) + 1;
-      }
-      if (b.severity?.cisa_kev) cisaKevCount++;
-      if (b.sources_analyzed) totalSources += b.sources_analyzed;
-    } catch (e) {
-      // Skip invalid files
-    }
-  }
-
-  mainIndex.stats = {
-    total: briefingFiles.length,
-    critical: severityCounts.Critical,
-    high: severityCounts.High,
-    medium: severityCounts.Medium,
-    low: severityCounts.Low,
-    cisaKev: cisaKevCount,
-    activeExploits: mainIndex.stats.activeExploits || 0,
-    totalSources: totalSources
-  };
+  // Stats come from the briefings listed in briefings/index.json only (not stray files)
+  const listedIds = fs.existsSync(INDEX_FILE) ? JSON.parse(fs.readFileSync(INDEX_FILE, 'utf-8')) : [];
+  mainIndex.stats = computeStats(BRIEFINGS_DIR, listedIds, mainIndex.stats || {});
 
   mainIndex.lastUpdated = new Date().toISOString();
   mainIndex.date = new Date().toISOString().split('T')[0];
 
   // Set featured briefing to the newest critical one
-  const criticalBriefing = mainIndex.briefings.find(b => b.severity === 'Critical');
-  if (criticalBriefing) {
-    mainIndex.featuredBriefing = criticalBriefing.id;
-  }
+  mainIndex.featuredBriefing = featuredId(mainIndex.briefings) ?? mainIndex.featuredBriefing;
 
   fs.writeFileSync(MAIN_INDEX_FILE, JSON.stringify(mainIndex, null, 2) + '\n');
   return true;
@@ -304,7 +170,35 @@ async function readFromStdin() {
   });
 }
 
+function checkAll() {
+  const files = fs.readdirSync(BRIEFINGS_DIR).filter(f => /^TB-.*\.json$/.test(f)).sort();
+  const listed = new Set(fs.existsSync(INDEX_FILE) ? JSON.parse(fs.readFileSync(INDEX_FILE, 'utf-8')) : []);
+  let failed = 0;
+  let noHeadline = 0;
+  for (const file of files) {
+    const id = file.replace(/\.json$/, '');
+    let result;
+    try {
+      const b = JSON.parse(fs.readFileSync(path.join(BRIEFINGS_DIR, file), 'utf-8'));
+      result = validateBriefing(b, { requireHeadline: false });
+      if (b.briefing_id !== id) result.errors.push(`briefing_id ${b.briefing_id} does not match filename`);
+      if (!b.headline) noHeadline++;
+    } catch (e) {
+      result = { errors: [`Invalid JSON: ${e.message}`] };
+    }
+    if (!listed.has(id)) console.log(`${id}: NOT LISTED in briefings/index.json`);
+    if (result.errors.length) {
+      failed++;
+      console.log(`${id}: FAIL`);
+      result.errors.forEach(e => console.log(`    - ${e}`));
+    }
+  }
+  console.log(`\nChecked ${files.length} briefings: ${files.length - failed} pass, ${failed} fail, ${noHeadline} without headline`);
+  process.exit(failed ? 1 : 0);
+}
+
 async function main() {
+  if (process.argv.includes('--check-all')) return checkAll();
   console.log(colors.bold('\n📋 Intelleo Briefing Adder\n'));
 
   let jsonContent;
@@ -321,6 +215,7 @@ async function main() {
     console.log('\nFlags:');
     console.log('  --no-git       Skip git commit/push prompt');
     console.log('  --overwrite    Auto-overwrite existing briefings');
+    console.log('  --check-all    Validate all existing briefings, write nothing');
     console.log('\nExamples:');
     console.log('  node scripts/add-briefing.js ~/Downloads/briefing.json');
     console.log('  node scripts/add-briefing.js ~/Downloads/briefing.json --no-git --overwrite');
@@ -414,6 +309,7 @@ async function main() {
   console.log(colors.bold('\n📄 Briefing Summary:'));
   console.log(`   ID:       ${briefing.briefing_id}`);
   console.log(`   Title:    ${briefing.title}`);
+  console.log(`   Headline: ${briefing.headline}`);
   console.log(`   Severity: ${briefing.severity.level} (CVSS: ${briefing.severity.cvss})`);
   console.log(`   CVEs:     ${briefing.cves.join(', ')}`);
   console.log(`   Sources:  ${briefing.sources_analyzed}`);

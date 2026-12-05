@@ -47,7 +47,7 @@ function generateRss() {
     ].filter(Boolean);
 
     return `    <item>
-      <title>${escapeXml(b.title)}</title>
+      <title>${escapeXml(b.headline ?? b.title)}</title>
       <link>${link}</link>
       <guid isPermaLink="true">${link}</guid>
       <description>${escapeXml(b.excerpt || '')}</description>
