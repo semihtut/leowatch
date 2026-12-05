@@ -70,7 +70,9 @@ export default function Dashboard() {
       ...counts,
       total: allBriefings.length,
       cisaKev: cisaKev || 0,
-      activeExploits: counts.critical || 0,
+      activeExploits: allBriefings.filter(b =>
+        b.tags?.some(tag => ['actively-exploited', 'cisa-kev'].includes(tag.toLowerCase()))
+      ).length,
     };
   }, [briefings, indexData]);
 
