@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/briefing/:id", "destination": "/briefing/:id.html" },
     { "source": "/((?!data/).*)", "destination": "/" }
   ],
   "headers": [
