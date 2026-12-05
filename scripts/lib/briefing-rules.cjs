@@ -20,10 +20,16 @@ const MAX_HEADLINE = 80;
 const LOW_TIER_DOMAINS = [
   'windowsforum.com', 'cyberkendra.com', 'threadlinqs.com', 'brandefense.io',
   'medium.com', 'linkedin.com', 'reddit.com', 'youtube.com', 'youtu.be',
+  // Rewrite aggregators and auto-generated CVE pages found in the 2026-12 source audit.
+  'cybersecuritynews.com', 'securityonline.info', 'gbhackers.com', 'cyberpress.org', 'cvefeed.io',
+  'vulert.com', 'thehackerwire.com', 'offseq.com', 'threatint.eu', 'rescana.com', 'dev.to',
+  'zerohour.day', 'gazewire.com', 'hitechub.com',
 ];
 // Primary records for a CVE.
 const PRIMARY_RECORD_DOMAINS = [
   'cve.org', 'cve.mitre.org', 'nvd.nist.gov', 'cisa.gov', 'cert.europa.eu', 'cert.org',
+  // Nordic national CERTs / NCSCs.
+  'kyberturvallisuuskeskus.fi', 'cert.se', 'nsm.no', 'cfcs.dk', 'cert.is',
 ];
 
 function hostOf(url) {

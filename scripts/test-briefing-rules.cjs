@@ -272,3 +272,20 @@ test('migrate-briefings: --headlines validates length, --vendor appends once', (
   const main = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8'));
   assert.equal(main.briefings.find((b) => b.id === 'TB-2026-01-01-001').headline, 'Short headline');
 });
+
+test('rewrite aggregators found in the 2026-12 source audit do not count', () => {
+  for (const u of ['https://cybersecuritynews.com/x', 'https://securityonline.info/x', 'https://gbhackers.com/x',
+    'https://cyberpress.org/x', 'https://cvefeed.io/x', 'https://vulert.com/x', 'https://www.thehackerwire.com/x',
+    'https://radar.offseq.com/x', 'https://cve.threatint.eu/x', 'https://www.rescana.com/post/x',
+    'https://dev.to/x', 'https://zerohour.day/x', 'https://gazewire.com/x', 'https://hitechub.com/x']) {
+    assert.ok(rules.isLowTier(u), u);
+  }
+  assert.ok(!rules.isLowTier('https://www.bleepingcomputer.com/x'));
+});
+
+test('Nordic national CERTs count as primary records', () => {
+  for (const u of ['https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet/x', 'https://www.cert.se/2026/12/x',
+    'https://nsm.no/x', 'https://www.cfcs.dk/x', 'https://www.cert.is/x']) {
+    assert.ok(rules.isPrimaryRecord(u), u);
+  }
+});
