@@ -16,12 +16,15 @@ const severityColors = {
   Low: 'bg-green-500/15 text-green-400 border-green-500/30',
 };
 
+const PAGE_SIZE = 24;
+
 export default function Archive() {
   const { briefings, loading, error } = useBriefings();
   const [search, setSearch] = useState('');
   const [severityFilter, setSeverityFilter] = useState('All');
   const [selectedTags, setSelectedTags] = useState([]);
   const { t, language } = useLanguage();
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useDocumentMeta({
     title: 'Briefing Archive',
@@ -96,6 +99,13 @@ export default function Archive() {
     setSeverityFilter('All');
     setSelectedTags([]);
   };
+
+  const filterKey = `${search}|${severityFilter}|${selectedTags.join(',')}`;
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
+  if (prevFilterKey !== filterKey) {
+    setPrevFilterKey(filterKey);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   const hasActiveFilters = search.trim() || severityFilter !== 'All' || selectedTags.length > 0;
 
@@ -264,10 +274,22 @@ export default function Archive() {
 
       {/* Briefings Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredBriefings.map((briefing, index) => (
+        {filteredBriefings.slice(0, visibleCount).map((briefing, index) => (
           <BriefingCard key={briefing.id} briefing={briefing} index={index} />
         ))}
       </div>
+
+      {filteredBriefings.length > visibleCount && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+            className="px-6 py-2 rounded-lg text-sm font-medium bg-pink-500/20 text-pink-400 border border-pink-500/30 hover:bg-pink-500/30 transition-colors"
+          >
+            {language === 'fi' ? 'Näytä lisää' : 'Show more'}
+          </button>
+        </div>
+      )}
 
       {filteredBriefings.length === 0 && (
         <div className="text-center py-12">
