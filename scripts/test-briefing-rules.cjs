@@ -289,3 +289,13 @@ test('Nordic national CERTs count as primary records', () => {
     assert.ok(rules.isPrimaryRecord(u), u);
   }
 });
+
+test('Finland exception: tag plus Finnish authority source lowers the minimum to 3', () => {
+  const ncsc = src(1, 'Government', 'www.kyberturvallisuuskeskus.fi');
+  const three = [ncsc, src(2), src(3)];
+  const b = (tags, sources) => make({ cves: [], tags, sources, sources_analyzed: sources.length });
+  assert.equal(errs(b(['finland'], three)), '');
+  assert.match(errs(b(['finland'], three.slice(0, 2))), /at least 3/);
+  assert.match(errs(b(['cloud'], three)), /at least 8/);
+  assert.match(errs(b(['finland'], [src(4), src(2), src(3)])), /at least 8/);
+});

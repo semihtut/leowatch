@@ -14,6 +14,9 @@ const SEVERITY_LEVELS = ['Critical', 'High', 'Medium', 'Low'];
 const SOURCE_TYPES = ['Research', 'Vendor Advisory', 'Government', 'News'];
 
 const MIN_SOURCES = 8;
+// Owner decision 2026-12-06: Finland events have few sources. Tag `finland` plus a Finnish authority source lowers the floor.
+const MIN_SOURCES_FINLAND = 3;
+const FINNISH_AUTHORITY_DOMAINS = ['kyberturvallisuuskeskus.fi', 'traficom.fi', 'poliisi.fi', 'tietosuoja.fi'];
 const MAX_HEADLINE = 80;
 
 // Forums, aggregators and SEO blogs. They may stay in `sources` but do not count toward MIN_SOURCES.
@@ -140,8 +143,11 @@ function validateBriefing(briefing, options = {}) {
     qualityErrors.push(message);
   };
   const qualifying = countQualifyingSources(sources.filter((s) => s && s.url));
-  if (qualifying < MIN_SOURCES) {
-    quality(`Needs at least ${MIN_SOURCES} sources excluding low-tier domains (${LOW_TIER_DOMAINS.join(', ')}); found ${qualifying}`);
+  const finnish = Array.isArray(briefing.tags) && briefing.tags.includes('finland') &&
+    sources.some((s) => s && s.url && onDomain(s.url, FINNISH_AUTHORITY_DOMAINS));
+  const minimum = finnish ? MIN_SOURCES_FINLAND : MIN_SOURCES;
+  if (qualifying < minimum) {
+    quality(`Needs at least ${minimum} sources excluding low-tier domains (${LOW_TIER_DOMAINS.join(', ')}); found ${qualifying}`);
   }
   if (briefing.sources_analyzed !== sources.length) {
     warnings.push(`sources_analyzed (${briefing.sources_analyzed}) differs from sources.length (${sources.length})`);
@@ -232,7 +238,7 @@ function featuredId(entries) {
 }
 
 module.exports = {
-  REQUIRED_FIELDS, SEVERITY_LEVELS, SOURCE_TYPES, MIN_SOURCES, MAX_HEADLINE,
+  REQUIRED_FIELDS, SEVERITY_LEVELS, SOURCE_TYPES, MIN_SOURCES, MIN_SOURCES_FINLAND, MAX_HEADLINE,
   LOW_TIER_DOMAINS, PRIMARY_RECORD_DOMAINS,
   isLowTier, isPrimaryRecord, countQualifyingSources,
   cvssBand, expectedLevel, hasCvss, validateBriefing, buildEntry, computeStats, featuredId,
