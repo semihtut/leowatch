@@ -227,6 +227,7 @@ test('inherited GIT_DIR, GIT_WORK_TREE and GIT_INDEX_FILE are ignored', async (t
       const { root, repo } = makeRepo(t);
       write(repo, 'stray.txt');
       const elsewhere = makeRepo(t).repo;
+      git(elsewhere, 'checkout', '-q', '-b', 'other-branch');
       const values = {
         GIT_DIR: path.join(elsewhere, '.git'),
         GIT_WORK_TREE: elsewhere,
