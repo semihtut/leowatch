@@ -175,3 +175,66 @@ test('CLI prints problems and exits 1, exits 0 when clean', (t) => {
   assert.equal(failed.status, 1);
   assert.match(failed.stdout, /stray\.txt/);
 });
+
+test('remote ahead with no fetch refspec configured', (t) => {
+  const { root, remote, repo } = makeRepo(t);
+  git(repo, 'config', '--unset-all', 'remote.origin.fetch');
+  const other = path.join(root, 'other');
+  git(root, 'clone', '-q', remote, other);
+  git(other, 'commit', '-q', '--allow-empty', '-m', 'remote work');
+  git(other, 'push', '-q', 'origin', 'main');
+  assertOneProblem(repo, /does not match origin\/main/);
+});
+
+// A side branch that conflicts with main in src/main.jsx.
+function makeSideBranch(repo) {
+  git(repo, 'checkout', '-q', '-b', 'side');
+  write(repo, 'src/main.jsx', 'side\n');
+  commitAll(repo, 'side');
+  git(repo, 'checkout', '-q', 'main');
+  write(repo, 'src/main.jsx', 'main\n');
+  commitAll(repo, 'main');
+  git(repo, 'push', '-q', 'origin', 'main');
+}
+
+test('operation in progress', async (t) => {
+  const cases = {
+    MERGE_HEAD: ['merge', '--no-ff', '--no-commit', '-s', 'ours', 'side'],
+    CHERRY_PICK_HEAD: ['cherry-pick', 'side'],
+    REVERT_HEAD: ['revert', '--no-commit', 'HEAD'],
+  };
+  for (const [marker, args] of Object.entries(cases)) {
+    await t.test(marker, (t) => {
+      const { repo } = makeRepo(t);
+      makeSideBranch(repo);
+      // The conflicting cherry-pick exits non-zero by design.
+      spawnSync('git', args, { cwd: repo });
+      assert.ok(fs.existsSync(path.join(repo, '.git', marker)), 'test setup');
+      assertOneProblem(repo, new RegExp(`in progress.*${marker}`));
+    });
+  }
+});
+
+test('git failure is returned as a problem, not thrown', (t) => {
+  const { repo } = makeRepo(t);
+  fs.writeFileSync(path.join(repo, '.git/index'), 'garbage');
+  assertOneProblem(repo, /git check failed/i);
+});
+
+test('inherited GIT_DIR, GIT_WORK_TREE and GIT_INDEX_FILE are ignored', async (t) => {
+  for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE']) {
+    await t.test(name, (t) => {
+      const { root, repo } = makeRepo(t);
+      write(repo, 'stray.txt');
+      const elsewhere = makeRepo(t).repo;
+      const values = {
+        GIT_DIR: path.join(elsewhere, '.git'),
+        GIT_WORK_TREE: elsewhere,
+        GIT_INDEX_FILE: path.join(root, 'no-such-index'),
+      };
+      process.env[name] = values[name];
+      t.after(() => delete process.env[name]);
+      assertOneProblem(repo, /uncommitted or untracked files: stray\.txt$/i);
+    });
+  }
+});
