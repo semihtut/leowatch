@@ -1,0 +1,246 @@
+{
+  "briefing_id": "TB-2026-12-05-002",
+  "title": "Ping Identity PingIDM Flaws CVE-2026-80325 and CVE-2026-80326 (CVSS 9.3, CISA KEV): Low-Privileged Users Can Run Scripts and Bypass Access Controls — Patch and Update Policy Configuration by December 7",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.3,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-12-07"
+  },
+  "cves": [
+    "CVE-2026-80325",
+    "CVE-2026-80326"
+  ],
+  "tags": [
+    "identity",
+    "iam",
+    "PingIdentity",
+    "ForgeRock",
+    "privilege-escalation",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "affected_products": [
+    "PingIDM 7.3.0-7.3.3 and 7.4.0-7.4.3",
+    "PingIDM 7.5.0-7.5.3",
+    "PingIDM 8.0.0-8.0.2",
+    "PingIDM 8.1.0-8.1.1",
+    "PingIDM 7.0.0-7.2.2 (CVE-2026-80326 only)"
+  ],
+  "sources_analyzed": 16,
+  "sources": [
+    {
+      "name": "CISA: Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org record CVE-2026-80325, Ping Identity as CNA",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-80325",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org record CVE-2026-80326, Ping Identity as CNA",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-80326",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "NVD record CVE-2026-80325 (API)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-80325",
+      "date": "2026-12-02",
+      "type": "Government"
+    },
+    {
+      "name": "NVD record CVE-2026-80326 (API)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-80326",
+      "date": "2026-12-02",
+      "type": "Government"
+    },
+    {
+      "name": "Beazley Security advisory BSL-A1256",
+      "url": "https://labs.beazley.security/advisories/BSL-A1256",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Brandefense: CVE-2026-80325 profile",
+      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-80325/",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "Brandefense: CVE-2026-80326 profile",
+      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-80326/",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "Threadlinqs TL-2026-7538",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-7538",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Brandefense: CISA APIM and PingIDM KEV additions",
+      "url": "https://brandefense.io/security-news/cisa-apim-pingidm-kev-additions/",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "SecurityOnline: CISA KEV adds Azure APIM and PingIDM flaws",
+      "url": "https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm/",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "WindowsForum: CISA flags exploited vulnerabilities in Azure APIM and PingIDM",
+      "url": "https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "MLQ.ai: CISA issues 3-day order for PingIDM flaws",
+      "url": "https://mlq.ai/news/cisa-issues-3-day-emergency-order-for-two-pingidm-zero-days/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "The Daily Tech Feed: CISA flags flaws in PingIDM and Azure APIM",
+      "url": "https://thedailytechfeed.com/cisa-flags-three-critical-flaws-in-pingidm-azure-apim-under-active-exploit/",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "Mallory: CISA KEV PingIDM story",
+      "url": "https://mallory.ai/stories/01a2431a-ef53-78f7-b285-37ee65159bec",
+      "date": "2026-12-04",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-02",
+      "event": "CVE-2026-80325 and CVE-2026-80326 are published by Ping Identity"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "CISA adds both flaws to the Known Exploited Vulnerabilities catalog"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "CVE and NVD records are updated"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "CISA federal remediation deadline"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Two flaws in PingIDM, software that manages user identities and permissions, let someone with a low-level account do things they should not. CISA says both are being exploited. No details of the attacks have been published.",
+    "who_is_affected": "Organizations running PingIDM (formerly ForgeRock Identity Management) in the affected versions. CVE-2026-80326 also covers older 7.0 to 7.2 releases.",
+    "what_attackers_do": "Step 1: Obtain or use a low-privileged PingIDM account. Step 2: For CVE-2026-80325, abuse policy object validation to run scripts on the IDM server. Step 3: For CVE-2026-80326, copy managed objects to get around field-level access controls. Step 4: Possibly raise privileges and take control of identity data. These steps describe what the flaws allow; observed attack details are not public, and chaining of the two is not established.",
+    "what_you_should_do": [
+      "For CVE-2026-80325, upgrade to 8.1.2, 8.0.3 or 7.5.4 and apply the required configuration update",
+      "If you run 7.3 or 7.4, check with Ping, as the public record names no fixed release for those branches",
+      "Check the Ping advisory PingIDM-SECADV202607 for the CVE-2026-80326 fix, as the public CVE record names no fixed version",
+      "Restrict REST and admin interface access and disable unused low-privilege accounts",
+      "Audit policy objects, managed objects, roles and privileged fields for unexpected changes"
+    ],
+    "why_this_is_serious": "An identity management server controls who gets access to what across an organization. Both flaws are listed as exploited and CISA gave federal agencies only three days to act."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "description": "Exploitation requires a low-privileged authenticated account (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059",
+        "technique_name": "Command and Scripting Interpreter",
+        "description": "CVE-2026-80325 allows arbitrary script execution on the IDM server (analyst mapping)"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1068",
+        "technique_name": "Exploitation for Privilege Escalation",
+        "description": "CVE-2026-80326 bypasses field-level access controls (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators of compromise have been published. Hunt for low-privilege accounts calling policy endpoints or changing managed objects. These are behavioral suggestions from third parties and analysts, and need baselining.",
+    "log_sources": [
+      {
+        "source": "PingIDM access and audit logs",
+        "description": "REST calls to policy endpoints and managed object changes",
+        "priority": "Critical"
+      },
+      {
+        "source": "Host process monitoring on IDM servers",
+        "description": "Unexpected child processes of the IDM Java process",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "validateObject on policy endpoints by non-admins",
+        "description": "Calls from accounts other than IDM admin or provisioning identities; delegated admin and self-service flows can cause false positives",
+        "log_field": "path starts with '/openidm/policy/' and action='validateObject'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Managed object copies by low-privilege accounts",
+        "description": "Possible access control bypass",
+        "log_field": "managed object audit events",
+        "severity": "High"
+      },
+      {
+        "indicator": "Unexpected role or privileged field changes",
+        "description": "New or elevated accounts may indicate abuse",
+        "log_field": "role and privilege change events",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Patch and reconfigure",
+      "description": "Upgrade to 8.1.2, 8.0.3 or 7.5.4. Upgrades need a configuration update for CVE-2026-80325; follow Ping advisory PingIDM-SECADV202607.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Restrict policy endpoint access",
+      "description": "Review conf/access.json so non-admin roles reach no more than policy/managed/*. Ping release notes for the fixed versions describe this tightening; linking it to the CVE is an analyst inference.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Limit exposure and accounts",
+      "description": "Restrict REST and admin UI access, disable unused accounts and reset suspect credentials",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Hunt for prior abuse",
+      "description": "Review changes to policies, managed objects and roles made before December 4",
+      "command": null
+    }
+  ]
+}

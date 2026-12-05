@@ -1,0 +1,234 @@
+{
+  "briefing_id": "TB-2026-12-05-004",
+  "title": "JetBrains TeamCity On-Premises Agent Authentication Bypass CVE-2026-136858 (CVSS 9.1): Attackers Can Impersonate Build Agents to Access Build Secrets — Exploitation Attempts Seen One Day After Disclosure",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.1,
+    "cisa_kev": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-136858"
+  ],
+  "tags": [
+    "ci-cd",
+    "supply-chain",
+    "TeamCity",
+    "JetBrains",
+    "authentication-bypass",
+    "devops"
+  ],
+  "affected_products": [
+    "JetBrains TeamCity On-Premises before 2026.1.7",
+    "JetBrains TeamCity On-Premises 2026.2.x before 2026.2.3"
+  ],
+  "sources_analyzed": 15,
+  "sources": [
+    {
+      "name": "CVE.org record, JetBrains as CNA with CISA ADP data",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-136858",
+      "date": "2026-12-02",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed (not listed as of 2026-12-04)",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "watchTowr: JetBrains TeamCity authentication bypass",
+      "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Ostorlab: TeamCity build agent authentication bypass",
+      "url": "https://blog.ostorlab.co/teamcity-build-agent-auth-bypass-cve-2026-136858.html",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "ZeroPath: TeamCity agent takeover",
+      "url": "https://zeropath.com/blog/teamcity-cve-2026-136858-agent-takeover",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "Cloud Security Alliance: TeamCity build agent impersonation",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-teamcity-build-agent-impersonation-2026120/",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "Brandefense: CVE-2026-136858",
+      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-136858/",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "Threadlinqs TL-2026-7370",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-7370",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "HOL: TeamCity build agent takeover",
+      "url": "https://hol.org/blog/cve-2026-136858-teamcity-build-agent-takeover",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: TeamCity vulnerability fixed",
+      "url": "https://www.helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed/",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "SecurityWeek: TeamCity vulnerability exploited one day after disclosure",
+      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: JetBrains TeamCity flaw exploited in the wild",
+      "url": "https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Cyber Kendra: TeamCity agent authentication bypass",
+      "url": "https://www.cyberkendra.com/2026/12/cve-2026-136858-teamcity-agent-auth-bypass.html",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "WindowsForum: TeamCity authentication bypass probed within 24 hours",
+      "url": "https://windowsforum.com/news/teamcity-cve-2026-136858-authentication-bypass-probed-within-24-hours-patch-and-check-logs.455378/",
+      "date": "2026-12-04",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-24",
+      "event": "Researcher Jiawei Guo privately reports the flaw to JetBrains"
+    },
+    {
+      "date": "2026-12-02",
+      "event": "JetBrains releases fixes and CVE-2026-136858 is published"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "watchTowr honeypots observe exploitation attempts"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "watchTowr publishes its findings; CISA KEV catalog of this date does not list the CVE"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "A flaw in TeamCity, a server that builds and ships software, let someone without a login pretend to be an existing build agent. JetBrains fixed it on December 2, and researchers saw attackers trying it the next day.",
+    "who_is_affected": "Organizations running TeamCity On-Premises versions earlier than the fixed releases, especially servers reachable from the internet. TeamCity Cloud has already been fixed by JetBrains.",
+    "what_attackers_do": "Step 1: Reach the TeamCity server's agent endpoints over HTTP(S). Step 2: Guess an existing agent ID, which is often a small sequential number. Step 3: Register as that agent with a different token, which the server logged but did not reject. Step 4: Receive builds meant for the real agent and read the secrets in them. Step 5: Potentially falsify results or publish tampered software; this impact is possible but has not been observed.",
+    "what_you_should_do": [
+      "Upgrade to TeamCity 2026.1.7, 2026.2.3 or 2026.3, or install the JetBrains security patch plugin",
+      "Restrict access to /app/agents paths to known agent addresses",
+      "Search server logs for the agent token mismatch message",
+      "If suspicious activity is found, rotate secrets used by affected builds and distrust their artifacts"
+    ],
+    "why_this_is_serious": "Build servers hold deployment credentials and produce the software that customers run. watchTowr saw attempts within about a day. No successful compromise has been confirmed, JetBrains said at publication it was not aware of active exploitation, and the flaw is not in CISA KEV."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated abuse of agent registration; only attempts of this kind have been observed (analyst mapping)"
+      },
+      {
+        "tactic": "Defense Evasion",
+        "technique_id": "T1036",
+        "technique_name": "Masquerading",
+        "description": "Attacker impersonates a legitimate build agent (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552",
+        "technique_name": "Unsecured Credentials",
+        "description": "Potential access to secrets passed to builds (analyst mapping)"
+      },
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1195.002",
+        "technique_name": "Compromise Software Supply Chain",
+        "description": "Potential tampering with build artifacts; not observed (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Search TeamCity server logs, including archived files, for the agent token mismatch message and review requests to agent endpoints. No IP, domain or hash indicators have been published. Rotated logs can hide earlier activity.",
+    "log_sources": [
+      {
+        "source": "teamcity-server.log*",
+        "description": "Records agent registration with a mismatched authorization token",
+        "priority": "Critical"
+      },
+      {
+        "source": "Reverse proxy / web access logs",
+        "description": "Requests to /app/agents from unknown addresses",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "of the existing agent, but different authorization token",
+        "description": "A non-empty token in this message is a lead, not proof. An empty token is normal, and reinstalls or cloned images can also trigger it.",
+        "log_field": "message contains 'of the existing agent, but different authorization token'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unknown clients calling /app/agents",
+        "description": "Possible agent ID guessing",
+        "log_field": "uri starts with '/app/agents'",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Patch TeamCity",
+      "description": "Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the CVE-2026-136858-patch plugin (2021.2 and later). The plugin does not change the version string, so verify it under Administration > Plugins.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Preserve and search logs",
+      "description": "Check current and archived server logs before they rotate",
+      "command": "zgrep -h \"of the existing agent, but different authorization token\" teamcity-server.log*"
+    },
+    {
+      "priority": 3,
+      "action": "Restrict agent endpoints",
+      "description": "As a stopgap, allow /app/agents and subpaths only from known agent and NAT addresses",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Rotate exposed secrets",
+      "description": "If impersonation is suspected, rotate credentials passed to affected builds and rebuild their artifacts from a trusted state",
+      "command": null
+    }
+  ]
+}

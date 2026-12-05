@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-04-09T03:20:14.795Z",
-  "date": "2026-04-09",
+  "lastUpdated": "2026-12-05T07:33:13.970Z",
+  "date": "2026-12-05",
   "stats": {
-    "total": 137,
-    "critical": 104,
-    "high": 33,
+    "total": 141,
+    "critical": 107,
+    "high": 34,
     "medium": 0,
     "low": 0,
-    "cisaKev": 61,
+    "cisaKev": 64,
     "activeExploits": 15,
-    "totalSources": 1776
+    "totalSources": 1840
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,85 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-04-09-003",
+  "featuredBriefing": "TB-2026-12-05-001",
   "briefings": [
+    {
+      "id": "TB-2026-12-05-001",
+      "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
+      "severity": "Critical",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-139934"
+      ],
+      "tags": [
+        "cloud",
+        "azure",
+        "api-management",
+        "Microsoft",
+        "credential-theft",
+        "cisa-kev"
+      ],
+      "sourcesCount": 17,
+      "excerpt": "A critical authorization flaw in the Classic tiers of Azure API Management let attackers without any login perform administrative operations, including reading secrets. Microsoft fixed the platform on..."
+    },
+    {
+      "id": "TB-2026-12-05-002",
+      "title": "Ping Identity PingIDM Flaws CVE-2026-80325 and CVE-2026-80326 (CVSS 9.3, CISA KEV): Low-Privileged Users Can Run Scripts and Bypass Access Controls — Patch and Update Policy Configuration by December 7",
+      "severity": "Critical",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "tags": [
+        "identity",
+        "iam",
+        "PingIdentity",
+        "ForgeRock",
+        "privilege-escalation",
+        "cisa-kev"
+      ],
+      "sourcesCount": 16,
+      "excerpt": "Two flaws in PingIDM, software that manages user identities and permissions, let someone with a low-level account do things they should not. CISA says both are being exploited. No details of the attac..."
+    },
+    {
+      "id": "TB-2026-12-05-003",
+      "title": "Acronis Backup Plugin for cPanel & WHM and Plesk CVE-2026-87887 (CVSS 7.5, CISA KEV): Unauthenticated Information Disclosure Exploited in Limited Targeted Attacks — Update Linux Hosting Servers",
+      "severity": "High",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "tags": [
+        "linux",
+        "hosting",
+        "backup",
+        "cpanel",
+        "Acronis",
+        "cisa-kev"
+      ],
+      "sourcesCount": 16,
+      "excerpt": "A flaw in the Acronis backup add-on for popular web hosting control panels lets a remote attacker without a login read sensitive information. Acronis says it has been used in limited, targeted attacks..."
+    },
+    {
+      "id": "TB-2026-12-05-004",
+      "title": "JetBrains TeamCity On-Premises Agent Authentication Bypass CVE-2026-136858 (CVSS 9.1): Attackers Can Impersonate Build Agents to Access Build Secrets — Exploitation Attempts Seen One Day After Disclosure",
+      "severity": "Critical",
+      "date": "2026-12-05",
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "tags": [
+        "ci-cd",
+        "supply-chain",
+        "TeamCity",
+        "JetBrains",
+        "authentication-bypass",
+        "devops"
+      ],
+      "sourcesCount": 15,
+      "excerpt": "A flaw in TeamCity, a server that builds and ships software, let someone without a login pretend to be an existing build agent. JetBrains fixed it on December 2, and researchers saw attackers trying i..."
+    },
     {
       "id": "TB-2026-04-09-003",
       "title": "North Korean UNC1069 (Sapphire Sleet) Contagious Interview Expansion: 1,700 Malicious Packages Distributed Across npm, PyPI, Go, Rust, and PHP Ecosystems via Developer Social Engineering — WAVESHAPER.V2 RAT Harvests Cloud Credentials and CI/CD Pipeline Secrets at Scale",

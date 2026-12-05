@@ -1,0 +1,240 @@
+{
+  "briefing_id": "TB-2026-12-05-003",
+  "title": "Acronis Backup Plugin for cPanel & WHM and Plesk CVE-2026-87887 (CVSS 7.5, CISA KEV): Unauthenticated Information Disclosure Exploited in Limited Targeted Attacks — Update Linux Hosting Servers",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": 7.5,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-12-17"
+  },
+  "cves": [
+    "CVE-2026-87887"
+  ],
+  "tags": [
+    "linux",
+    "hosting",
+    "backup",
+    "cpanel",
+    "Acronis",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "affected_products": [
+    "Acronis Backup plugin for cPanel & WHM (Linux) before 1.9.3.1031",
+    "Acronis Backup plugin for cPanel & WHM (Linux) 1.9.4 through 1.9.4.1022",
+    "Acronis Backup extension for Plesk (Linux) before 1.8.12.659"
+  ],
+  "sources_analyzed": 16,
+  "sources": [
+    {
+      "name": "Acronis Security Advisory SEC-12645",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Acronis update UPD-2611 (1.9.3 HF4)",
+      "url": "https://security-advisory.acronis.com/updates/UPD-2611-c372-1368",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Acronis release notes, build 1031",
+      "url": "https://www.acronis.com/en-us/support/updates/changes.html?p=41411",
+      "date": "2026-11-30",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org record, Acronis as CNA",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-87887",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "CISA: Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "BleepingComputer: Acronis warns of new backup plugin flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "SecurityWeek: Another Acronis backup plugin zero-day exploited in attacks",
+      "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: Acronis backup plugin vulnerability exploited",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "SecurityOnline: Acronis backup plugin CVE-2026-87887 exploited",
+      "url": "https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Ostorlab: Acronis backup plugin access control flaw",
+      "url": "https://blog.ostorlab.co/acronis-backup-plugin-access-control-flaw-cve-2026-87887.html",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "RedLegg security bulletin",
+      "url": "https://www.redlegg.com/blog/security-bulletin-acronis-backup-plugin/extension-sensitive-information-disclosure-due-to-improper-authorization",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Brandefense: Acronis Backup CVE-2026-87887 response",
+      "url": "https://brandefense.io/security-news/acronis-backup-cve-2026-87887-response/",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Cyber Press: Acronis backup flaw",
+      "url": "https://cyberpress.org/acronis-backup-flaw/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Acronis Security Advisory SEC-10986 (earlier plugin flaw CVE-2026-87886)",
+      "url": "https://security-advisory.acronis.com/advisories/SEC-10986",
+      "date": "2026-09-17",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "BleepingComputer: Acronis warns of exploited flaw in its cPanel backup plugin (earlier flaw)",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-actively-exploited-flaw-in-its-cpanel-backup-plugin/",
+      "date": "2026-09-15",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-09-15",
+      "event": "Exploitation of an earlier Acronis plugin flaw, CVE-2026-87886, is reported"
+    },
+    {
+      "date": "2026-11-30",
+      "event": "Release date listed for fixed cPanel plugin build 1.9.3.1031"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Acronis publishes advisory SEC-12645 and CVE-2026-87887; CISA adds it to KEV"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Wide public reporting of targeted exploitation"
+    },
+    {
+      "date": "2026-12-17",
+      "event": "CISA federal remediation deadline"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "A flaw in the Acronis backup add-on for popular web hosting control panels lets a remote attacker without a login read sensitive information. Acronis says it has been used in limited, targeted attacks against cPanel & WHM servers.",
+    "who_is_affected": "Hosting providers and organizations running the Acronis Backup plugin for cPanel & WHM, or the Acronis Backup extension for Plesk, on Linux. No exploitation has been reported against Plesk.",
+    "what_attackers_do": "Step 1: Find a Linux hosting server running a vulnerable Acronis plugin. Step 2: Reach the plugin remotely without credentials or user interaction. Step 3: Abuse the improper authorization check. Step 4: Read sensitive information. Acronis has not published the endpoint, the data exposed or any follow-on activity.",
+    "what_you_should_do": [
+      "Update the cPanel & WHM plugin to 1.9.3.1031 and the Plesk extension to 1.8.12-659",
+      "If you run a 1.9.4 build, downgrade to 1.9.3.1031 as Acronis instructs, since no fixed 1.9.4 build exists yet",
+      "Check protection plans and pre/post backup commands for unexpected changes",
+      "Restrict external access to hosting panel interfaces"
+    ],
+    "why_this_is_serious": "The flaw needs no credentials, is already being exploited, and sits on backup software on shared hosting servers. It is the second exploited flaw in this plugin family reported in recent months."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Remote unauthenticated exploitation of the hosting panel plugin (analyst mapping)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1005",
+        "technique_name": "Data from Local System",
+        "description": "Disclosure of sensitive information from the server (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators of compromise have been published. Verify installed builds, compare backup configuration with the approved state and review panel access logs. A read-only exploit may leave no configuration trace.",
+    "log_sources": [
+      {
+        "source": "cPanel / WHM and Plesk access logs",
+        "description": "Requests to the Acronis plugin from unknown addresses",
+        "priority": "Critical"
+      },
+      {
+        "source": "Acronis backup plan configuration and history",
+        "description": "Unexpected changes to plans, schedules, destinations or retention",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Unknown pre/post backup commands",
+        "description": "Acronis advises checking Backup Options for commands you did not add",
+        "log_field": "Backup Options: pre/post commands",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Changed protection plans",
+        "description": "Unexplained plan changes should be treated as possible compromise",
+        "log_field": "protection plan change history",
+        "severity": "High"
+      },
+      {
+        "indicator": "Plugin requests from unknown IPs",
+        "description": "Possible exploitation attempts",
+        "log_field": "web/panel access log request path for the Acronis plugin",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check installed versions",
+      "description": "Identify hosts running the plugin or extension",
+      "command": "rpm -qa | grep -i acronis; plesk bin extension --list | grep -i acronis"
+    },
+    {
+      "priority": 2,
+      "action": "Update or downgrade to a fixed build",
+      "description": "cPanel & WHM: 1.9.3.1031. Plesk: 1.8.12-659. The command shown is the vendor's downgrade path for 1.9.4 users (run as root).",
+      "command": "rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm'"
+    },
+    {
+      "priority": 3,
+      "action": "Review backup configuration",
+      "description": "Look for unexpected plan changes and unknown pre/post commands, preserving records first",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Limit panel exposure",
+      "description": "Allow hosting panel access only from trusted networks",
+      "command": null
+    }
+  ]
+}

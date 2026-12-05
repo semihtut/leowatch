@@ -1,0 +1,279 @@
+{
+  "briefing_id": "TB-2026-12-05-001",
+  "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
+  "generated_date": "2026-12-05",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.8,
+    "cisa_kev": true,
+    "cisa_deadline": "2026-12-07"
+  },
+  "cves": [
+    "CVE-2026-139934"
+  ],
+  "tags": [
+    "cloud",
+    "azure",
+    "api-management",
+    "Microsoft",
+    "credential-theft",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "affected_products": [
+    "Azure API Management Developer tier (classic)",
+    "Azure API Management Basic tier (classic)",
+    "Azure API Management Standard tier (classic)",
+    "Azure API Management Premium tier (classic)"
+  ],
+  "sources_analyzed": 17,
+  "sources": [
+    {
+      "name": "CISA: Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities JSON feed",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "NVD record for CVE-2026-139934 (API)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-139934",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "ACN / CSIRT Italia: Exploitation of CVE-2026-139934 detected",
+      "url": "https://www.acn.gov.it/portale/w/microsoft-rilevato-sfruttamento-in-rete-della-cve-2026-139934",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security AV26-1232",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232",
+      "date": "2026-12-04",
+      "type": "Government"
+    },
+    {
+      "name": "Norway NSM: Measures against the Azure API Management vulnerability",
+      "url": "https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management",
+      "date": "2026-11-20",
+      "type": "Government"
+    },
+    {
+      "name": "Microsoft Security Response Center record (API)",
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-139934",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org record, Microsoft as CNA",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139934",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Tech Community: Rotating credentials in Azure API Management",
+      "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478",
+      "date": "2026-11-21",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Anders Kristiansen: Hunting legacy API access in APIM",
+      "url": "https://anderskristiansen.com/post/2026/apim-legacy-access/",
+      "date": "2026-11-21",
+      "type": "Research"
+    },
+    {
+      "name": "Cloud Security Alliance: Azure APIM Classic secret theft",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-azure-apim-classic-secret-theft-20261124-c/",
+      "date": "2026-11-24",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Microsoft Azure flaw exploited to steal customers' API credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/",
+      "date": "2026-11-23",
+      "type": "News"
+    },
+    {
+      "name": "The Register: Norway links energy firm cyberattacks to Azure API Management flaw",
+      "url": "https://www.theregister.com/security/2026/11/23/norway-links-energy-firm-cyberattacks-to-critical-azure-api-management-flaw/5311598",
+      "date": "2026-11-23",
+      "type": "News"
+    },
+    {
+      "name": "SecurityWeek: Azure flaw exploited to target secrets at Norwegian energy firms",
+      "url": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/",
+      "date": "2026-11-23",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: Azure APIM vulnerability and credential theft",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/azure-apim-vulnerability-credential-theft/",
+      "date": "2026-11-24",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: Attackers exploited an Azure API Management flaw to steal secrets",
+      "url": "https://www.csoonline.com/article/4252513/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns.html",
+      "date": "2026-11-24",
+      "type": "News"
+    },
+    {
+      "name": "SecurityOnline: CISA KEV adds Azure APIM and PingIDM flaws",
+      "url": "https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm/",
+      "date": "2026-12-05",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-17",
+      "event": "Norwegian energy company Equinor detects a cyberattack later linked by Norway's NSM to the APIM flaw"
+    },
+    {
+      "date": "2026-11-18",
+      "event": "Microsoft identifies the issue"
+    },
+    {
+      "date": "2026-11-19",
+      "event": "Microsoft remediates the platform and rotates Microsoft-controlled keys"
+    },
+    {
+      "date": "2026-11-20",
+      "event": "Norway's NSM publishes its advisory"
+    },
+    {
+      "date": "2026-11-21",
+      "event": "Microsoft notifies customers and publishes credential rotation guidance"
+    },
+    {
+      "date": "2026-11-24",
+      "event": "Updated Service Health notice MZK9-GH0 adds exposure criteria"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Microsoft publishes CVE-2026-139934 and marks it as exploited"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "CISA adds the flaw to the Known Exploited Vulnerabilities catalog"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "CISA federal remediation deadline"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "A critical authorization flaw in the Classic tiers of Azure API Management let attackers without any login perform administrative operations, including reading secrets. Microsoft fixed the platform on November 19, but any secret that was already accessed stays usable until the customer replaces it.",
+    "who_is_affected": "Organizations running Azure API Management on the classic Developer, Basic, Standard or Premium tiers, especially where recommended network protections were not used or secrets were stored directly in APIM instead of Key Vault references. The v2 and Consumption tiers are not affected.",
+    "what_attackers_do": "Step 1: Find an internet-reachable classic tier API Management instance. Step 2: Send crafted requests that bypass authorization checks without any credentials. Step 3: Perform administrative operations on the instance. Step 4: Collect stored secrets such as named values, client secrets, subscription keys and management tokens. Step 5: Those secrets can then be used against the backend systems, cloud resources and third-party services they unlock.",
+    "what_you_should_do": [
+      "Check Azure Service Health for notice MZK9-GH0 and review the listed impacted resources",
+      "Rotate every secret stored in or referenced by affected APIM instances at the issuing system, then revoke the old values",
+      "Investigate activity on every system those secrets can reach",
+      "Move secrets to Key Vault references with managed identity and restrict network access to APIM"
+    ],
+    "why_this_is_serious": "An API gateway holds the keys to many backend services. The platform fix does not undo theft that already happened, and Norway's national security authority reported attacks against energy companies and said other sectors and countries are affected."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated requests exploit an authorization flaw in internet-facing APIM instances (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1555.006",
+        "technique_name": "Cloud Secrets Management Stores",
+        "description": "Secrets stored in or referenced by APIM are accessed (analyst mapping)"
+      },
+      {
+        "tactic": "Defense Evasion",
+        "technique_id": "T1550.001",
+        "technique_name": "Application Access Token",
+        "description": "Stolen tokens and keys could be replayed against connected services; treat as a hunting hypothesis (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Review Azure control-plane, gateway, Key Vault and identity logs for secret access and unexpected changes from mid-November onward. A clean result does not rule out compromise, because some access paths may not be logged. The queries and indicators below come from researchers, not from Microsoft. The researcher's post also lists wider attacker address ranges.",
+    "log_sources": [
+      {
+        "source": "AzureActivity",
+        "description": "Secret listing operations and writes to APIM policies, users and identity providers",
+        "priority": "Critical"
+      },
+      {
+        "source": "ApiManagementGatewayLogs",
+        "description": "New subscription IDs and trace requests",
+        "priority": "High"
+      },
+      {
+        "source": "Key Vault audit logs",
+        "description": "Secret get, list and denied events from APIM identities",
+        "priority": "High"
+      },
+      {
+        "source": "AADServicePrincipalSignInLogs",
+        "description": "APIM-linked applications signing in from new IP addresses",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Secret listing operations",
+        "description": "Unexpected enumeration of named values or subscription secrets",
+        "log_field": "OperationNameValue contains 'namedValues/listValue' or 'subscriptions/listSecrets'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Requests from 23.162.24.134 or 23.162.24.135",
+        "description": "One researcher lists these as attacker indicators, used for Key Vault, Storage and APIM gateway access with user agent curl/7.88.1. They are shared with legitimate traffic, so treat a match as suspicious only together with the behavior. Not published by Microsoft or CISA.",
+        "log_field": "CallerIpAddress in ('23.162.24.134','23.162.24.135')",
+        "severity": "Medium"
+      },
+      {
+        "indicator": "Backend or AI provider usage anomalies",
+        "description": "Unexplained usage or billing can indicate stolen keys in use",
+        "log_field": "provider usage and billing reports",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Identify exposed instances",
+      "description": "List classic tier APIM services and check Service Health notice MZK9-GH0",
+      "command": "az apim list --query \"[].{name:name, rg:resourceGroup, sku:sku.name}\" -o table"
+    },
+    {
+      "priority": 2,
+      "action": "Rotate all APIM secrets",
+      "description": "Create new values at the issuer, update APIM, test, then revoke the old ones. Include referenced Key Vault secrets. Secrets already rotated after the November 21 or 24 notices need not be redone.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Hunt for abuse",
+      "description": "Investigate every system reachable with the exposed secrets",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Harden configuration",
+      "description": "Disable the legacy management REST API, regenerate tenant access keys, lock down unused developer portals, and use Key Vault references with managed identity",
+      "command": null
+    }
+  ]
+}
