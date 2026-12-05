@@ -156,8 +156,11 @@ export default function BriefingPage() {
               )}
             </div>
             <h1 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {briefing.title}
+              {briefing.headline ?? briefing.title}
             </h1>
+            {briefing.headline && (
+              <p className="text-base text-[var(--text-secondary)]">{briefing.title}</p>
+            )}
             <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--text-secondary)]">
               <span className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />

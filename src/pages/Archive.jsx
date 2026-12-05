@@ -33,6 +33,7 @@ export default function Archive() {
   const fuse = useMemo(() => {
     return new Fuse(briefings, {
       keys: [
+        { name: 'headline', weight: 0.4 },
         { name: 'title', weight: 0.4 },
         { name: 'tags', weight: 0.25 },
         { name: 'cves', weight: 0.2 },

@@ -42,7 +42,7 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
       icon: AlertTriangle,
       label: language === 'fi' ? 'CISA KEV' : 'CISA KEV',
       value: stats?.cisaKev || 0,
-      suffix: language === 'fi' ? 'lisätty KEV:iin' : 'added to KEV',
+      suffix: language === 'fi' ? 'arkistossa' : 'in archive',
       color: 'text-red-400',
       bg: 'bg-red-500/10',
       tooltip: language === 'fi'
@@ -51,7 +51,7 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
     },
     {
       icon: Tag,
-      label: language === 'fi' ? 'Suosituimmat tagit' : 'Top Tags',
+      label: language === 'fi' ? 'Suosituimmat tagit (arkisto)' : 'Top Tags (archive)',
       value: topTags?.slice(0, 3).join(', ') || '-',
       suffix: '',
       color: 'text-cyan-400',
@@ -62,7 +62,7 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
       icon: Zap,
       label: language === 'fi' ? 'Aktiiviset hyökkäykset' : 'Active Exploits',
       value: stats?.activeExploits || 0,
-      suffix: language === 'fi' ? 'aktiivinen' : 'active',
+      suffix: language === 'fi' ? 'arkistossa' : 'in archive',
       color: 'text-yellow-400',
       bg: 'bg-yellow-500/10',
       tooltip: language === 'fi'

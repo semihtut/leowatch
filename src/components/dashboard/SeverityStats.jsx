@@ -60,11 +60,12 @@ export default function SeverityStats({ stats = {}, selectedSeverities = [], onS
   const lowCount = useCountUp(safeStats.low);
 
   const animatedValues = { critical: criticalCount, high: highCount, medium: mediumCount, low: lowCount };
+  const visibleCount = Object.keys(severityConfig).filter((k) => safeStats[k] > 0).length;
   const hasSelection = selectedSeverities.length > 0;
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      {Object.entries(severityConfig).map(([key, config]) => {
+    <div className={`grid grid-cols-2 gap-4 ${visibleCount === 3 ? 'md:grid-cols-3' : visibleCount === 2 ? 'md:grid-cols-2' : visibleCount === 1 ? 'md:grid-cols-1' : 'md:grid-cols-4'}`}>
+      {Object.entries(severityConfig).filter(([key]) => safeStats[key] > 0).map(([key, config]) => {
         const isSelected = selectedSeverities.includes(severityMap[key]);
 
         return (
@@ -85,6 +86,9 @@ export default function SeverityStats({ stats = {}, selectedSeverities = [], onS
             </div>
             <div className="text-sm font-medium text-[var(--text-secondary)]">
               {config.label[language]}
+            </div>
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">
+              {language === 'fi' ? 'arkistossa' : 'in archive'}
             </div>
           </button>
         );

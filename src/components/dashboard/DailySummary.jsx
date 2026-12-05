@@ -16,7 +16,7 @@ export default function DailySummary({ date }) {
         {formattedDate}
       </h1>
       <p className="text-lg text-[var(--text-secondary)]">
-        {language === 'fi' ? 'Päivittäiset pilviturvallisuustiedotteet' : 'Daily Cloud Security Briefings'}
+        {language === 'fi' ? 'Päivittäiset tietoturvauhkatiedotteet' : 'Daily security threat briefings'}
       </p>
     </div>
   );
