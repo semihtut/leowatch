@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-06T10:50:43.528Z",
+  "lastUpdated": "2026-12-06T11:03:25.831Z",
   "date": "2026-12-06",
   "stats": {
-    "total": 152,
-    "critical": 101,
-    "high": 48,
+    "total": 156,
+    "critical": 103,
+    "high": 49,
     "medium": 3,
-    "low": 0,
+    "low": 1,
     "cisaKev": 67,
-    "activeExploits": 73,
-    "totalSources": 1973
+    "activeExploits": 74,
+    "totalSources": 2011
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,92 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-06-003",
+  "featuredBriefing": "TB-2026-12-06-009",
   "briefings": [
+    {
+      "id": "TB-2026-12-06-011",
+      "title": "UK to ban ransomware payments by public sector bodies and critical national infrastructure providers and require medium and large firms to report attacks, with details due in the National Cyber Action Plan",
+      "headline": "UK will ban public bodies and critical infrastructure from paying ransoms",
+      "severity": "Low",
+      "date": "2026-12-06",
+      "cves": [],
+      "tags": [
+        "hot-topic",
+        "ransomware",
+        "policy",
+        "uk",
+        "incident-reporting",
+        "critical-infrastructure"
+      ],
+      "sourcesCount": 10,
+      "excerpt": "The UK government announced on 3 December 2026 that public sector bodies, such as schools, councils and hospitals, and critical national infrastructure providers, such as power stations and transport ..."
+    },
+    {
+      "id": "TB-2026-12-06-010",
+      "title": "Autonomous AI attack agent built on the open-source Cairn harness probed Perplexity for AWS and Bedrock credentials and reportedly compromised two other companies",
+      "headline": "Autonomous AI attacker hunted Perplexity's cloud keys and hit two other firms",
+      "severity": "High",
+      "date": "2026-12-06",
+      "cves": [],
+      "tags": [
+        "cloud",
+        "aws",
+        "ai-agents",
+        "credential-theft",
+        "ssrf",
+        "bedrock"
+      ],
+      "sourcesCount": 10,
+      "excerpt": "Perplexity reports that an attacker ran an autonomous AI agent, built on the open-source Cairn harness, against its platform from late October to early November 2026. The agent swept about 28,000 API ..."
+    },
+    {
+      "id": "TB-2026-12-06-009",
+      "title": "Rapid7 discloses nine Zimbra Collaboration flaws, five still unpatched, including a calendar XSS (CVE-2026-93648) and a loginAs delegation bypass (CVE-2026-137843) that keeps mailbox access after password resets",
+      "headline": "Unpatched Zimbra flaws let attackers keep mailbox access after a password reset",
+      "severity": "Critical",
+      "date": "2026-12-06",
+      "cves": [
+        "CVE-2026-93648",
+        "CVE-2026-137843",
+        "CVE-2026-93627",
+        "CVE-2026-93628",
+        "CVE-2026-93629",
+        "CVE-2026-93641",
+        "CVE-2026-93642",
+        "CVE-2026-93647",
+        "CVE-2026-50054"
+      ],
+      "tags": [
+        "zimbra",
+        "email",
+        "xss",
+        "unpatched",
+        "persistence",
+        "rapid7"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Rapid7 disclosed nine flaws in Zimbra Collaboration, a self-hosted email and calendar platform. Five have no public fix. The most serious chain starts with a calendar invitation whose organizer addres..."
+    },
+    {
+      "id": "TB-2026-12-06-008",
+      "title": "Shibboleth Service Provider and OpenSAML C++ flaw lets unauthenticated attackers forge SAML logins through the default ECP endpoint (CVE-2026-145755)",
+      "headline": "Shibboleth SSO flaw lets attackers forge logins to protected sites",
+      "severity": "Critical",
+      "date": "2026-12-06",
+      "cves": [
+        "CVE-2026-145755"
+      ],
+      "tags": [
+        "cloud",
+        "nordic",
+        "finland",
+        "shibboleth",
+        "saml",
+        "sso"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Shibboleth, single sign-on software used widely by universities, research networks and public-sector services, has a critical flaw in its OpenSAML C++ library. An attacker who is not logged in can sen..."
+    },
     {
       "id": "TB-2026-12-06-007",
       "title": "Chrome will stop trusting ECDSA P-256 CA keys from March 2027, and Anthropic and OpenAI confirm weaknesses they found in internet cryptography",

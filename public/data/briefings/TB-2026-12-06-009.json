@@ -1,0 +1,218 @@
+{
+  "briefing_id": "TB-2026-12-06-009",
+  "title": "Rapid7 discloses nine Zimbra Collaboration flaws, five still unpatched, including a calendar XSS (CVE-2026-93648) and a loginAs delegation bypass (CVE-2026-137843) that keeps mailbox access after password resets",
+  "headline": "Unpatched Zimbra flaws let attackers keep mailbox access after a password reset",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.3,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-93648",
+    "CVE-2026-137843",
+    "CVE-2026-93627",
+    "CVE-2026-93628",
+    "CVE-2026-93629",
+    "CVE-2026-93641",
+    "CVE-2026-93642",
+    "CVE-2026-93647",
+    "CVE-2026-50054"
+  ],
+  "tags": [
+    "zimbra",
+    "email",
+    "xss",
+    "unpatched",
+    "persistence",
+    "rapid7"
+  ],
+  "affected_products": [
+    "Zimbra Collaboration Suite (ZCS) 10.1.0 through 10.1.21 per the CVE records; Hive Security reports 10.1.22 is also affected because it fixes none of the open findings",
+    "Unpatched: CVE-2026-93648 (Classic client calendar XSS), CVE-2026-137843 (legacy GrantPermissionRequest loginAs bypass), CVE-2026-93627, -93628, -93629 (calendar forgery)",
+    "Fixed: CVE-2026-50054 in ZCS 10.1.20; CVE-2026-93641, -93642, -93647 in ZCS 10.1.21"
+  ],
+  "sources": [
+    {
+      "name": "Rapid7: Calendar forgery and stored XSS in Zimbra (Part 2)",
+      "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "Rapid7: Breaking Zimbra identity boundaries (Part 1)",
+      "url": "https://www.rapid7.com/blog/post/ve-breaking-zimbra-identity-boundaries-part-1",
+      "date": "2026-10-14",
+      "type": "Research"
+    },
+    {
+      "name": "Rapid7 researcher Zimbra vulnerability tracker",
+      "url": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "CVE.org record CVE-2026-137843",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-137843",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org record CVE-2026-93648",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-93648",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "Zimbra Security Advisories",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Hive Security: Zimbra's hidden loginAs grant outlives the password reset",
+      "url": "https://hivesecurity.gitlab.io/blog/zimbra-loginas-persistence-password-reset-2026/",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Security Affairs: Zimbra flaws let attackers hijack mailboxes",
+      "url": "https://securityaffairs.com/?p=204630",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security AV26-816 (earlier Zimbra flaw added to CISA KEV)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-816",
+      "date": "2026-08-21",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-08-21",
+      "event": "CISA adds an earlier Zimbra flaw, CVE-2026-73570, to KEV, showing Zimbra remains an active target"
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Rapid7 publishes Part 1 of its Zimbra research with five earlier findings"
+    },
+    {
+      "date": "2026-12-02",
+      "event": "Rapid7 publishes Part 2 with nine findings, five without a public fix; Zimbra 10.1.22 ships with NGINX fixes only"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "CVE-2026-137843 and CVE-2026-93648 are published by Rapid7 as CNA"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Hive Security publishes detection and revocation steps for hidden loginAs grants"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Rapid7 disclosed nine flaws in Zimbra Collaboration, a self-hosted email and calendar platform. Five have no public fix. The most serious chain starts with a calendar invitation whose organizer address carries JavaScript (CVE-2026-93648, CVSS 9.3). When the recipient opens it in the Classic web client and proposes a new time, the script runs in their session. It can then call an old API handler (CVE-2026-137843, CVSS 8.1) that gives the attacker's own Zimbra account the right to log in as the victim. That grant is stored in the directory and survives password resets and session revocation. No exploitation has been reported yet.",
+    "who_is_affected": "Organisations that run Zimbra Collaboration Suite 10.1.x, including the latest 10.1.22. The XSS needs the Classic web client and Group Calendar. The loginAs abuse needs the attacker to have, or control, a local account on the same server.",
+    "what_attackers_do": "Step 1: Send the victim a crafted calendar invitation with JavaScript in the organizer address. Step 2: The victim opens it in the Classic client and selects Propose New Time, which runs the script. Step 3: The script calls the legacy GrantPermissionRequest handler to grant the attacker's local account the loginAs right on the victim's mailbox. Step 4: The attacker logs in with their own credentials and reads, sends or deletes the victim's mail, even after the victim resets their password.",
+    "what_you_should_do": [
+      "Search all accounts for loginAs grants and remove any that were not deliberately assigned",
+      "Do not treat a password reset and session revocation as containment for a suspected Zimbra compromise",
+      "Upgrade to at least 10.1.21 to close the fixed flaws, and watch for a release that fixes the open ones",
+      "Until fixes exist, restrict webmail to VPN or an allowlist, enforce MFA, and disable the Classic client where it is not needed"
+    ],
+    "why_this_is_serious": "The access persists through the standard response to a compromised mailbox, and the grant does not show in the Classic client's delegates view. Public proof-of-concept code exists for the open flaws. Zimbra has repeatedly been exploited by state actors, including a CISA KEV entry in August 2026. CVSS scores are Rapid7's own as the CNA."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059.007",
+        "technique_name": "Command and Scripting Interpreter: JavaScript",
+        "description": "Stored XSS in a calendar organizer address runs in the victim's webmail session (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1098",
+        "technique_name": "Account Manipulation",
+        "description": "A loginAs grant is written to the victim account's zimbraACE attribute (analyst mapping)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1114.002",
+        "technique_name": "Email Collection: Remote Email Collection",
+        "description": "The attacker reads the victim mailbox with their own credentials (analyst mapping)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1114.003",
+        "technique_name": "Email Collection: Email Forwarding Rule",
+        "description": "Rapid7 also describes Sieve notify rules that keep copying mail (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No attack indicators are published. The reliable check is to list every loginAs grant and compare it with approved delegations, then review grant operations in mailbox.log.",
+    "log_sources": [
+      {
+        "source": "Zimbra LDAP (zimbraACE attribute)",
+        "description": "Stored loginAs grants on accounts",
+        "priority": "Critical"
+      },
+      {
+        "source": "/opt/zimbra/log/mailbox.log",
+        "description": "GrantRightsRequest and GrantPermissionRequest SOAP calls",
+        "priority": "High"
+      },
+      {
+        "source": "Mailbox filter rules",
+        "description": "Stored Sieve rules with external notify actions",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "loginAs allow entries not in your delegation records",
+        "description": "Ignore '-loginAs' deny entries; any other unexpected entry is suspicious",
+        "log_field": "zimbraACE",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "GrantPermissionRequest calls from end-user sessions",
+        "description": "The legacy handler is the unpatched path",
+        "log_field": "mailbox.log soap",
+        "severity": "High"
+      },
+      {
+        "indicator": "Calendar invitations with HTML or script in quoted organizer addresses",
+        "description": "Matches the CVE-2026-93648 delivery route",
+        "log_field": "iCalendar ORGANIZER",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "List all loginAs grants",
+      "description": "Run as the zimbra user and compare each allow entry with approved delegations.",
+      "command": "/opt/zimbra/bin/zmprov -l sa '(zimbraACE=*loginAs)'"
+    },
+    {
+      "priority": 2,
+      "action": "Review grant operations in logs",
+      "description": "Look for grant calls you cannot explain, then revoke with RevokePermissionRequest or RevokeRightsRequest and re-read the ACL.",
+      "command": "zgrep -E '\\] soap - (\\(batch\\) )?Grant(Rights|Permission)Request( elapsed=|$)' /opt/zimbra/log/mailbox.log*"
+    },
+    {
+      "priority": 3,
+      "action": "Check your build and reduce exposure",
+      "description": "Confirm the running version, upgrade to at least 10.1.21, and apply compensating controls (VPN or allowlist, MFA, Classic client off) until the open flaws are fixed.",
+      "command": "su - zimbra -c 'zmcontrol -v'"
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 9
+}

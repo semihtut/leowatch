@@ -1,0 +1,244 @@
+{
+  "briefing_id": "TB-2026-12-06-010",
+  "title": "Autonomous AI attack agent built on the open-source Cairn harness probed Perplexity for AWS and Bedrock credentials and reportedly compromised two other companies",
+  "headline": "Autonomous AI attacker hunted Perplexity's cloud keys and hit two other firms",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "cloud",
+    "aws",
+    "ai-agents",
+    "credential-theft",
+    "ssrf",
+    "bedrock"
+  ],
+  "affected_products": [
+    "Perplexity public API surface (attack blocked; Perplexity reports no internal access)",
+    "Two unnamed companies (Company A and Company B) that Perplexity says were compromised to varying degrees",
+    "Any cloud workload exposing instance metadata through SSRF, or leaking AWS keys (AKIA/ASIA), Bedrock API keys (ABSK), OAuth or Git tokens in code history"
+  ],
+  "sources": [
+    {
+      "name": "Perplexity: How Perplexity defended against an autonomous AI attacker",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "date": "2026-12-02",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "BleepingComputer: Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "date": "2026-12-02",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: Perplexity caught an AI attacker casing its cloud",
+      "url": "https://www.csoonline.com/article/4256164/perplexity-caught-an-ai-attacker-casing-its-cloud.html",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Decrypt: Perplexity fended off an autonomous AI hacker using its own AI",
+      "url": "https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai",
+      "date": "2026-12-02",
+      "type": "News"
+    },
+    {
+      "name": "Cairn open-source agent harness (project README)",
+      "url": "https://github.com/oritera/Cairn",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "The Record: FBI flash alert says Artex tool automating cyberattacks at machine speed",
+      "url": "https://therecord.media/artex-ai-tool-fbi-flash-alert",
+      "date": "2026-11-13",
+      "type": "News"
+    },
+    {
+      "name": "TechCrunch: FBI says Artex AI open source hacking tool used to breach networks in under three hours",
+      "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach--networks-in-under-three-hours/",
+      "date": "2026-11-16",
+      "type": "News"
+    },
+    {
+      "name": "CIO Dive: AI agentic frameworks, Artex, Google and FBI",
+      "url": "https://www.ciodive.com/news/ai-agentic-frameworks-artex-google-fbi/874798/",
+      "date": "2026-11-16",
+      "type": "News"
+    },
+    {
+      "name": "Wiz Research: A new type of long-lived key on AWS: Bedrock API keys",
+      "url": "https://www.wiz.io/blog/a-new-type-of-long-lived-key-on-aws-bedrock-api-keys",
+      "date": "2025-08-21",
+      "type": "Research"
+    },
+    {
+      "name": "Elastic detection rule: AWS Bedrock API key used for destructive or anti-recovery action",
+      "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/aws/impact_bedrock_api_key_destructive_action",
+      "date": "2026-12-02",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-24",
+      "event": "The attacker starts creating disposable accounts and low-volume reconnaissance against Perplexity"
+    },
+    {
+      "date": "2026-11-02",
+      "event": "High-rate SSRF and API sweeps peak at about 48,000 requests in 13 minutes; Perplexity's own agent platform flags the campaign"
+    },
+    {
+      "date": "2026-11-04",
+      "event": "Perplexity finds the attacker's exposed server and notifies two other affected companies"
+    },
+    {
+      "date": "2026-11-08",
+      "event": "Probing against Perplexity stops"
+    },
+    {
+      "date": "2026-11-13",
+      "event": "The FBI issues a FLASH alert on the ARTEX autonomous attack framework (a separate tool, same trend)"
+    },
+    {
+      "date": "2026-12-02",
+      "event": "Perplexity publishes its postmortem with indicators of compromise"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Perplexity reports that an attacker ran an autonomous AI agent, built on the open-source Cairn harness, against its platform from late October to early November 2026. The agent swept about 28,000 API routes through roughly 290 proxy IPs, trying server-side request forgery to reach the cloud metadata service and steal AWS and Amazon Bedrock credentials. Perplexity says nothing internal was reached. From the attacker's own exposed server it learned that two other companies were compromised, one through a customer OAuth credential left in deleted git history and one through an exposed management API on a demo environment.",
+    "who_is_affected": "Perplexity was targeted without loss. Two unnamed companies were affected; Perplexity notes its view of them comes from the agent's own records, which could be overstated. Any organisation with internet-facing apps on AWS, leaked keys in code history, or exposed demo and management interfaces faces the same automated technique.",
+    "what_attackers_do": "Step 1: Create dozens of throwaway accounts with disposable email addresses. Step 2: Map the target's API surface at low volume, then sweep it at more than 200 requests per second through residential and cloud proxies. Step 3: Try SSRF payloads, including DNS rebinding, to reach 169.254.169.254 and read instance credentials. Step 4: Harvest secrets from git history, packages, container images and S3 objects such as .env and Terraform state. Step 5: Test stolen AWS and Bedrock keys with sts:GetCallerIdentity and model calls. Step 6: Where a foothold works, deploy a command runner and collect Kubernetes secrets and password stores.",
+    "what_you_should_do": [
+      "Block application access to instance metadata and internal addresses, and enforce IMDSv2",
+      "Validate and restrict outbound URLs fetched by your applications",
+      "Scan git history, images and packages for AWS, Bedrock (ABSK), OAuth and Git tokens, and rotate anything found",
+      "Inventory Bedrock API keys and deny bedrock:CallWithBearerToken where they are not needed",
+      "Block the published indicators and review exposed demo and management APIs"
+    ],
+    "why_this_is_serious": "It is a documented case of an autonomous agent running a full cloud credential-theft campaign at machine speed, and the FBI warned in November about similar frameworks. The coverage specific to this incident is thinner than usual: five sources discuss it directly, and the rest give background on the tools and the Bedrock key type."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Resource Development",
+        "technique_id": "T1585.002",
+        "technique_name": "Establish Accounts: Email Accounts",
+        "description": "More than 40 disposable-email accounts were created (analyst mapping)"
+      },
+      {
+        "tactic": "Reconnaissance",
+        "technique_id": "T1595",
+        "technique_name": "Active Scanning",
+        "description": "About 28,000 API routes were swept (analyst mapping)"
+      },
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "SSRF attempts against the public API and an exposed management API at Company B (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.005",
+        "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+        "description": "Payloads targeted 169.254.169.254 (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "description": "A customer OAuth credential and a Git token were taken at Company A (analyst mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1090.002",
+        "technique_name": "Proxy: External Proxy",
+        "description": "About 290 residential and cloud proxy IPs were used (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Perplexity published network indicators. In AWS, focus on metadata access from application tiers, unexpected sts:GetCallerIdentity calls, and any use of Bedrock bearer tokens.",
+    "log_sources": [
+      {
+        "source": "AWS CloudTrail",
+        "description": "Bedrock calls with additionalEventData.callWithBearerToken = true, CreateServiceSpecificCredential, sts:GetCallerIdentity from unknown IPs",
+        "priority": "Critical"
+      },
+      {
+        "source": "Application and WAF logs",
+        "description": "Bursts of hundreds of requests per second from new accounts, URL parameters pointing at metadata or rebinding domains",
+        "priority": "High"
+      },
+      {
+        "source": "DNS and egress logs",
+        "description": "Lookups of rbndr.us, nip.io and sslip.io from servers",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Requests containing 169.254.169.254, *.a9fea9fe.rbndr.us or *.a9feaa02.rbndr.us",
+        "description": "SSRF and DNS rebinding toward the metadata service",
+        "log_field": "request URL / parameters",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Sign-ups from arcadehearth.com, roomsranked.com or marchslurp.com",
+        "description": "Disposable email domains used by the attacker",
+        "log_field": "email domain",
+        "severity": "High"
+      },
+      {
+        "indicator": "TLS certificate with CN=oob, no SAN and 2 to 5 day validity",
+        "description": "Attacker callback infrastructure",
+        "log_field": "tls.server.subject",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": [
+      "185.87.121.140",
+      "147.124.211.248",
+      "35.73.178.124",
+      "14.99.110.22",
+      "159.86.136.5",
+      "2a11:3b80::3eec:efff:fe1e:5738"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Enforce IMDSv2 on EC2 instances",
+      "description": "Require session tokens for metadata so simple SSRF cannot read instance credentials.",
+      "command": "aws ec2 modify-instance-metadata-options --instance-id <id> --http-tokens required --http-endpoint enabled"
+    },
+    {
+      "priority": 2,
+      "action": "Find Bedrock bearer-token use",
+      "description": "Search CloudTrail for Bedrock API key use and review every hit.",
+      "command": "aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=bedrock.amazonaws.com --max-results 50"
+    },
+    {
+      "priority": 3,
+      "action": "Scan code history for secrets and rotate",
+      "description": "Include deleted history; add the ABSK prefix to your secret-scanning patterns.",
+      "command": "gitleaks git --log-opts=\"--all\" ."
+    },
+    {
+      "priority": 4,
+      "action": "Block the published indicators",
+      "description": "Add the IPs and domains above to egress and WAF block lists, and review exposed demo or management APIs.",
+      "command": null
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 10
+}

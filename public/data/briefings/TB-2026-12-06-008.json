@@ -1,0 +1,195 @@
+{
+  "briefing_id": "TB-2026-12-06-008",
+  "title": "Shibboleth Service Provider and OpenSAML C++ flaw lets unauthenticated attackers forge SAML logins through the default ECP endpoint (CVE-2026-145755)",
+  "headline": "Shibboleth SSO flaw lets attackers forge logins to protected sites",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.1,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-145755"
+  ],
+  "tags": [
+    "cloud",
+    "nordic",
+    "finland",
+    "shibboleth",
+    "saml",
+    "sso",
+    "identity"
+  ],
+  "affected_products": [
+    "OpenSAML C++ library before 3.3.2",
+    "Shibboleth Service Provider (SP) using OpenSAML C++ before 3.3.2 (Windows: SP before 3.6.1); the researcher reports all SP releases back to 2.0.0",
+    "Linux distribution packages: Ubuntu 22.04, 24.04, 26.04, 26.10 (fixed in USN-9477-1); Debian trixie (fixed in trixie-security), Debian bookworm and sid (no fix listed at time of writing)"
+  ],
+  "sources": [
+    {
+      "name": "Shibboleth SP Security Advisory 30 November 2026",
+      "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt",
+      "date": "2026-11-30",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Shibboleth announce list: SP Security Advisory",
+      "url": "https://shibboleth.net/pipermail/announce/2026-November/000407.html",
+      "date": "2026-11-30",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "NCSC-FI (Traficom) vulnerability notice 41/2026",
+      "url": "https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet/haavoittuvuus-2026-41",
+      "date": "2026-12-01",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org record CVE-2026-145755",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-145755",
+      "date": "2026-12-06",
+      "type": "Government"
+    },
+    {
+      "name": "NVD CVE-2026-145755",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145755",
+      "date": "2026-12-06",
+      "type": "Government"
+    },
+    {
+      "name": "Ubuntu USN-9477-1: OpenSAML vulnerabilities",
+      "url": "https://ubuntu.com/security/notices/USN-9477-1",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Debian Security Tracker: OpenSAML ECP and SOAP request forgery",
+      "url": "https://security-tracker.debian.org/tracker/TEMP-1155910-5067A0",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "York University IT: Shibboleth Service Provider critical security vulnerability",
+      "url": "https://www.yorku.ca/uit/2026/11/shibboleth-service-provider-critical-security-vulnerability/",
+      "date": "2026-11-30",
+      "type": "News"
+    },
+    {
+      "name": "Tobias Weiss: Shibboleth's worst vulnerability ever was live on our webmail",
+      "url": "https://tobias-weiss.org/content/shibboleth-ecp-critical-november-2026",
+      "date": "2026-12-01",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-30",
+      "event": "Shibboleth publishes a critical advisory and OpenSAML C++ 3.3.2; Windows SP 3.6.1 includes the fix"
+    },
+    {
+      "date": "2026-12-01",
+      "event": "Finland's NCSC-FI publishes vulnerability notice 41/2026, rated critical, and urges immediate updates"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Ubuntu releases fixed OpenSAML packages (USN-9477-1); Debian lists a fix for trixie"
+    },
+    {
+      "date": "2026-12-06",
+      "event": "CVE-2026-145755 is published with a CVSS 4.0 score of 9.1"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Shibboleth, single sign-on software used widely by universities, research networks and public-sector services, has a critical flaw in its OpenSAML C++ library. An attacker who is not logged in can send a forged SAML login message to the Enhanced Client/Proxy (ECP) endpoint, which is enabled by default. The website then accepts it as if it came from a trusted identity provider and opens a session for whatever user the attacker chose. A similar bug in the SOAP endpoints allows forged messages such as logout requests. No exploitation has been reported so far.",
+    "who_is_affected": "Organisations running the Shibboleth Service Provider (the part installed next to a protected web application) with OpenSAML C++ older than 3.3.2. This is common in academic and research identity federations, including Finland's Haka federation and other Nordic federations that use SAML. The Java-based Shibboleth Identity Provider is not named in the advisory. Copies hidden inside container images are easy to miss.",
+    "what_attackers_do": "Step 1: Find a website protected by the Shibboleth Service Provider with the ECP endpoint reachable. Step 2: Send a forged, unsigned SAML assertion that claims to come from a trusted identity provider. Step 3: The Service Provider accepts it and creates a session for any identity and attributes the attacker picked. Step 4: Use that session to reach protected pages and data.",
+    "what_you_should_do": [
+      "Upgrade OpenSAML C++ to 3.3.2 or later (Windows: Shibboleth SP 3.6.1 or later) and restart shibd and the web server",
+      "If you cannot patch now, disable or block inbound ECP following Shibboleth's wiki mitigation; normal browser SSO keeps working",
+      "Check container images and appliances, not only host packages",
+      "Debian bookworm had no fixed package listed at the time of writing: use the mitigation there"
+    ],
+    "why_this_is_serious": "It is a full authentication bypass on a default setting, needs no credentials, and the vendor calls it critical and says it MUST be patched or mitigated. The CVE was only assigned on 2026-12-06, so scanners that rely on CVE IDs may not flag it yet. CISA has not listed it as exploited."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1606.002",
+        "technique_name": "Forge Web Credentials: SAML Tokens",
+        "description": "Forged SAML assertions are accepted to create a session (analyst mapping)"
+      },
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "The ECP endpoint on an internet-facing Service Provider is the entry point (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "The vendor published no indicators of compromise. Focus on finding vulnerable OpenSAML versions and on traffic to the ECP endpoint, which most sites never use.",
+    "log_sources": [
+      {
+        "source": "shibd.log",
+        "description": "At startup the log shows the OpenSAML version; 3.3.2 or later is patched",
+        "priority": "Critical"
+      },
+      {
+        "source": "Web server access logs on Service Provider hosts",
+        "description": "Requests to the SAML2 ECP (PAOS) and SOAP endpoints",
+        "priority": "High"
+      },
+      {
+        "source": "Identity provider authentication logs",
+        "description": "Compare Service Provider sessions with real logins at the identity provider",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "External POST requests to /Shibboleth.sso/SAML2/ECP",
+        "description": "ECP is rarely used by browsers; unexpected traffic is a lead (analyst inference)",
+        "log_field": "request_uri",
+        "severity": "High"
+      },
+      {
+        "indicator": "Service Provider session with no matching identity provider login",
+        "description": "A forged assertion creates a session the identity provider never issued (analyst inference)",
+        "log_field": "session / authentication event correlation",
+        "severity": "High"
+      },
+      {
+        "indicator": "Unexpected logout requests on SOAP endpoints",
+        "description": "Matches the lower-impact SOAP variant",
+        "log_field": "request_uri",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check the OpenSAML version in use",
+      "description": "Look for the version line written at shibd startup; anything below 3.3.2 is vulnerable.",
+      "command": "grep -i opensaml /var/log/shibboleth/shibd.log | tail -n 3"
+    },
+    {
+      "priority": 2,
+      "action": "Patch and restart",
+      "description": "On Ubuntu install the USN-9477-1 packages; on other systems use the Shibboleth packages with OpenSAML 3.3.2. Restart shibd and Apache.",
+      "command": "sudo apt update && sudo apt install --only-upgrade 'libsaml*' && sudo systemctl restart shibd apache2"
+    },
+    {
+      "priority": 3,
+      "action": "Mitigate where patching must wait",
+      "description": "Disable or block inbound ECP as described on Shibboleth's wiki (https://shibboleth.atlassian.net/wiki/x/JgDHXgE), for example by removing the SAML2 PAOS/ECP binding from protocols.xml, then restart shibd. Persist the change in container images.",
+      "command": null
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 9
+}

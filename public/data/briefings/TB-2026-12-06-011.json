@@ -1,0 +1,176 @@
+{
+  "briefing_id": "TB-2026-12-06-011",
+  "title": "UK to ban ransomware payments by public sector bodies and critical national infrastructure providers and require medium and large firms to report attacks, with details due in the National Cyber Action Plan",
+  "headline": "UK will ban public bodies and critical infrastructure from paying ransoms",
+  "severity": {
+    "level": "Low",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "hot-topic",
+    "ransomware",
+    "policy",
+    "uk",
+    "incident-reporting",
+    "critical-infrastructure"
+  ],
+  "affected_products": [
+    "UK public sector bodies, including schools, councils and NHS hospitals (payment ban)",
+    "UK critical national infrastructure providers, notified directly by government (payment ban)",
+    "Medium and large private sector organisations in the UK, including UK operations of Nordic companies (mandatory reporting)"
+  ],
+  "sources": [
+    {
+      "name": "GOV.UK Cabinet Office: Government to make UK hardest place in the world to conduct ransomware cyber attacks",
+      "url": "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban",
+      "date": "2026-12-03",
+      "type": "Government"
+    },
+    {
+      "name": "The Record: UK moves forward on ransomware ban, waters down reporting requirements",
+      "url": "https://therecord.media/ransomware-united-kingdom-ban",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "BleepingComputer: UK announces ransomware payment ban for public sector orgs",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Cybersecurity Dive: UK to enact ransomware payments ban for public sector and critical infrastructure",
+      "url": "https://cybersecuritydive.com/news/uk-ransomware-payments-ban-public-sector-critical-infrastructure/876283",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: UK to ban ransomware payments for public sector, critical infrastructure orgs",
+      "url": "https://www.helpnetsecurity.com/?p=393110",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Computer Sweden: Storbritannien inför förbud mot att betala ransomware-krav",
+      "url": "https://computersweden.se/article/4256303/storbritannien-infor-forbud-mot-att-betala-ransomware-krav.html",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "SecurityWeek: UK advances targeted ransomware payment ban",
+      "url": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Digi.no: Vil gjøre det ulovlig å betale løsepenger etter utpressingsvirus-angrep",
+      "url": "https://www.digi.no/sikkerhet/vil-gjore-det-ulovlig-a-betale-losepenger-etter-utpressingsvirus-angrep/7191519",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "GOV.UK Home Office: UK to lead crackdown on cyber criminals with ransomware measures (consultation response)",
+      "url": "https://www.gov.uk/government/news/uk-to-lead-crackdown-on-cyber-criminals-with-ransomware-measures",
+      "date": "2025-07-22",
+      "type": "Government"
+    },
+    {
+      "name": "NCSC-FI (Traficom): Important information on the NIS2 Directive",
+      "url": "https://www.kyberturvallisuuskeskus.fi/en/our-activities/regulation-and-supervision/nis2-european-union-cybersecurity-directive/important",
+      "date": "2026-02-25",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-01-14",
+      "event": "The UK opens a public consultation on a targeted payment ban, payment notification and mandatory reporting"
+    },
+    {
+      "date": "2025-07-22",
+      "event": "The government response confirms it will pursue a ban for the public sector and critical national infrastructure"
+    },
+    {
+      "date": "2026-12-03",
+      "event": "The Cabinet Office announces the ban and mandatory reporting for medium and large firms, to be carried in the National Security Bill"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "Nordic coverage (Computer Sweden, Digi.no) reaches the region's security community"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "The UK government announced on 3 December 2026 that public sector bodies, such as schools, councils and hospitals, and critical national infrastructure providers, such as power stations and transport hubs, will be banned from paying ransomware demands. Medium and large private sector organisations will have to report ransomware attacks to the government. The measures will be taken forward in the National Security Bill, with more detail in a National Cyber Action Plan due later in December. The government also announced £90 million so smaller firms can use NCSC services.",
+    "who_is_affected": "UK public sector bodies and critical infrastructure operators, which the government will notify directly rather than publish a list. Medium and large private companies in the UK, including UK subsidiaries of Nordic firms, will face the reporting duty. Size thresholds have not been published.",
+    "what_attackers_do": "Step 1: Ransomware groups break into a network and steal or encrypt data. Step 2: They demand payment to restore systems or not leak data. Step 3: Under the new rules, covered UK organisations can no longer pay, which the government says will make them less attractive targets. Step 4: Other organisations that are hit must report the attack so authorities can track and investigate the groups.",
+    "what_you_should_do": [
+      "If you run UK public sector or critical infrastructure services, plan recovery on the assumption that paying is not an option, including for data-theft-only extortion",
+      "Build a reporting path for UK incidents; press reports cite a 72-hour first report and a 28-day follow-up, but these are not yet in official text",
+      "Nordic groups with UK operations should map UK reporting against NIS2 duties, such as Finland's 24-hour early warning and 72-hour notification",
+      "Test offline backups and restore times, since recovery without payment depends on them"
+    ],
+    "why_this_is_serious": "This is a policy story, not a new threat, but it changes incident response for a large set of organisations. Several details are still unconfirmed and sources disagree: the reporting deadline, whether suppliers to critical infrastructure are covered, penalties for paying anyway, and a 24-hour post-payment notice for organisations outside the ban. Wait for the National Cyber Action Plan before final policy changes."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Impact",
+        "technique_id": "T1486",
+        "technique_name": "Data Encrypted for Impact",
+        "description": "The ransomware activity the payment ban aims to make unprofitable (analyst mapping)"
+      },
+      {
+        "tactic": "Exfiltration",
+        "technique_id": "T1567",
+        "technique_name": "Exfiltration Over Web Service",
+        "description": "Data-theft extortion, which reports say the ban also covers (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators apply to this policy change. The practical need is accurate records of when an incident was discovered and who decided what, so reporting clocks can be met.",
+    "log_sources": [
+      {
+        "source": "Incident management records",
+        "description": "Discovery time, classification as ransomware or extortion, and notification times",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Ransomware or extortion incident affecting UK operations",
+        "description": "Starts the UK reporting duty once in force",
+        "log_field": "incident record",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check whether you are in scope",
+      "description": "Identify UK entities that are public sector, critical infrastructure, or medium and large private firms.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Update the ransomware playbook",
+      "description": "Remove payment as an option where the ban applies and add a UK reporting step alongside NIS2 notifications.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Watch for the National Cyber Action Plan",
+      "description": "Confirm thresholds, deadlines and penalties when the detailed rules are published.",
+      "command": null
+    }
+  ],
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "sources_analyzed": 10
+}
