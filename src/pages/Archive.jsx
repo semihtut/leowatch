@@ -6,6 +6,7 @@ import { useBriefings } from '../hooks/useBriefings';
 import BriefingCard from '../components/briefing/BriefingCard';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { featuredFirst } from '../utils/featuredFirst';
 
 const severityOptions = ['All', 'Critical', 'High', 'Medium', 'Low'];
 
@@ -81,8 +82,9 @@ export default function Archive() {
     }
 
     // Sort by date (newest first) if not fuzzy search (preserve relevance order for search)
+    // and lead with starred briefings from the last 7 days
     if (!search.trim()) {
-      results.sort((a, b) => new Date(b.date) - new Date(a.date));
+      results = featuredFirst(results);
     }
 
     return results;

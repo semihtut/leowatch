@@ -9,6 +9,7 @@ import FeaturedThreat from '../components/dashboard/FeaturedThreat';
 import TrendChart from '../components/dashboard/TrendChart';
 import BriefingGrid from '../components/briefing/BriefingGrid';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { featuredFirst } from '../utils/featuredFirst';
 
 const PAGE_SIZE = 12;
 
@@ -88,7 +89,8 @@ export default function Dashboard() {
 
   // Filter briefings based on active tab and selected severity
   const filteredBriefings = useMemo(() => {
-    const baseBriefings = activeTab === 'today' ? todayAddedBriefings : sortedBriefings;
+    // Starred briefings from the last 7 days lead the grid
+    const baseBriefings = featuredFirst(activeTab === 'today' ? todayAddedBriefings : sortedBriefings);
 
     return baseBriefings.filter(b => {
       // Exclude featured briefing from the grid
