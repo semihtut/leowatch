@@ -136,17 +136,18 @@ function main() {
     }
   }
   // Existing entries keep their fields (some early ones were curated by hand); only severity,
-  // sourcesCount and headline follow the briefing file. New entries are built from the file.
+  // sourcesCount, headline and featured follow the briefing file. New entries are built from the file.
   const nextEntries = order.map((id) => {
     const b = briefings.get(id);
     const prev = old.get(id);
     if (!prev) return rules.buildEntry(b);
     const entry = {};
     for (const [k, v] of Object.entries(prev)) {
-      if (k === 'headline') continue;
+      if (k === 'headline' || k === 'featured') continue;
       entry[k] = k === 'severity' ? b.severity.level : k === 'sourcesCount' ? b.sources_analyzed : v;
       if (k === 'title' && b.headline) entry.headline = b.headline;
     }
+    if (b.featured === true) entry.featured = true;
     return entry;
   });
   for (const e of nextEntries) {

@@ -212,6 +212,26 @@ test('activeExploits counts KEV, exploited_in_wild or actively-exploited tag, li
   assert.equal(rules.computeStats(dir, ids).activeExploits, 3);
 });
 
+test('migrate-briefings syncs featured on existing index entries', (t) => {
+  const { root, dir } = sandbox(t);
+  fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  for (const f of ['migrate-briefings.cjs', 'lib/briefing-rules.cjs']) {
+    fs.copyFileSync(path.join(__dirname, f), path.join(root, 'scripts', f));
+  }
+  const a = make({ briefing_id: 'TB-2026-01-01-001', cves: [], severity: { level: 'High', cvss: null } });
+  const b = make({ briefing_id: 'TB-2026-01-01-002', cves: [], severity: { level: 'High', cvss: null } });
+  write(dir, { ...a, featured: true });
+  write(dir, b);
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(['TB-2026-01-01-002', 'TB-2026-01-01-001']));
+  seedMain(root, [rules.buildEntry(a), { ...rules.buildEntry(b), featured: true }]);
+  const res = spawnSync(process.execPath, [path.join(root, 'scripts/migrate-briefings.cjs')], { encoding: 'utf8' });
+  assert.equal(res.status, 0, res.stderr);
+  const entries = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8')).briefings;
+  const get = (id) => entries.find((e) => e.id === id);
+  assert.equal(get('TB-2026-01-01-001').featured, true);
+  assert.ok(!('featured' in get('TB-2026-01-01-002')));
+});
+
 test('migrate-briefings: plain array index, severity rule, idempotent', (t) => {
   const { root, dir } = sandbox(t);
   fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
