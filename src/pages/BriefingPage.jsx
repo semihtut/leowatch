@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft, Calendar, AlertTriangle, Shield, ExternalLink, Heart,
   FileText, Search, Code, BookOpen, Download, Printer
@@ -203,24 +204,35 @@ export default function BriefingPage() {
 
       {/* Tab Navigation */}
       <div className="glass-card rounded-full p-1.5 no-print">
-        <div className="flex flex-wrap gap-1">
+        <div role="tablist" aria-label="Briefing sections" className="flex flex-wrap gap-1">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={tab.label}
                 onClick={() => setActiveTab(tab.id)}
                 className={`
-                  flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-colors
+                  relative flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-colors
                   ${isActive
-                    ? 'bg-[var(--pill-solid-bg)] text-[var(--pill-solid-fg)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]'
+                    ? 'text-[var(--pill-solid-fg)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }
                 `}
               >
-                <Icon className="w-4 h-4" />
-                <span className="hidden sm:inline">{tab.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="briefing-tab-pill"
+                    className="absolute inset-0 rounded-full bg-[var(--pill-solid-bg)]"
+                    transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
+                <Icon className="relative w-4 h-4" />
+                <span className="relative hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
