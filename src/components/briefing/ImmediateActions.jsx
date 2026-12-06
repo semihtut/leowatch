@@ -13,11 +13,11 @@ export default function ImmediateActions({ actions }) {
   };
 
   const priorityColors = {
-    1: 'bg-red-500/20 text-red-400 border-red-500/50',
-    2: 'bg-orange-500/20 text-orange-400 border-orange-500/50',
-    3: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/50',
-    4: 'bg-blue-500/20 text-blue-400 border-blue-500/50',
-    5: 'bg-green-500/20 text-green-400 border-green-500/50',
+    1: 'border-[var(--severity-critical)] text-[var(--severity-critical)]',
+    2: 'border-[var(--severity-high)] text-[var(--severity-high)]',
+    3: 'border-[var(--border-default)] text-[var(--text-secondary)]',
+    4: 'border-[var(--border-default)] text-[var(--text-secondary)]',
+    5: 'border-[var(--border-default)] text-[var(--text-secondary)]',
   };
 
   return (
@@ -44,7 +44,7 @@ export default function ImmediateActions({ actions }) {
                 <p className="text-sm text-[var(--text-secondary)]">{action.description}</p>
                 {action.command && (
                   <div className="relative mt-3">
-                    <pre className="bg-[var(--bg-secondary)] p-3 rounded-lg text-sm font-mono text-cyan-400 overflow-x-auto">
+                    <pre className="bg-[var(--bg-secondary)] p-3 rounded-lg text-sm font-mono text-[var(--text-primary)] overflow-x-auto">
                       {action.command}
                     </pre>
                     <button

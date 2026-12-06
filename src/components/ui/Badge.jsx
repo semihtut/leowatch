@@ -1,24 +1,24 @@
-export default function Badge({ children, variant = 'default', className = '' }) {
-  const variants = {
-    default: 'bg-zinc-800 text-zinc-400 border-zinc-700',
-    critical: 'bg-red-500/20 text-red-400 border-red-500/50',
-    high: 'bg-orange-500/20 text-orange-400 border-orange-500/50',
-    medium: 'bg-blue-500/20 text-blue-400 border-blue-500/50',
-    low: 'bg-green-500/20 text-green-400 border-green-500/50',
-  };
+const dots = {
+  critical: 'var(--severity-critical)',
+  high: 'var(--severity-high)',
+  medium: 'var(--severity-medium)',
+  low: 'var(--severity-low)',
+};
 
+export default function Badge({ children, variant = 'default', className = '' }) {
   return (
     <span
       className={`
-        inline-flex items-center
+        inline-flex items-center gap-1.5
         px-2.5 py-0.5
         text-xs font-medium
         rounded-full
-        border
-        ${variants[variant] || variants.default}
+        border border-[var(--border-default)]
+        bg-[var(--bg-card)] text-[var(--text-secondary)]
         ${className}
       `}
     >
+      {dots[variant] && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: dots[variant] }} />}
       {children}
     </span>
   );

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { AlertTriangle, Tag, Zap, Info } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import useCountUp from '../../hooks/useCountUp';
@@ -43,8 +42,6 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
       label: language === 'fi' ? 'CISA KEV' : 'CISA KEV',
       value: stats?.cisaKev || 0,
       suffix: language === 'fi' ? 'arkistossa' : 'in archive',
-      color: 'text-red-400',
-      bg: 'bg-red-500/10',
       tooltip: language === 'fi'
         ? 'CISA KEV (Known Exploited Vulnerabilities) on Yhdysvaltain kyberturvallisuusviraston ylläpitämä lista aktiivisesti hyväksikäytetyistä haavoittuvuuksista. Nämä tulee korjata välittömästi.'
         : 'CISA KEV (Known Exploited Vulnerabilities) is a catalog maintained by the US Cybersecurity Agency of vulnerabilities that are actively being exploited in the wild. These require immediate patching.',
@@ -54,8 +51,6 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
       label: language === 'fi' ? 'Suosituimmat tagit (arkisto)' : 'Top Tags (archive)',
       value: topTags?.slice(0, 3).join(', ') || '-',
       suffix: '',
-      color: 'text-cyan-400',
-      bg: 'bg-cyan-500/10',
       isText: true,
     },
     {
@@ -63,8 +58,6 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
       label: language === 'fi' ? 'Aktiiviset hyökkäykset' : 'Active Exploits',
       value: stats?.activeExploits || 0,
       suffix: language === 'fi' ? 'arkistossa' : 'in archive',
-      color: 'text-yellow-400',
-      bg: 'bg-yellow-500/10',
       tooltip: language === 'fi'
         ? 'Aktiiviset hyökkäykset tarkoittaa haavoittuvuuksia, joita hyökkääjät käyttävät juuri nyt aktiivisesti. Näiden korjaaminen on erittäin kiireellistä.'
         : 'Active Exploits are vulnerabilities that attackers are currently using in real attacks. Patching these is extremely urgent as exploitation is ongoing.',
@@ -72,41 +65,32 @@ export default function InsightsRow({ stats = {}, topTags = [] }) {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-card)] md:grid-cols-3">
       {insights.map((insight, index) => (
-        <motion.div
+        <div
           key={insight.label}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 + index * 0.1 }}
-          className={`glass-card p-4 flex items-center gap-4 ${insight.bg} hover:scale-[1.02] hover:shadow-lg hover:shadow-black/20 transition-all duration-200`}
+          className={`flex items-start gap-4 px-5 py-5 sm:px-7 ${index > 0 ? 'border-t border-[var(--border-default)] md:border-l md:border-t-0' : ''}`}
         >
-          <div className={`p-3 rounded-lg ${insight.bg}`}>
-            <insight.icon className={`w-6 h-6 ${insight.color}`} />
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] uppercase tracking-wide mb-1">
+          <insight.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--text-muted)]" strokeWidth={1.75} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-sm text-[var(--text-secondary)]">
               {insight.label}
               {insight.tooltip && (
                 <Tooltip text={insight.tooltip}>
-                  <Info className="w-3.5 h-3.5 text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors" />
+                  <Info className="h-3.5 w-3.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]" />
                 </Tooltip>
               )}
             </div>
             {insight.isText ? (
-              <div className={`text-sm font-medium ${insight.color}`}>
-                {insight.value}
-              </div>
+              <div className="mt-2 text-base font-medium text-[var(--text-primary)]">{insight.value}</div>
             ) : (
-              <div className="flex items-baseline gap-2">
-                <AnimatedNumber value={insight.value} className={`text-2xl font-bold ${insight.color}`} />
-                <span className="text-sm text-[var(--text-secondary)]">
-                  {insight.suffix}
-                </span>
+              <div className="mt-2 flex items-baseline gap-2">
+                <AnimatedNumber value={insight.value} className="text-3xl font-medium tracking-tight text-[var(--text-primary)]" />
+                <span className="text-xs text-[var(--text-muted)]">{insight.suffix}</span>
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

@@ -1,55 +1,76 @@
 @import "tailwindcss";
 
-/* BlackGlass Theme - Dark Mode (Default) */
+/*
+  Intelleo inner-app theme (dashboard, archive, pulse, briefings).
+  Matches the landing page: pure black, one teal glow, General Sans, white pills,
+  hairline borders. The landing page itself does not use these tokens.
+*/
 :root {
-  /* Backgrounds */
-  --bg-primary: #13131a;
-  --bg-secondary: #1a1a24;
-  --bg-card: #22222e;
-  --bg-card-hover: #2a2a38;
+  /* Surfaces: translucent white on black */
+  --bg-primary: #000000;
+  --bg-secondary: rgba(255, 255, 255, 0.04);
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-card-hover: rgba(255, 255, 255, 0.065);
 
-  /* Borders & Accents */
-  --border-default: #363648;
-  --border-accent: rgba(236, 72, 153, 0.3);
+  /* Borders and accent */
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-accent: rgba(122, 212, 214, 0.45);
+  --accent: #7ad4d6;
+  --accent-strong: #a6e6e8;
   --gradient-start: #ec4899;
   --gradient-end: #06b6d4;
-  --accent-green: #10b981;
+  --accent-green: #5fd39a;
 
   /* Text */
   --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-secondary: rgba(255, 255, 255, 0.66);
+  --text-muted: rgba(255, 255, 255, 0.42);
 
-  /* Severity Colors */
-  --severity-critical: #ef4444;
-  --severity-high: #f97316;
-  --severity-medium: #3b82f6;
-  --severity-low: #22c55e;
+  /* Severity: muted so they read as signals, not decoration */
+  --severity-critical: #f2645f;
+  --severity-high: #f0a04b;
+  --severity-medium: #6aa8ff;
+  --severity-low: #5fd39a;
 
-  /* Glass effect */
-  --glass-bg: rgba(34, 34, 46, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --sidebar-bg: rgba(26, 26, 36, 0.9);
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --sidebar-bg: rgba(0, 0, 0, 0.72);
   --card-shadow: none;
-  --card-shadow-hover: 0 8px 32px rgba(236, 72, 153, 0.12);
+  --card-shadow-hover: none;
+
+  --glow-1: rgba(38, 124, 140, 0.34);
+  --glow-2: rgba(70, 60, 150, 0.16);
+  --pill-solid-bg: #ffffff;
+  --pill-solid-fg: #000000;
 }
 
 /* Light Mode */
 .light {
-  --bg-primary: #edf2f7;
-  --bg-secondary: #e2e8f0;
+  --bg-primary: #f3f5f6;
+  --bg-secondary: rgba(0, 0, 0, 0.04);
   --bg-card: #ffffff;
-  --bg-card-hover: #f7fafc;
-  --border-default: #cbd5e1;
-  --border-accent: rgba(236, 72, 153, 0.5);
-  --text-primary: #1a202c;
-  --text-secondary: #4a5568;
-  --text-muted: #718096;
+  --bg-card-hover: #f7fafb;
+  --border-default: rgba(0, 0, 0, 0.12);
+  --border-accent: rgba(15, 124, 130, 0.5);
+  --accent: #0f7c82;
+  --accent-strong: #0b5e63;
+  --text-primary: #0b0d10;
+  --text-secondary: rgba(11, 13, 16, 0.68);
+  --text-muted: rgba(11, 13, 16, 0.5);
+  --severity-critical: #d63a35;
+  --severity-high: #c9730f;
+  --severity-medium: #2f6fd6;
+  --severity-low: #1f9a63;
   --glass-bg: #ffffff;
-  --glass-border: #e2e8f0;
-  --sidebar-bg: #e2e8f0;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
-  --card-shadow-hover: 0 8px 25px rgba(236, 72, 153, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --sidebar-bg: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --glow-1: rgba(38, 124, 140, 0.12);
+  --glow-2: rgba(70, 60, 150, 0.05);
+  --pill-solid-bg: #0b0d10;
+  --pill-solid-fg: #ffffff;
 }
 
 html {
@@ -58,7 +79,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'General Sans', 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
@@ -75,85 +96,125 @@ body {
   overflow-x: hidden;
 }
 
-/* Gradient Border Animation */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/*
+  Inside the app shell the old pink/cyan utility colours resolve to the single teal accent.
+  Scoped to .app-shell so the landing page logo gradient keeps its own colours.
+*/
+.app-shell {
+  --color-pink-300: var(--accent-strong);
+  --color-pink-400: var(--accent);
+  --color-pink-500: var(--accent);
+  --color-cyan-300: var(--accent-strong);
+  --color-cyan-400: var(--accent);
+  --color-cyan-500: var(--accent);
+  --color-red-400: var(--severity-critical);
+  --color-red-500: var(--severity-critical);
+  --color-orange-400: var(--severity-high);
+  --color-orange-500: var(--severity-high);
+  --color-blue-400: var(--severity-medium);
+  --color-blue-500: var(--severity-medium);
+  --color-green-400: var(--severity-low);
+  --color-green-500: var(--severity-low);
+  font-feature-settings: 'tnum' 1;
 }
 
-.gradient-border {
-  position: relative;
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-  border-radius: 16px;
-  padding: 1px;
+/* One atmospheric glow behind the content, like the landing page vortex */
+.app-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% -8%, var(--glow-1), transparent 70%),
+    radial-gradient(40% 35% at 88% 8%, var(--glow-2), transparent 70%);
 }
 
-.gradient-border-inner {
-  background: var(--bg-card);
-  border-radius: 15px;
-  height: 100%;
+/* Page titles use the same white-to-grey fade as the landing headline */
+.title-fade {
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.light .title-fade {
+  background: linear-gradient(180deg, #0b0d10 40%, rgba(11, 13, 16, 0.6) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Glassmorphism Cards */
+/* Pills (landing language): solid white and hairline outline */
+.pill-solid,
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+.pill-solid {
+  background: var(--pill-solid-bg);
+  color: var(--pill-solid-fg);
+}
+.pill-solid:hover { opacity: 0.86; }
+.pill-outline {
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  background: transparent;
+}
+.pill-outline:hover { background: var(--bg-card-hover); border-color: var(--text-muted); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Panels: hairline border, no blur, no glow */
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow: var(--card-shadow);
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-
 .glass-card:hover {
   border-color: var(--border-accent);
   box-shadow: var(--card-shadow-hover);
 }
 
-/* Glass Sidebar */
+/* Static hairline frame (replaces the animated gradient border) */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 45%, rgba(122, 212, 214, 0.22));
+  border-radius: 20px;
+  padding: 1px;
+}
+.gradient-border-inner {
+  background: #05070a;
+  border-radius: 19px;
+  height: 100%;
+}
+.light .gradient-border-inner { background: #ffffff; }
+
+/* Sidebar */
 .glass-sidebar {
   background: var(--sidebar-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-right: 1px solid var(--glass-border);
 }
 
-/* Pulse animation for Critical severity */
-@keyframes pulse-critical {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
+/* Legacy effect hooks kept as no-ops so old markup stays calm */
+.pulse-critical { animation: none; }
+.glow-pink { animation: none; box-shadow: none; }
 
-.pulse-critical {
-  animation: pulse-critical 2s ease-in-out infinite;
-}
-
-/* Glow effect */
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
-  }
-}
-
-.glow-pink {
-  animation: glow 2s ease-in-out infinite;
-}
+select option { background: #0b0d10; color: #ffffff; }
+.light select option { background: #ffffff; color: #0b0d10; }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {

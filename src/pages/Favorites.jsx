@@ -43,7 +43,7 @@ export default function Favorites() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-3xl font-bold text-[var(--text-primary)] flex items-center gap-3">
-            <Heart className="w-8 h-8 text-pink-500 fill-pink-500" />
+            <Heart className="w-7 h-7 text-[var(--text-secondary)]" strokeWidth={1.5} />
             {t('favorites.title')}
           </h1>
           <p className="mt-2 text-[var(--text-secondary)]">

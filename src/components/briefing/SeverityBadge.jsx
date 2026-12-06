@@ -1,12 +1,12 @@
+const dots = {
+  critical: 'var(--severity-critical)',
+  high: 'var(--severity-high)',
+  medium: 'var(--severity-medium)',
+  low: 'var(--severity-low)',
+};
+
 export default function SeverityBadge({ level, size = 'md' }) {
   const levelLower = level?.toLowerCase() || 'low';
-
-  const colors = {
-    critical: 'bg-red-500/20 text-red-400 border-red-500/50',
-    high: 'bg-orange-500/20 text-orange-400 border-orange-500/50',
-    medium: 'bg-blue-500/20 text-blue-400 border-blue-500/50',
-    low: 'bg-green-500/20 text-green-400 border-green-500/50',
-  };
 
   const sizes = {
     sm: 'px-2 py-0.5 text-xs',
@@ -16,15 +16,9 @@ export default function SeverityBadge({ level, size = 'md' }) {
 
   return (
     <span
-      className={`
-        inline-flex items-center
-        font-semibold uppercase tracking-wide
-        rounded-full border
-        ${colors[levelLower] || colors.low}
-        ${sizes[size]}
-        ${levelLower === 'critical' ? 'pulse-critical' : ''}
-      `}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] font-medium text-[var(--text-primary)] ${sizes[size]}`}
     >
+      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: dots[levelLower] || dots.low }} />
       {level}
     </span>
   );

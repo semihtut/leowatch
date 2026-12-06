@@ -7,11 +7,11 @@ export default function BriefingGrid({ briefings = [], title = 'Recent Briefings
     <div>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-semibold text-[var(--text-primary)]">{title}</h2>
+        <h2 className="text-xl font-medium tracking-tight text-[var(--text-primary)]">{title}</h2>
         {showViewAll && briefings.length > 0 && (
           <Link
             to="/archive"
-            className="flex items-center gap-1 text-sm text-pink-500 hover:text-pink-400 transition-colors"
+            className="flex items-center gap-1 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <span>View All</span>
             <ArrowRight className="w-4 h-4" />
@@ -21,7 +21,7 @@ export default function BriefingGrid({ briefings = [], title = 'Recent Briefings
 
       {/* Grid */}
       {briefings.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {briefings.map((briefing, index) => (
             <BriefingCard key={briefing.id} briefing={briefing} index={index} />
           ))}

@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { TrendingUp } from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -12,10 +11,10 @@ import {
 } from 'recharts';
 
 const severityColors = {
-  Critical: '#ef4444',
-  High: '#f97316',
-  Medium: '#3b82f6',
-  Low: '#22c55e',
+  Critical: '#f2645f',
+  High: '#f0a04b',
+  Medium: '#6aa8ff',
+  Low: '#5fd39a',
 };
 
 function CustomTooltip({ active, payload, label }) {
@@ -70,11 +69,10 @@ export default function TrendChart({ briefings = [] }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5 }}
-      className="glass-card p-5"
+      className="glass-card p-5 sm:p-7"
     >
-      <h3 className="text-lg font-semibold text-[var(--text-primary)] flex items-center gap-2 mb-4">
-        <TrendingUp className="w-5 h-5 text-pink-500" />
-        Threat Trend (last 30 days)
+      <h3 className="mb-5 text-base font-medium text-[var(--text-primary)]">
+        Briefings per day, last 30 days
       </h3>
 
       <div className="h-[200px]">
@@ -95,7 +93,7 @@ export default function TrendChart({ briefings = [] }) {
               allowDecimals={false}
               width={24}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(236, 72, 153, 0.08)' }} />
+            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255, 255, 255, 0.05)' }} />
             <Bar dataKey="Critical" stackId="severity" fill={severityColors.Critical} radius={[0, 0, 0, 0]} />
             <Bar dataKey="High" stackId="severity" fill={severityColors.High} radius={[0, 0, 0, 0]} />
             <Bar dataKey="Medium" stackId="severity" fill={severityColors.Medium} radius={[0, 0, 0, 0]} />
@@ -105,10 +103,10 @@ export default function TrendChart({ briefings = [] }) {
       </div>
 
       {/* Legend */}
-      <div className="flex items-center justify-center gap-4 mt-3">
+      <div className="mt-4 flex items-center gap-5">
         {Object.entries(severityColors).map(([label, color]) => (
           <div key={label} className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-            <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: color }} />
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
             {label}
           </div>
         ))}

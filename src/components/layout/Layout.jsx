@@ -7,7 +7,8 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] transition-colors duration-300">
+    <div className="app-shell relative min-h-screen bg-[var(--bg-primary)] transition-colors duration-300">
+      <div className="app-glow no-print" aria-hidden="true" />
       {/* Sidebar - Desktop (fixed) */}
       <div className="hidden lg:block fixed inset-y-0 left-0 w-64 z-50 no-print">
         <div className="h-full glass-sidebar">
@@ -35,7 +36,7 @@ export default function Layout() {
       </div>
 
       {/* Main Content - offset by sidebar width on desktop */}
-      <div className="lg:pl-64">
+      <div className="relative z-10 lg:pl-64">
         {/* Mobile Header */}
         <header className="lg:hidden sticky top-0 z-30 glass-card rounded-none border-x-0 border-t-0 no-print">
           <div className="px-4 py-3 flex items-center gap-3">
@@ -45,13 +46,13 @@ export default function Layout() {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <span className="text-lg font-semibold text-[var(--text-primary)]">Intelleo</span>
+            <span className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">Intelleo</span>
           </div>
         </header>
 
         {/* Page Content */}
         <main className="min-h-screen">
-          <div className="p-4 md:p-6">
+          <div className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-10">
             <Outlet />
           </div>
         </main>

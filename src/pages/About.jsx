@@ -42,8 +42,8 @@ export default function About() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-pink-500/20 to-cyan-500/20 mb-6">
-          <Shield className="w-12 h-12 text-pink-500" />
+        <div className="inline-flex mb-6 text-[var(--text-secondary)]">
+          <Shield className="w-10 h-10" strokeWidth={1.5} />
         </div>
         <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-4">
           About Intelleo
@@ -81,8 +81,8 @@ export default function About() {
             transition={{ delay: 0.1 * index }}
           >
             <Card className="p-6 h-full">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-pink-500/20 to-cyan-500/20 w-fit mb-4">
-                <feature.icon className="w-6 h-6 text-pink-500" />
+              <div className="w-fit mb-4 text-[var(--text-secondary)]">
+                <feature.icon className="w-6 h-6" strokeWidth={1.75} />
               </div>
               <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">
                 {feature.title}
@@ -152,8 +152,8 @@ export default function About() {
         transition={{ delay: 0.6 }}
         className="text-center py-8"
       >
-        <div className="inline-flex p-3 rounded-full bg-pink-500/10 mb-4">
-          <Heart className="w-8 h-8 text-pink-500" />
+        <div className="inline-flex mb-4 text-[var(--text-secondary)]">
+          <Heart className="w-7 h-7" strokeWidth={1.5} />
         </div>
         <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">
           Support This Project
@@ -166,7 +166,7 @@ export default function About() {
           href="https://ko-fi.com/leopark"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 text-white font-semibold hover:opacity-90 transition-opacity"
+          className="pill-solid"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >

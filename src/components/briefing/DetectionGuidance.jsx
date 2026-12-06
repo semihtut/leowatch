@@ -16,7 +16,7 @@ export default function DetectionGuidance({ guidance }) {
 
       {/* Summary */}
       {guidance.summary && (
-        <div className="glass-card p-4 border-blue-500/20">
+        <div className="glass-card p-4">
           <div className="flex items-start justify-between gap-2">
             <p className="text-[var(--text-secondary)] flex-1">{guidance.summary}</p>
             <CopyButton text={guidance.summary} className="shrink-0 mt-0.5" />
@@ -100,7 +100,7 @@ export default function DetectionGuidance({ guidance }) {
             <div className="flex flex-wrap gap-2">
               {guidance.known_malicious_ips.map((ip) => (
                 <div key={ip} className="group inline-flex items-center gap-1">
-                  <code className="px-2 py-1 text-sm bg-red-500/10 text-red-400 rounded font-mono">
+                  <code className="px-2 py-1 text-sm border border-[var(--border-default)] text-[var(--text-primary)] rounded font-mono">
                     {ip}
                   </code>
                   <CopyButton text={ip} className="opacity-0 group-hover:opacity-100" />

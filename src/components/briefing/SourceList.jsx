@@ -1,10 +1,10 @@
 import { BookOpen, ExternalLink, Calendar } from 'lucide-react';
 
 const typeColors = {
-  Research: 'bg-purple-500/20 text-purple-400',
-  'Vendor Advisory': 'bg-blue-500/20 text-blue-400',
-  Government: 'bg-red-500/20 text-red-400',
-  News: 'bg-green-500/20 text-green-400',
+  Research: 'border border-[var(--border-default)] text-[var(--text-secondary)]',
+  'Vendor Advisory': 'border border-[var(--border-default)] text-[var(--text-secondary)]',
+  Government: 'border border-[var(--border-default)] text-[var(--text-secondary)]',
+  News: 'border border-[var(--border-default)] text-[var(--text-secondary)]',
 };
 
 export default function SourceList({ sources, total }) {

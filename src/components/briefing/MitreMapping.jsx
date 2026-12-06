@@ -39,37 +39,20 @@ const SHORT_LABELS = {
 };
 
 const tacticGlowColors = {
-  'Reconnaissance': { bg: 'bg-slate-500', glow: 'shadow-slate-500/50' },
-  'Resource Development': { bg: 'bg-gray-500', glow: 'shadow-gray-500/50' },
-  'Initial Access': { bg: 'bg-red-500', glow: 'shadow-red-500/50' },
-  'Execution': { bg: 'bg-orange-500', glow: 'shadow-orange-500/50' },
-  'Persistence': { bg: 'bg-yellow-500', glow: 'shadow-yellow-500/50' },
-  'Privilege Escalation': { bg: 'bg-green-500', glow: 'shadow-green-500/50' },
-  'Defense Evasion': { bg: 'bg-teal-500', glow: 'shadow-teal-500/50' },
-  'Credential Access': { bg: 'bg-cyan-500', glow: 'shadow-cyan-500/50' },
-  'Discovery': { bg: 'bg-blue-500', glow: 'shadow-blue-500/50' },
-  'Lateral Movement': { bg: 'bg-indigo-500', glow: 'shadow-indigo-500/50' },
-  'Collection': { bg: 'bg-purple-500', glow: 'shadow-purple-500/50' },
-  'Command and Control': { bg: 'bg-violet-500', glow: 'shadow-violet-500/50' },
-  'Exfiltration': { bg: 'bg-pink-500', glow: 'shadow-pink-500/50' },
-  'Impact': { bg: 'bg-rose-500', glow: 'shadow-rose-500/50' },
-};
-
-const tacticCardColors = {
-  'Reconnaissance': 'from-slate-500/20 to-slate-600/20 border-slate-500/30',
-  'Resource Development': 'from-gray-500/20 to-gray-600/20 border-gray-500/30',
-  'Initial Access': 'from-red-500/20 to-red-600/20 border-red-500/30',
-  'Execution': 'from-orange-500/20 to-orange-600/20 border-orange-500/30',
-  'Persistence': 'from-yellow-500/20 to-yellow-600/20 border-yellow-500/30',
-  'Privilege Escalation': 'from-green-500/20 to-green-600/20 border-green-500/30',
-  'Defense Evasion': 'from-teal-500/20 to-teal-600/20 border-teal-500/30',
-  'Credential Access': 'from-cyan-500/20 to-cyan-600/20 border-cyan-500/30',
-  'Discovery': 'from-blue-500/20 to-blue-600/20 border-blue-500/30',
-  'Lateral Movement': 'from-indigo-500/20 to-indigo-600/20 border-indigo-500/30',
-  'Collection': 'from-purple-500/20 to-purple-600/20 border-purple-500/30',
-  'Command and Control': 'from-violet-500/20 to-violet-600/20 border-violet-500/30',
-  'Exfiltration': 'from-pink-500/20 to-pink-600/20 border-pink-500/30',
-  'Impact': 'from-rose-500/20 to-rose-600/20 border-rose-500/30',
+  'Reconnaissance': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Resource Development': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Initial Access': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Execution': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Persistence': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Privilege Escalation': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Defense Evasion': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Credential Access': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Discovery': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Lateral Movement': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Collection': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Command and Control': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Exfiltration': { bg: 'bg-[var(--text-muted)]', glow: '' },
+  'Impact': { bg: 'bg-[var(--text-muted)]', glow: '' },
 };
 
 export default function MitreMapping({ mitre }) {
@@ -191,11 +174,11 @@ export default function MitreMapping({ mitre }) {
         {mitre.tactics.map((item) => (
           <div
             key={`${item.technique_id}-${item.tactic}`}
-            className={`rounded-xl p-4 bg-gradient-to-br ${tacticCardColors[item.tactic] || 'from-zinc-500/20 to-zinc-600/20 border-zinc-500/30'} border`}
+            className="glass-card p-4"
           >
             <div className="space-y-2">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide">
+                <span className="text-xs font-medium text-[var(--text-muted)]">
                   {item.tactic}
                 </span>
                 <div className="flex items-center gap-2">

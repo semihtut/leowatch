@@ -2,9 +2,9 @@ import { HelpCircle, Users, Crosshair, CheckCircle, AlertTriangle } from 'lucide
 import AttackFlow from './AttackFlow';
 
 const sections = [
-  { key: 'what_happened', title: 'What Happened?', icon: HelpCircle, color: 'text-blue-400', bg: 'bg-blue-500/20' },
-  { key: 'who_is_affected', title: 'Who Is Affected?', icon: Users, color: 'text-orange-400', bg: 'bg-orange-500/20' },
-  { key: 'why_this_is_serious', title: 'Why This Is Serious', icon: AlertTriangle, color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+  { key: 'what_happened', title: 'What happened', icon: HelpCircle, color: 'text-[var(--text-muted)]', bg: '' },
+  { key: 'who_is_affected', title: 'Who is affected', icon: Users, color: 'text-[var(--text-muted)]', bg: '' },
+  { key: 'why_this_is_serious', title: 'Why this is serious', icon: AlertTriangle, color: 'text-[var(--text-muted)]', bg: '' },
 ];
 
 export default function SimpleSummary({ summary }) {
@@ -12,7 +12,7 @@ export default function SimpleSummary({ summary }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-semibold text-[var(--text-primary)]">Summary in Simple Terms</h2>
+      <h2 className="text-2xl font-medium tracking-tight text-[var(--text-primary)]">Summary in plain English</h2>
 
       <div className="grid gap-4">
         {sections.map((section, index) => (
@@ -21,11 +21,11 @@ export default function SimpleSummary({ summary }) {
             className="glass-card p-5"
           >
             <div className="flex items-start gap-4">
-              <div className={`p-2 rounded-lg ${section.bg} ${section.color}`}>
-                <section.icon className="w-5 h-5" />
+              <div className={`mt-0.5 ${section.color}`}>
+                <section.icon className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
-                <h3 className="font-semibold text-[var(--text-primary)] mb-2">{section.title}</h3>
+                <h3 className="mb-2 font-medium text-[var(--text-primary)]">{section.title}</h3>
                 <p className="text-[var(--text-secondary)] leading-relaxed">{summary[section.key]}</p>
               </div>
             </div>
@@ -34,10 +34,10 @@ export default function SimpleSummary({ summary }) {
 
         {/* What Attackers Do - Visual Attack Flow */}
         {summary.what_attackers_do && (
-          <div className="glass-card p-5 border-red-500/20">
+          <div className="glass-card p-5">
             <div className="flex items-start gap-4">
-              <div className="p-2 rounded-lg bg-red-500/20 text-red-400">
-                <Crosshair className="w-5 h-5" />
+              <div className="mt-0.5 text-[var(--text-muted)]">
+                <Crosshair className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div className="flex-1">
                 <AttackFlow attackText={summary.what_attackers_do} />
@@ -48,17 +48,17 @@ export default function SimpleSummary({ summary }) {
 
         {/* What You Should Do - Special Styling */}
         {summary.what_you_should_do && (
-          <div className="glass-card p-5 border-green-500/30">
+          <div className="glass-card p-5">
             <div className="flex items-start gap-4">
-              <div className="p-2 rounded-lg bg-green-500/20 text-green-400">
-                <CheckCircle className="w-5 h-5" />
+              <div className="mt-0.5 text-[var(--text-muted)]">
+                <CheckCircle className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
-                <h3 className="font-semibold text-[var(--text-primary)] mb-3">What You Should Do</h3>
+                <h3 className="mb-3 font-medium text-[var(--text-primary)]">What you should do</h3>
                 <ul className="space-y-2">
                   {summary.what_you_should_do.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-green-500/20 text-green-400 text-xs flex items-center justify-center font-medium">
+                      <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[var(--border-default)] text-xs font-medium text-[var(--text-secondary)]">
                         {i + 1}
                       </span>
                       <span className="text-[var(--text-secondary)]">{item}</span>

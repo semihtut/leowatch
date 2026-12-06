@@ -6,7 +6,7 @@ export default function LanguageToggle() {
   return (
     <button
       onClick={toggleLanguage}
-      className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-default)] hover:border-pink-500/50 transition-colors text-sm font-medium"
+      className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-default)] hover:bg-[var(--bg-card-hover)] transition-colors text-sm font-medium"
     >
       <span className={language === 'en' ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}>
         EN

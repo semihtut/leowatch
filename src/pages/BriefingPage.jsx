@@ -18,30 +18,11 @@ import RelatedBriefings from '../components/briefing/RelatedBriefings';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 const tabs = [
-  { id: 'overview', label: 'Overview', icon: FileText, color: 'pink' },
-  { id: 'detection', label: 'Detection & Response', icon: Search, color: 'orange' },
-  { id: 'technical', label: 'Technical', icon: Code, color: 'cyan' },
-  { id: 'sources', label: 'Sources', icon: BookOpen, color: 'green' },
+  { id: 'overview', label: 'Overview', icon: FileText },
+  { id: 'detection', label: 'Detection & Response', icon: Search },
+  { id: 'technical', label: 'Technical', icon: Code },
+  { id: 'sources', label: 'Sources', icon: BookOpen },
 ];
-
-const tabColors = {
-  pink: {
-    active: 'bg-pink-500/20 text-pink-400 border-pink-500',
-    inactive: 'hover:bg-pink-500/10 hover:text-pink-400',
-  },
-  orange: {
-    active: 'bg-orange-500/20 text-orange-400 border-orange-500',
-    inactive: 'hover:bg-orange-500/10 hover:text-orange-400',
-  },
-  cyan: {
-    active: 'bg-cyan-500/20 text-cyan-400 border-cyan-500',
-    inactive: 'hover:bg-cyan-500/10 hover:text-cyan-400',
-  },
-  green: {
-    active: 'bg-green-500/20 text-green-400 border-green-500',
-    inactive: 'hover:bg-green-500/10 hover:text-green-400',
-  },
-};
 
 export default function BriefingPage() {
   const { id } = useParams();
@@ -90,7 +71,7 @@ export default function BriefingPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-pink-500 border-t-transparent"></div>
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--text-muted)] border-t-transparent"></div>
       </div>
     );
   }
@@ -106,21 +87,12 @@ export default function BriefingPage() {
     );
   }
 
-  const severityColors = {
-    critical: 'from-red-500/20 to-red-600/10 border-red-500/30',
-    high: 'from-orange-500/20 to-orange-600/10 border-orange-500/30',
-    medium: 'from-blue-500/20 to-blue-600/10 border-blue-500/30',
-    low: 'from-green-500/20 to-green-600/10 border-green-500/30',
-  };
-
-  const severityLevel = briefing.severity?.level?.toLowerCase() || 'low';
-
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Top bar with back button, favorite and export */}
       <div className="flex items-center justify-between no-print">
         <Link
-          to="/"
+          to="/dashboard"
           className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -130,7 +102,7 @@ export default function BriefingPage() {
           {/* Print */}
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-green-400 hover:bg-[var(--bg-card-hover)]"
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] transition-colors"
           >
             <Printer className="w-5 h-5" />
             <span className="text-sm font-medium hidden sm:inline">Print</span>
@@ -139,7 +111,7 @@ export default function BriefingPage() {
           <button
             onClick={handleExportPdf}
             disabled={pdfLoading}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-cyan-400 hover:bg-[var(--bg-card-hover)]"
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)] transition-colors"
           >
             <Download className={`w-5 h-5 ${pdfLoading ? 'animate-pulse' : ''}`} />
             <span className="text-sm font-medium hidden sm:inline">
@@ -149,13 +121,13 @@ export default function BriefingPage() {
           {/* Favorite */}
           <button
             onClick={() => toggleFavorite(id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-colors ${
               favorited
-                ? 'bg-pink-500/20 text-pink-400'
-                : 'bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-pink-400 hover:bg-[var(--bg-card-hover)]'
+                ? 'border-[var(--text-muted)] bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
+                : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]'
             }`}
           >
-            <Heart className={`w-5 h-5 ${favorited ? 'fill-pink-500' : ''}`} />
+            <Heart className={`w-5 h-5 ${favorited ? 'fill-current' : ''}`} />
             <span className="text-sm font-medium hidden sm:inline">
               {favorited ? 'Saved' : 'Save'}
             </span>
@@ -164,19 +136,19 @@ export default function BriefingPage() {
       </div>
 
       {/* Severity Banner */}
-      <div className={`p-6 rounded-2xl bg-gradient-to-r ${severityColors[severityLevel]} border`}>
+      <div className="glass-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <SeverityBadge level={briefing.severity?.level} size="lg" />
               {briefing.severity?.cisa_kev && (
-                <span className="flex items-center gap-1 px-2 py-1 text-xs font-medium bg-red-500/20 text-red-400 rounded-full">
+                <span className="flex items-center gap-1 rounded-full border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium text-[var(--severity-critical)]">
                   <AlertTriangle className="w-3 h-3" />
                   CISA KEV
                 </span>
               )}
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+            <h1 className="max-w-3xl text-3xl font-medium leading-tight tracking-tight text-[var(--text-primary)] md:text-4xl">
               {briefing.headline ?? briefing.title}
             </h1>
             {briefing.headline && (
@@ -210,7 +182,7 @@ export default function BriefingPage() {
                 href={`https://nvd.nist.gov/vuln/detail/${cve}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 px-2 py-1 text-sm font-mono bg-cyan-500/10 text-cyan-400 rounded hover:bg-cyan-500/20 transition-colors"
+                className="flex items-center gap-1 rounded-full border border-[var(--border-default)] px-3 py-1 text-sm font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {cve}
                 <ExternalLink className="w-3 h-3" />
@@ -228,22 +200,20 @@ export default function BriefingPage() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="glass-card p-2 border border-[var(--border-default)] no-print">
-        <div className="flex flex-wrap gap-2">
+      <div className="glass-card rounded-full p-1.5 no-print">
+        <div className="flex flex-wrap gap-1">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
-            const colors = tabColors[tab.color];
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`
-                  flex items-center gap-2 px-4 py-3 rounded-xl font-medium text-sm transition-all
-                  border-2 border-transparent
+                  flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-colors
                   ${isActive
-                    ? `${colors.active} border-current`
-                    : `text-[var(--text-secondary)] ${colors.inactive}`
+                    ? 'bg-[var(--pill-solid-bg)] text-[var(--pill-solid-fg)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]'
                   }
                 `}
               >

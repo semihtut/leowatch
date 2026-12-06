@@ -8,8 +8,8 @@ export default function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-gradient-to-r from-pink-500 to-cyan-500 text-white hover:opacity-90',
-    secondary: 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--bg-card-hover)]',
+    primary: 'bg-[var(--pill-solid-bg)] text-[var(--pill-solid-fg)] hover:opacity-85',
+    secondary: 'bg-transparent text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--bg-card-hover)]',
     ghost: 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)]',
   };
 
@@ -24,9 +24,9 @@ export default function Button({
       className={`
         inline-flex items-center justify-center
         font-medium
-        rounded-lg
+        rounded-full
         transition-colors
-        focus:outline-none focus:ring-2 focus:ring-pink-500/50
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]
         disabled:opacity-50 disabled:cursor-not-allowed
         ${variants[variant]}
         ${sizes[size]}

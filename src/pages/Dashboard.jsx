@@ -47,9 +47,7 @@ export default function Dashboard() {
   // Calculate stats from today's briefings
   const stats = useMemo(() => {
     // Debug logging
-    console.log('indexData:', indexData);
-    console.log('indexData.stats:', indexData?.stats);
-
+    
     if (indexData?.stats) {
       return indexData.stats;
     }
@@ -113,7 +111,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-pink-500 border-t-transparent"></div>
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--text-muted)] border-t-transparent"></div>
       </div>
     );
   }
@@ -127,9 +125,9 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* 1. Daily Summary Header */}
-      <DailySummary date={today} />
+      <DailySummary date={today} count={stats?.total} />
 
       {/* 2. Severity Stats Row - Clickable */}
       <SeverityStats
@@ -163,28 +161,28 @@ export default function Dashboard() {
       >
         {/* Tab Navigation */}
         <div className="flex items-center gap-4 mb-6">
-          <div className="flex bg-[var(--glass-bg)] rounded-lg p-1 border border-[var(--glass-border)]">
+          <div className="flex rounded-full border border-[var(--border-default)] bg-[var(--bg-card)] p-1">
             <button
               onClick={() => { setActiveTab('all'); setSelectedSeverities([]); }}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
                 activeTab === 'all'
-                  ? 'bg-pink-500/20 text-pink-400 border border-pink-500/30'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--pill-solid-bg)] text-[var(--pill-solid-fg)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {language === 'fi' ? 'Kaikki' : 'All Briefings'}
             </button>
             <button
               onClick={() => { setActiveTab('today'); setSelectedSeverities([]); }}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center gap-2 ${
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-2 ${
                 activeTab === 'today'
-                  ? 'bg-pink-500/20 text-pink-400 border border-pink-500/30'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--pill-solid-bg)] text-[var(--pill-solid-fg)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {language === 'fi' ? 'Tänään lisätyt' : 'Added Today'}
               {todayAddedBriefings.length > 0 && (
-                <span className="bg-pink-500 text-white text-xs px-1.5 py-0.5 rounded-full">
+                <span className="rounded-full bg-black/15 px-1.5 py-0.5 text-xs">
                   {todayAddedBriefings.length}
                 </span>
               )}
@@ -194,7 +192,7 @@ export default function Dashboard() {
           {selectedSeverities.length > 0 && (
             <button
               onClick={() => setSelectedSeverities([])}
-              className="text-sm text-pink-400 hover:text-pink-300 transition-colors"
+              className="text-sm text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)] transition-colors"
             >
               Clear filters: {selectedSeverities.join(', ')}
             </button>
@@ -202,7 +200,7 @@ export default function Dashboard() {
         </div>
 
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-[var(--text-primary)]">
+          <h2 className="text-2xl font-medium tracking-tight text-[var(--text-primary)]">
             {selectedSeverities.length > 0
               ? `${selectedSeverities.join(' & ')} Briefings`
               : activeTab === 'today'
@@ -219,7 +217,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                  className="px-6 py-2 rounded-lg text-sm font-medium bg-pink-500/20 text-pink-400 border border-pink-500/30 hover:bg-pink-500/30 transition-colors"
+                  className="pill-outline"
                 >
                   {language === 'fi' ? 'Näytä lisää' : 'Show more'}
                 </button>
