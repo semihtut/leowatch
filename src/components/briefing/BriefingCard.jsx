@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Heart } from 'lucide-react';
 import SeverityBadge from './SeverityBadge';
+import FeaturedStar from './FeaturedStar';
 import { useFavorites } from '../../hooks/useFavorites';
 import { getRelativeTime, getFullDate } from '../../utils/relativeTime';
 
 export default function BriefingCard({ briefing, showFavorite = true }) {
-  const { id, headline, severity, date, tags = [], sourcesCount, excerpt, cves = [] } = briefing;
+  const { id, headline, severity, date, tags = [], sourcesCount, excerpt, cves = [], featured } = briefing;
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorited = isFavorite(id);
 
@@ -38,6 +39,7 @@ export default function BriefingCard({ briefing, showFavorite = true }) {
 
         <div className="mb-4 flex items-center gap-3 pr-10">
           <SeverityBadge level={severity} size="sm" />
+          {featured === true && <FeaturedStar />}
           <span className="text-xs text-[var(--text-muted)]" title={fullDate}>{relativeTime}</span>
         </div>
 

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import SeverityBadge from '../briefing/SeverityBadge';
+import FeaturedStar from '../briefing/FeaturedStar';
 
 export default function FeaturedThreat({ briefing }) {
   const { language } = useLanguage();
@@ -21,6 +22,7 @@ export default function FeaturedThreat({ briefing }) {
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <SeverityBadge level={briefing.severity} />
+          {briefing.featured === true && <FeaturedStar />}
           {briefing.cves?.length > 0 && (
             <span className="font-mono text-sm text-[var(--text-secondary)]">{briefing.cves[0]}</span>
           )}

@@ -7,6 +7,7 @@ import {
 import { useBriefing } from '../hooks/useBriefings';
 import { useFavorites } from '../hooks/useFavorites';
 import SeverityBadge from '../components/briefing/SeverityBadge';
+import FeaturedStar from '../components/briefing/FeaturedStar';
 import TagList from '../components/briefing/TagList';
 import SimpleSummary from '../components/briefing/SimpleSummary';
 import MitreMapping from '../components/briefing/MitreMapping';
@@ -141,6 +142,7 @@ export default function BriefingPage() {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <SeverityBadge level={briefing.severity?.level} size="lg" />
+              {briefing.featured === true && <FeaturedStar className="h-5 w-5" />}
               {briefing.severity?.cisa_kev && (
                 <span className="flex items-center gap-1 rounded-full border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium text-[var(--severity-critical)]">
                   <AlertTriangle className="w-3 h-3" />
