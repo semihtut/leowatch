@@ -76,14 +76,14 @@ test('exploited_in_wild must be boolean when present', () => {
   assert.match(errs(sev('Critical', 8.0, { exploited_in_wild: 'yes' })), /exploited_in_wild/);
 });
 
-test('low-tier sources do not count toward the minimum of 8', () => {
-  const b = make();
-  b.sources = b.sources.slice(0, 7).concat([
+test('low-tier sources do not count toward the minimum of 3', () => {
+  const b = make({ cves: [] });
+  b.sources = b.sources.slice(0, 2).concat([
     src(9, 'News', 'windowsforum.com'), src(10, 'News', 'medium.com'), src(11, 'News', 'www.reddit.com'),
   ]);
   b.sources_analyzed = b.sources.length;
-  assert.equal(rules.countQualifyingSources(b.sources), 7);
-  assert.match(errs(b), /at least 8/);
+  assert.equal(rules.countQualifyingSources(b.sources), 2);
+  assert.match(errs(b), /at least 3/);
   b.sources.push(src(12));
   b.sources_analyzed = b.sources.length;
   assert.equal(errs(b), '');
@@ -290,12 +290,11 @@ test('Nordic national CERTs count as primary records', () => {
   }
 });
 
-test('Finland exception: tag plus Finnish authority source lowers the minimum to 3', () => {
-  const ncsc = src(1, 'Government', 'www.kyberturvallisuuskeskus.fi');
-  const three = [ncsc, src(2), src(3)];
+test('minimum is 3 qualifying sources for every briefing, whatever the tags', () => {
+  const three = [src(1, 'Government', 'nvd.nist.gov'), src(2), src(3)];
   const b = (tags, sources) => make({ cves: [], tags, sources, sources_analyzed: sources.length });
+  assert.equal(rules.MIN_SOURCES, 3);
+  assert.equal(errs(b(['cloud'], three)), '');
   assert.equal(errs(b(['finland'], three)), '');
-  assert.match(errs(b(['finland'], three.slice(0, 2))), /at least 3/);
-  assert.match(errs(b(['cloud'], three)), /at least 8/);
-  assert.match(errs(b(['finland'], [src(4), src(2), src(3)])), /at least 8/);
+  assert.match(errs(b(['cloud'], three.slice(0, 2))), /at least 3/);
 });

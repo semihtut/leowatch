@@ -119,8 +119,7 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 - `stats.activeExploits` counts briefings with `cisa_kev`, `exploited_in_wild` or the tag `actively-exploited`.
 
 ### Source quality rule (D4, enforced by add-briefing.cjs)
-- Minimum 8 sources, not counting low-tier domains (forums, aggregators, SEO blogs): windowsforum.com, cyberkendra.com, threadlinqs.com, brandefense.io, medium.com, linkedin.com, reddit.com, youtube.com. They may be listed but do not count. The list is `LOW_TIER_DOMAINS` in `scripts/lib/briefing-rules.cjs`.
-- Exception (owner, 2026-12-06): a Finland event tagged `finland` with a Finnish authority source (NCSC-FI, Traficom, police, Data Protection Ombudsman) needs only 3 qualifying sources.
+- Minimum 3 sources (owner, 2026-12-06; was 8), not counting low-tier domains (forums, aggregators, SEO blogs): windowsforum.com, cyberkendra.com, threadlinqs.com, brandefense.io, medium.com, linkedin.com, reddit.com, youtube.com. They may be listed but do not count. The list is `LOW_TIER_DOMAINS` in `scripts/lib/briefing-rules.cjs`.
 - Include a `Vendor Advisory` source when a vendor product is affected, and a primary record (CVE.org, NVD, CISA, CERT) when there is a CVE.
 - A CVE briefing with neither a Vendor Advisory nor a primary record is rejected. Missing only one of them, or no vendor advisory on a non-CVE briefing, is a warning.
 - Keep `sources_analyzed` equal to `sources.length`.
