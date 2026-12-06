@@ -3,6 +3,15 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, ArrowRight, Menu, X, FileText, Eye, AlertTriangle, Activity, ChevronDown } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import RotatingWord from '../components/ui/RotatingWord';
+
+const TITLE_FADE = {
+  background: 'linear-gradient(144.5deg, #FFFFFF 28%, rgba(0, 0, 0, 0) 115%)',
+  WebkitBackgroundClip: 'text',
+  WebkitTextFillColor: 'transparent',
+  backgroundClip: 'text',
+};
+const HERO_WORDS = ['the cloud', 'identity', 'the Nordics', 'Italy'];
 
 const FONT = "'General Sans', sans-serif";
 
@@ -177,14 +186,12 @@ export default function LandingPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className="text-[36px] md:text-[56px] font-medium leading-[1.28] max-w-[613px] mb-6"
-          style={{
-            background: 'linear-gradient(144.5deg, #FFFFFF 28%, rgba(0, 0, 0, 0) 115%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}
+          style={TITLE_FADE}
+          aria-label="Threat intelligence for the cloud, identity, the Nordics and Italy"
         >
-          Threat Intelligence at the Speed of Now
+          <span aria-hidden="true">Threat intelligence for</span>
+          <br />
+          <RotatingWord words={HERO_WORDS} style={TITLE_FADE} />
         </motion.h1>
 
         {/* Subtitle */}
