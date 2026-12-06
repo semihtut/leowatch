@@ -1,0 +1,257 @@
+{
+  "briefing_id": "TB-2026-12-06-006",
+  "title": "Trojanized Q-Dir and DesktopOK installers distributed through the official SoftwareOK download and update channel deliver a Python RAT and a native backdoor",
+  "headline": "Trojanized Q-Dir and DesktopOK downloads install a Python remote access tool",
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "supply-chain",
+    "windows",
+    "rat",
+    "backdoor",
+    "q-dir",
+    "desktopok",
+    "actively-exploited"
+  ],
+  "affected_products": [
+    "Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0",
+    "DesktopOK 12.82.0.0, 12.85.0.0"
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Security Blog: Unpacking the SoftwareOK attack chain",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "date": "2026-12-02",
+      "type": "Research"
+    },
+    {
+      "name": "AhnLab ASEC: Q-Dir and DesktopOK distributed with malware",
+      "url": "https://asec.ahnlab.com/en/96827/",
+      "date": "2026-11-26",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+      "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+      "date": "2026-11-28",
+      "type": "News"
+    },
+    {
+      "name": "SC Media: Official software installers for Q-Dir and DesktopOK compromised with malware",
+      "url": "https://www.scworld.com/brief/official-software-installers-for-q-dir-and-desktopok-compromised-with-malware",
+      "date": "2026-11-30",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor",
+      "url": "https://www.csoonline.com/article/4256263/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and-a-native-backdoor.html",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "SoftwareOK vendor site (checked 2026-12-06; no security notice published)",
+      "url": "https://www.softwareok.com/",
+      "date": "2026-12-06",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Borncity: Q-Dir und DesktopOK, manipulierte Installer schleusen Python-RAT ein",
+      "url": "https://borncity.com/news/q-dir-und-desktopok-manipulierte-installer-schleusen-python-rat-ein/",
+      "date": "2026-11-29",
+      "type": "News"
+    },
+    {
+      "name": "MajorGeeks: Q-Dir and DesktopOK malware confirmed, what we found",
+      "url": "https://www.majorgeeks.com/content/page/q_dir_desktopok_malware_majorgeeks_testing.html",
+      "date": "2026-12-01",
+      "type": "News"
+    },
+    {
+      "name": "SecurityOnline (Daily CyberSecurity): SoftwareOK supply chain attack",
+      "url": "https://securityonline.info/softwareok-supply-chain-attack-python-rat/",
+      "date": "2026-12-01",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-09",
+      "event": "Microsoft's analysis states its findings as of this date."
+    },
+    {
+      "date": "2026-11-12",
+      "event": "Bert de Jong (HOB ICT Security) first publicly reports a trojanized Q-Dir 12.83 installer (per BleepingComputer and SC Media)."
+    },
+    {
+      "date": "2026-11-26",
+      "event": "AhnLab ASEC publishes its analysis, including hashes that did not match those on the download page."
+    },
+    {
+      "date": "2026-11-28",
+      "event": "BleepingComputer reports the compromise; the developer did not respond to its questions."
+    },
+    {
+      "date": "2026-12-02",
+      "event": "Microsoft Threat Intelligence publishes its analysis of the Python RAT and native backdoor, with indicators and hunting queries."
+    },
+    {
+      "date": "2026-12-03",
+      "event": "CSO Online reports that Microsoft says the exact way SoftwareOK's distribution was tampered with is still unknown."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Attackers tampered with downloads of two popular free Windows utilities, Q-Dir (a file manager) and DesktopOK (a desktop icon tool), so that installers and updaters from the official SoftwareOK channel also installed malware. Microsoft describes a Python remote access tool (RAT) and, on some machines, a native backdoor. Not every copy of the affected versions was infected. Microsoft says the exact way the distribution was compromised is unknown, and the developer has published no security notice that we could find.",
+    "who_is_affected": "Anyone who installed or updated Q-Dir 12.83.0.0, 12.84.0.0 or 12.85.0.0, or DesktopOK 12.82.0.0 or 12.85.0.0, including portable copies in synced folders and file shares and silent managed deployments. No source names a clean fixed version; SoftwareOK.com currently lists Q-Dir 12.87 and DesktopOK 12.89, which we could not confirm are clean. This is a Windows endpoint problem, not a cloud-service flaw. It matters to cloud teams only if these tools run on administrator workstations. No Nordic victim or authority advisory was found.",
+    "what_attackers_do": "Step 1: Replace the official installer or updater with a trojanized one that still runs the real program as cover. Step 2: The installer downloads a Python runtime and agent from attacker infrastructure and unpacks it under C:\\ProgramData\\Microsoft\\DeviceSync\\b2. Step 3: Persist with a Run key value and a scheduled task named like Microsoft Edge. Step 4: The Python RAT contacts its command server and receives commands, and also looks for security products. Step 5: On some devices a native backdoor loads plugins through named pipes.",
+    "what_you_should_do": [
+      "Find Q-Dir and DesktopOK installs, updaters and portable copies, including those in file shares and sync folders, and compare SHA-256 hashes with known-good values.",
+      "Isolate any host with the indicators below and remove both the Python component and the native backdoor. Microsoft says reinstalling the tools does not remove either one.",
+      "Block the listed command-and-control addresses and domains and hunt for the persistence names.",
+      "Rotate credentials from a clean system where exposure is established; rebuild from a trusted image if integrity cannot be shown.",
+      "Withdraw affected installers from shares until verified against a separately trusted release."
+    ],
+    "why_this_is_serious": "The malware arrived through the vendor's own download and update channel, so normal 'download from the official site' advice did not protect users. The Python RAT can run shell commands, take screenshots and move files, and Microsoft found a second native backdoor that a simple reinstall leaves in place. Sources disagree on whether the malicious builds were signed, and on whether the developer's later 12.84 release was a clean fix. MajorGeeks says it found 12.84 clean, which it attributes to a file swap under the same version number."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1195.002",
+        "technique_name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "description": "Trojanized installers and updaters from the official channel (Microsoft's mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059.006",
+        "technique_name": "Command and Scripting Interpreter: Python",
+        "description": "Python RAT run through pythonw.exe (Microsoft's mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1547.001",
+        "technique_name": "Registry Run Keys / Startup Folder",
+        "description": "Run value DeviceSyncUpdate_b2 relaunches the interpreter at sign-in (Microsoft's mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "description": "Task named \\UPnp\\MicrosoftEdge_dcntel (Microsoft's mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1071.001",
+        "technique_name": "Application Layer Protocol: Web Protocols",
+        "description": "RAT talks to its server over WebSocket on TCP 9876 (Microsoft's mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1105",
+        "technique_name": "Ingress Tool Transfer",
+        "description": "Installer downloads 7zr.exe and the Python agent archive (Microsoft's mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Microsoft publishes hashes, addresses and five hunting queries in its post; use those as the primary source. Indicators below are taken from Microsoft and AhnLab ASEC and were not verified by running them. Cross-check the DesktopOK hashes against ASEC's full table before relying on them, because we could not match all of Microsoft's DesktopOK values to ASEC's excerpt.",
+    "log_sources": [
+      {
+        "source": "Endpoint process and file events (Defender for Endpoint or EDR)",
+        "description": "pythonw.exe or python.exe from a DeviceSync\\b2 path, Q-Dir_Autoupdate.exe, backgroundTask.exe, winhost.exe",
+        "priority": "Critical"
+      },
+      {
+        "source": "Registry and scheduled task telemetry",
+        "description": "Run value DeviceSyncUpdate_b2 and task \\UPnp\\MicrosoftEdge_dcntel",
+        "priority": "High"
+      },
+      {
+        "source": "Network and DNS logs",
+        "description": "Connections to mail.c1a2[.]top, cloudfronts[.]top and the listed IP:port pairs",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Persistence names DeviceSyncUpdate_b2 and \\UPnp\\MicrosoftEdge_dcntel",
+        "description": "Run value and scheduled task disguised as Microsoft components",
+        "log_field": "RegistryValueName / TaskName",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Python from C:\\ProgramData\\Microsoft\\DeviceSync\\b2 (fallback C:\\ProgramData\\DeviceSync\\b2)",
+        "description": "Python 3.9 agent unpacked by the installer",
+        "log_field": "FolderPath contains DeviceSync\\b2",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Trojanized Q-Dir SHA-256 434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8",
+        "description": "One of the hashes Microsoft lists; the post has the full list",
+        "log_field": "SHA256",
+        "severity": "High"
+      },
+      {
+        "indicator": "Defender names Trojan:Python/VmBaseTool.MA!MTB and Trojan:Win64/GlassWorm.DB!MTB",
+        "description": "Microsoft's detection names; the link to the GlassWorm family label is not discussed by other sources",
+        "log_field": "ThreatName",
+        "severity": "High"
+      },
+      {
+        "indicator": "Q-Dir 12.77 launching Q-Dir_AutoUpdate.exe that is not the genuine updater",
+        "description": "Updater path reported by BleepingComputer; MajorGeeks could not confirm it for later versions",
+        "log_field": "ParentProcess/FileName",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": [
+      "8.210.69.51",
+      "47.238.130.37",
+      "8.210.203.136",
+      "47.239.64.37",
+      "8.210.20.147",
+      "47.238.75.255",
+      "47.238.204.139"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Inventory the affected tools and versions",
+      "description": "Find Q-Dir 12.83 to 12.85 and DesktopOK 12.82 and 12.85, including portable copies on shares and in sync folders, and compare SHA-256 with ASEC's or MajorGeeks's known-good hashes.",
+      "command": "Get-FileHash -Algorithm SHA256 '<path-to-Q-Dir.exe>'"
+    },
+    {
+      "priority": 2,
+      "action": "Check for persistence",
+      "description": "Look for the Run value and the scheduled task; check both HKCU and HKLM.",
+      "command": "'HKCU:','HKLM:' | ForEach-Object { Get-ItemProperty \"$_\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name DeviceSyncUpdate_b2 -ErrorAction SilentlyContinue }; Get-ScheduledTask -TaskPath '\\UPnp\\' -TaskName 'MicrosoftEdge_dcntel' -ErrorAction SilentlyContinue"
+    },
+    {
+      "priority": 3,
+      "action": "Isolate and clean confirmed hosts",
+      "description": "Remove the Python package, the Run value and the task, and separately remove the native backdoor and plugin workers. Reinstalling Q-Dir or DesktopOK does not remove either component (Microsoft). Rebuild from a trusted image if integrity cannot be established.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Block the indicators",
+      "description": "Block mail.c1a2[.]top, cloudfronts[.]top and the listed IP addresses, and turn on Defender cloud-delivered protection and tamper protection.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Rotate credentials from a clean system",
+      "description": "Where exposure is established, rotate credentials used on the affected host. Microsoft also recommends App Control for Business to limit unapproved executables.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 9
+}

@@ -1,0 +1,250 @@
+{
+  "briefing_id": "TB-2026-12-06-005",
+  "title": "Device-code phishing campaign registers rogue Windows devices in 305 Microsoft Entra ID organisations so access survives password resets",
+  "headline": "Phishers plant rogue devices in 305 Entra tenants to outlast password resets",
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "cloud",
+    "azure",
+    "entra-id",
+    "microsoft-365",
+    "identity",
+    "phishing",
+    "device-code",
+    "persistence"
+  ],
+  "affected_products": [
+    "Microsoft Entra ID",
+    "Microsoft 365 (Exchange Online, SharePoint, OneDrive)"
+  ],
+  "sources": [
+    {
+      "name": "Huntress: M365 device code phishing campaign leads to hundreds of rogue Entra ID registrations",
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "date": "2026-12-03",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Device-code phishing campaign plants rogue devices in 305 Entra tenants",
+      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: Microsoft Entra ID device code phishing",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: Microsoft 365 attackers are bypassing password resets by registering their own rogue devices",
+      "url": "https://www.csoonline.com/article/4256610/microsoft-365-attackers-are-bypassing-password-resets-by-registering-their-own-rogue-devices.html",
+      "date": "2026-12-03",
+      "type": "News"
+    },
+    {
+      "name": "Microsoft Learn: Block authentication flows with Conditional Access policy",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows",
+      "date": "2026-04-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: Primary Refresh Token (PRT) in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token",
+      "date": "2026-11-19",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Security Blog: Storm-2372 conducts device code phishing campaign",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign",
+      "date": "2025-02-13",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Security Blog: AI-enabled device code phishing campaign",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/04/06/ai-enabled-device-code-phishing-campaign/",
+      "date": "2026-04-06",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "FBI IC3 PSA: Kali365 phishing-as-a-service kit hijacks Microsoft 365 access tokens",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260521",
+      "date": "2026-05-21",
+      "type": "Government"
+    },
+    {
+      "name": "Push Security: Analyzing a fake event campaign combining AiTM and device code payloads",
+      "url": "https://pushsecurity.com/blog/ai-themed-fake-event-campaign-analysis",
+      "date": "2026-11-05",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-02-13",
+      "event": "Microsoft describes the Storm-2372 device code phishing campaign; a 2025-02-14 update says the actor moved to the Microsoft Authentication Broker client ID, which lets it register a device and obtain a Primary Refresh Token."
+    },
+    {
+      "date": "2026-04-06",
+      "event": "Microsoft reports an AI-enabled device code phishing campaign in which attackers registered new devices to get a Primary Refresh Token within 10 minutes of the breach."
+    },
+    {
+      "date": "2026-05-21",
+      "event": "FBI IC3 warns about the Kali365 phishing-as-a-service kit, first seen in April 2026, that steals Microsoft 365 access tokens."
+    },
+    {
+      "date": "2026-11-01",
+      "event": "Huntress reports the rogue Entra device registrations began in November (month only, exact start not given; campaign observed throughout November 2026; 468 registrations, 326 identities, 305 organisations)."
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Huntress publishes its research; BleepingComputer and CSO Online report it."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "Help Net Security reports the Huntress findings; the campaign is described as ongoing."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Huntress, a managed detection company, reports an ongoing phishing campaign against Microsoft 365. Victims are tricked into typing a code, generated by the attacker, on Microsoft's real sign-in page. The attacker then registers a fake Windows device in the victim's Microsoft Entra ID and gets a Primary Refresh Token, a long-lived sign-in credential tied to that device. Huntress counted 468 device registrations across 326 identities in 305 organisations during November 2026. The apparent goal is data theft from OneDrive, SharePoint and Exchange. This is not a software vulnerability: there is no CVE, the attackers abuse a legitimate sign-in feature.",
+    "who_is_affected": "Microsoft 365 and Entra ID tenants where users can sign in with the device code flow, which is the default unless an administrator blocks it. The counts come from Huntress's own customer telemetry, so the real scale is unknown. No source names a Nordic victim, and none connects this campaign to the record Microsoft 365 account takeovers that NCSC-FI reported for Finland in November (see TB-2026-12-06-002). Huntress has not tied the activity to a known threat actor.",
+    "what_attackers_do": "Step 1: Send a phishing lure that asks the user to enter a device sign-in code. Step 2: The user enters the attacker's code on Microsoft's real sign-in page and signs in, which gives the attacker valid access and refresh tokens. Step 3: Use those tokens, with the ROADtools toolkit, to register a rogue Windows device in the victim's Entra ID. The devices are named MH- followed by 16 hex characters and report Windows build 10.0.19041.928. Step 4: The rogue device receives a Primary Refresh Token, which gives persistent single sign-on access. Step 5: Read data in OneDrive, SharePoint and Exchange. A password reset alone does not remove the access.",
+    "what_you_should_do": [
+      "Hunt for rogue devices now: Entra device names matching MH- plus 16 hex characters, or build 10.0.19041.928 with no hardware identifiers.",
+      "If you find one, delete the device first, then revoke the user's sessions, then reset credentials. Deleting the device is what invalidates the Primary Refresh Token.",
+      "Block device code flow with a Conditional Access policy where it is not needed (test in report-only mode first, and exclude break-glass accounts).",
+      "Review MFA methods and mailbox rules on affected accounts.",
+      "Tell users to enter a device code only when they started the sign-in themselves."
+    ],
+    "why_this_is_serious": "The usual response to a phished account is a password reset, and here that does not end the attacker's access. Microsoft's documentation says a Primary Refresh Token obtained on a device is invalidated when the device is deleted or disabled, and that Conditional Access policies are not evaluated when Primary Refresh Tokens are issued. The tokens are valid for 90 days and renewed every 4 hours while in use. The technique is also not new: Microsoft described it in 2025 and the FBI warned about a related phishing kit in May 2026."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1566",
+        "technique_name": "Phishing",
+        "description": "Lure that asks the victim to enter an attacker-generated device code (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "description": "The device code flow hands the attacker access and refresh tokens (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1098.005",
+        "technique_name": "Account Manipulation: Device Registration",
+        "description": "Rogue device registered in Entra ID to obtain a Primary Refresh Token (analyst mapping)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1213",
+        "technique_name": "Data from Information Repositories",
+        "description": "Access to SharePoint, OneDrive and Exchange data, which Huntress reports as the likely goal (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Look for the device registrations first, then for the sign-in pattern that led to them. The indicators below come from Huntress as relayed by our research; the Huntress page itself was blocked for the editor, so the counts were checked against BleepingComputer and the indicators were not independently confirmed. The IP list is short-lived evidence, not a complete blocklist.",
+    "log_sources": [
+      {
+        "source": "Entra audit logs (device registration events)",
+        "description": "Shows new device objects, their names and registering user",
+        "priority": "Critical"
+      },
+      {
+        "source": "Entra sign-in logs, interactive and non-interactive",
+        "description": "Device code sign-ins, error AADSTS50199 followed by success, and user agents",
+        "priority": "High"
+      },
+      {
+        "source": "Defender XDR CloudAppEvents / EntraIdSigninEvents",
+        "description": "Device Registration Service activity and Microsoft's hunting tables for this technique",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Device name MH- plus 16 uppercase hex characters",
+        "description": "Huntress's regex is ^MH-[0-9A-F]{16}$; 46 names were seen, some in up to 24 organisations",
+        "log_field": "displayName matches ^MH-[0-9A-F]{16}$",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Windows build 10.0.19041.928 with no hardware identifiers",
+        "description": "The ROADtools default build; Windows 10 2004 is long out of servicing",
+        "log_field": "operatingSystemVersion='10.0.19041.928'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "AADSTS50199 followed by a successful sign-in via Microsoft Authentication Broker",
+        "description": "Pattern of a device code sign-in; track the session ID",
+        "log_field": "ResultType=50199 then 0",
+        "severity": "High"
+      },
+      {
+        "indicator": "Non-interactive sign-ins with node, python-requests, axios or undici user agents",
+        "description": "Scripted token use after the code is entered",
+        "log_field": "userAgent",
+        "severity": "High"
+      },
+      {
+        "indicator": "New inbox rules or unrecognised MFA methods",
+        "description": "Possible follow-on persistence on the same account",
+        "log_field": "ActionType='New-InboxRule'",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": [
+      "181.214.147.42",
+      "92.62.251.249",
+      "37.252.11.196",
+      "146.103.38.149",
+      "193.109.193.166"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Hunt for and delete rogue devices",
+      "description": "Search Entra for the MH- naming pattern and build 10.0.19041.928. Delete each rogue device before anything else, because the Primary Refresh Token survives a password reset.",
+      "command": "Get-MgDevice -All | Where-Object { $_.DisplayName -match '^MH-[0-9A-F]{16}$' }"
+    },
+    {
+      "priority": 2,
+      "action": "Revoke sessions and reset credentials",
+      "description": "After the device is gone, revoke the user's sessions, reset the password and consider disabling the account temporarily (Microsoft's advice for containment).",
+      "command": "Revoke-MgUserSignInSession -UserId <user-object-id>"
+    },
+    {
+      "priority": 3,
+      "action": "Block device code flow with Conditional Access",
+      "description": "Entra admin center, Conditional Access, new policy: Authentication flows, Device code flow, Block access. Start in report-only mode and exclude break-glass accounts. Huntress says this needs Entra ID P1; Microsoft's page does not state a licence requirement. Check whether the Device Registration resource needs an exemption.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Review MFA methods and mailbox rules on affected accounts",
+      "description": "Remove methods and rules the user does not recognise.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Brief users",
+      "description": "Enter a device code only when you started the sign-in yourself or a trusted party asked for it.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 10
+}

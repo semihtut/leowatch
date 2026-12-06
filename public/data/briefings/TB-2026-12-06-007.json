@@ -1,0 +1,177 @@
+{
+  "briefing_id": "TB-2026-12-06-007",
+  "title": "Chrome will stop trusting ECDSA P-256 CA keys from March 2027, and Anthropic and OpenAI confirm weaknesses they found in internet cryptography",
+  "headline": "Chrome to distrust P-256 CA keys as AI labs confirm cryptography weaknesses",
+  "generated_date": "2026-12-06",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Medium",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "hot-topic",
+    "cloud",
+    "tls",
+    "cryptography",
+    "chrome",
+    "pqc"
+  ],
+  "affected_products": [
+    "Public TLS certificates that chain to a CA key using ECDSA P-256",
+    "Google Chrome (certificate trust from 2027-03-15)"
+  ],
+  "sources": [
+    {
+      "name": "Google Chrome Security: Keeping HTTPS connections safe in Chrome",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "date": "2026-12-05",
+      "type": "Research"
+    },
+    {
+      "name": "OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "date": "2026-12-05",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "date": "2026-12-05",
+      "type": "News"
+    },
+    {
+      "name": "BleepingComputer: Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+      "date": "2026-12-04",
+      "type": "News"
+    },
+    {
+      "name": "Bitsight: Plenty of smoke around NIST's P-256 elliptic curve",
+      "url": "https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken",
+      "date": "2026-12-04",
+      "type": "Research"
+    },
+    {
+      "name": "Anthropic: Claude reveals ECDSA curve origins",
+      "url": "https://www.anthropic.com/news/ecdsa-curve-origins",
+      "date": "2026-10-16",
+      "type": "Research"
+    },
+    {
+      "name": "Network World: NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
+      "url": "https://www.networkworld.com/article/4256431/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs-2.html",
+      "date": "2026-12-03",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-16",
+      "event": "Anthropic publishes research on the origin of the ECDSA curve seeds and says it is not a cryptographic break, new attack or weakness in the curves."
+    },
+    {
+      "date": "2026-12-02",
+      "event": "The NSA announces an immediate move to post-quantum cryptography; a joint ONCD, NSA and CISA statement says the advances do not present an immediate and widespread threat (as relayed by Network World; the NSA page itself could not be opened)."
+    },
+    {
+      "date": "2026-12-03",
+      "event": "Google's Chrome team announces it intends to stop trusting CA keys that use ECDSA P-256 as of 2027-03-15."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "BleepingComputer and Bitsight publish analysis. Bitsight says nobody has demonstrated a break of P-256."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "Anthropic and OpenAI publish a joint statement saying their researchers separately found weaknesses in some cryptography that protects the internet, without naming algorithms or publishing methods."
+    },
+    {
+      "date": "2027-03-15",
+      "event": "Planned: Chrome stops trusting ECDSA P-256 CA keys and shows a full-page warning for affected sites."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Two things happened this week, and they are easy to mix up. First, Anthropic and OpenAI said that while testing unreleased models their researchers separately found weaknesses in some of the cryptography that protects the internet. They say the weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards and are not an immediate threat to the public. They did not name the algorithms or publish methods. Second, Google said Chrome intends to stop trusting certificate authority keys that use ECDSA P-256 from 2027-03-15. Sites whose certificate chain uses such a key will need a new certificate or Chrome will show a full-page warning. Google's post does not mention the AI findings, and BleepingComputer says it is unclear whether the two are connected.",
+    "who_is_affected": "Website and service operators whose public TLS certificates chain to a CA key using ECDSA P-256. That includes sites behind CDNs, load balancers and managed hosting, where the provider holds the certificate. Everyone else is only indirectly affected. This is a follow-up to TB-2026-12-06-004, which covered the government call for post-quantum migration. We found no Nordic authority statement on the Chrome change, and no Azure or AWS statement about it.",
+    "what_attackers_do": "Step 1: No attacker activity is reported by any source. The steps below describe the risk the authorities and labs describe, not an observed attack. Step 2: Researchers, including AI systems, find weaknesses in widely used cryptography. Step 3: Details are withheld so defenders can migrate before others rediscover them. Step 4: Organisations that have not inventoried their certificates and algorithms find out late, when browsers or partners stop trusting them.",
+    "what_you_should_do": [
+      "Check the full certificate chain of every public hostname, including ones a CDN or hosting provider manages, for an ECDSA P-256 CA key.",
+      "Where a chain uses one, ask your CA or provider for a replacement from a CA that does not use P-256 (Google suggests one that is CNSA 1.0 compliant) before 2027-03-15.",
+      "Move your own server keys off ECDSA P-256 and enable hybrid ML-KEM key agreement (X25519MLKEM768) where your stack supports it.",
+      "Start a cryptographic inventory and a post-quantum migration plan, as the NSA advises.",
+      "Do not repeat the claim that P-256 has been broken. It is an unconfirmed, secondhand rumour."
+    ],
+    "why_this_is_serious": "The Chrome date is a hard deadline for any site whose chain uses a P-256 CA key, and missing it means visitors see a full-page warning. No source gives a verified count of affected chains; a reader comment on BleepingComputer cites 27.5 percent of November certificates, which is unverified. The AI findings matter because the labs say they are moving their own migration forward to the first half of 2027, which signals that they expect others to find similar weaknesses. What is not established is important too: nobody has shown a break of P-256, no official body says it is broken, and the NSA primary text was not available to us. Anthropic's October research says the P-256 seed origin is not a break."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1649",
+        "technique_name": "Steal or Forge Authentication Certificates",
+        "description": "Hypothetical only: what a practical break of a CA key would enable. No source reports such activity (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "This is a planning item, not an intrusion, and there are no indicators of compromise. The useful check is an inventory of certificate chains and key algorithms. We read the Google post, the Anthropic statement and the BleepingComputer coverage; the NSA press release and the joint government statement were not accessible, so their wording comes from secondary reports.",
+    "log_sources": [
+      {
+        "source": "Certificate inventory, Certificate Transparency logs or a TLS scanner",
+        "description": "Shows which CA key algorithm each public certificate chains to",
+        "priority": "High"
+      },
+      {
+        "source": "CDN, load balancer and ingress configuration",
+        "description": "Managed certificates that the provider renews for you",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Certificate chain with a CA key using ECDSA P-256 (prime256v1)",
+        "description": "Needs a replacement certificate before 2027-03-15",
+        "log_field": "issuer certificate public key: id-ecPublicKey, prime256v1",
+        "severity": "High"
+      },
+      {
+        "indicator": "Connections without hybrid post-quantum key exchange",
+        "description": "Candidates for the X25519MLKEM768 upgrade",
+        "log_field": "tls.group",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Inspect the certificate chain of your public hostnames",
+      "description": "For each hostname, list the chain and read the public key algorithm of each CA certificate. Repeat for hostnames that a CDN or hosting provider manages.",
+      "command": "openssl s_client -connect <host>:443 -servername <host> -showcerts </dev/null"
+    },
+    {
+      "priority": 2,
+      "action": "Request replacement certificates where a P-256 CA key is in the chain",
+      "description": "Work with your CA or hosting provider. Google recommends a CA that does not use ECDSA P-256, ideally CNSA 1.0 compliant. The deadline is 2027-03-15.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Plan post-quantum migration",
+      "description": "Name an owner, inventory algorithms for key exchange, signatures and certificates, and enable hybrid ML-KEM key agreement where supported.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 8
+}
