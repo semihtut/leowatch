@@ -6,7 +6,7 @@ import DailySummary from '../components/dashboard/DailySummary';
 import SeverityStats from '../components/dashboard/SeverityStats';
 import InsightsRow from '../components/dashboard/InsightsRow';
 import FeaturedThreat from '../components/dashboard/FeaturedThreat';
-import TrendChart from '../components/dashboard/TrendChart';
+import SeverityStrip from '../components/dashboard/SeverityStrip';
 import BriefingGrid from '../components/briefing/BriefingGrid';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { featuredFirst } from '../utils/featuredFirst';
@@ -76,7 +76,6 @@ export default function Dashboard() {
   }, [briefings, indexData]);
 
   // Get top tags from index data or calculate
-  const topTags = indexData?.topTags || [];
 
   // Get featured briefing
   const featuredBriefing = useMemo(() => {
@@ -145,10 +144,10 @@ export default function Dashboard() {
       />
 
       {/* 3. Insights Row */}
-      <InsightsRow stats={stats} topTags={topTags} />
+      <InsightsRow stats={stats} briefings={sortedBriefings} />
 
       {/* 4. Threat Trend Chart */}
-      <TrendChart briefings={sortedBriefings} />
+      <SeverityStrip briefings={sortedBriefings} />
 
       {/* 5. Featured Threat */}
       {featuredBriefing && (
