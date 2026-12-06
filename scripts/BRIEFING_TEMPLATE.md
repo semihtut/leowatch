@@ -116,6 +116,7 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 - With a CVSS score, `severity.level` is exactly the CVSS band: 9.0-10 Critical, 7.0-8.9 High, 4.0-6.9 Medium, 0.1-3.9 Low. The validator rejects any other level.
 - CISA KEV and exploitation never change the level; they have their own badges. `cisa_kev` and `exploited_in_wild` (optional boolean, true only when the briefing's own text or timeline says exploitation was observed) are informational.
 - No CVSS (breach, campaign): set `cvss` to null. Critical = confirmed mass impact or active widespread exploitation of many orgs; High = confirmed incident, limited or unclear scope; Medium = credible but unconfirmed; Low = informational.
+- `featured` (optional top-level boolean): set to `true` by the star rule in the workspace instructions. It shows a star and pins the briefing to the top for 7 days. Omit it otherwise; add no reason field.
 - `stats.activeExploits` counts briefings with `cisa_kev`, `exploited_in_wild` or the tag `actively-exploited`.
 
 ### Source quality rule (D4, enforced by add-briefing.cjs)

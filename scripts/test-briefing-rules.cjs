@@ -76,6 +76,19 @@ test('exploited_in_wild must be boolean when present', () => {
   assert.match(errs(sev('Critical', 8.0, { exploited_in_wild: 'yes' })), /exploited_in_wild/);
 });
 
+test('featured must be boolean when present', () => {
+  assert.match(errs(make({ featured: 'yes' })), /featured/);
+  assert.equal(errs(make({ featured: true })), '');
+  assert.equal(errs(make({ featured: false })), '');
+  assert.equal(errs(make()), '');
+});
+
+test('buildEntry carries featured only when true', () => {
+  assert.equal(rules.buildEntry(make({ featured: true })).featured, true);
+  assert.ok(!('featured' in rules.buildEntry(make({ featured: false }))));
+  assert.ok(!('featured' in rules.buildEntry(make())));
+});
+
 test('low-tier sources do not count toward the minimum of 3', () => {
   const b = make({ cves: [] });
   b.sources = b.sources.slice(0, 2).concat([

@@ -111,6 +111,10 @@ function validateBriefing(briefing, options = {}) {
 
   validateSeverity(briefing.severity, errors);
 
+  if ('featured' in briefing && typeof briefing.featured !== 'boolean') {
+    errors.push('featured must be a boolean');
+  }
+
   // Headline (D5)
   if (briefing.headline == null || briefing.headline === '') {
     if (requireHeadline) errors.push(`Missing headline (required, max ${MAX_HEADLINE} characters)`);
@@ -192,6 +196,7 @@ function buildEntry(briefing) {
     sourcesCount: briefing.sources_analyzed,
     excerpt: briefing.simple_summary.what_happened.substring(0, 200) + '...',
   });
+  if (briefing.featured === true) entry.featured = true;
   return entry;
 }
 
