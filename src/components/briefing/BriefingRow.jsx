@@ -27,7 +27,7 @@ export default function BriefingRow({ briefing }) {
         </span>
 
         <span className="min-w-0">
-          <span className="block truncate text-[15px] font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+          <span className="block line-clamp-2 text-[15px] md:line-clamp-1 font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)]">
             {headline ?? title}
           </span>
           <span className="mt-0.5 flex gap-3 truncate font-mono text-xs text-[var(--text-muted)]">
