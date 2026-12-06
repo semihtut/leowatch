@@ -1,9 +1,11 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Calendar, X, Tag } from 'lucide-react';
+import { Search, Filter, Calendar, X, Tag, LayoutGrid, List } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { useBriefings } from '../hooks/useBriefings';
 import BriefingCard from '../components/briefing/BriefingCard';
+import BriefingRow from '../components/briefing/BriefingRow';
+import { ARCHIVE_SCOPES, inScope } from '../utils/archiveScopes';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { featuredFirst } from '../utils/featuredFirst';
@@ -26,6 +28,14 @@ export default function Archive() {
   const [selectedTags, setSelectedTags] = useState([]);
   const { t, language } = useLanguage();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [scope, setScope] = useState('all');
+  const [view, setView] = useState(() => {
+    try { return localStorage.getItem('archiveView') || 'list'; } catch { return 'list'; }
+  });
+  const chooseView = (v) => {
+    setView(v);
+    try { localStorage.setItem('archiveView', v); } catch { /* storage unavailable */ }
+  };
 
   useDocumentMeta({
     title: 'Briefing Archive',
@@ -69,6 +79,9 @@ export default function Archive() {
       ? fuse.search(search).map((r) => r.item)
       : [...briefings];
 
+    // Apply the tab scope (All, Critical, Cloud, Nordic, Italy)
+    results = results.filter((b) => inScope(b, scope));
+
     // Apply severity filter
     if (severityFilter !== 'All') {
       results = results.filter((b) => b.severity === severityFilter);
@@ -88,7 +101,7 @@ export default function Archive() {
     }
 
     return results;
-  }, [briefings, fuse, search, severityFilter, selectedTags]);
+  }, [briefings, fuse, search, severityFilter, selectedTags, scope]);
 
   const toggleTag = (tag) => {
     setSelectedTags((prev) =>
@@ -100,9 +113,10 @@ export default function Archive() {
     setSearch('');
     setSeverityFilter('All');
     setSelectedTags([]);
+    setScope('all');
   };
 
-  const filterKey = `${search}|${severityFilter}|${selectedTags.join(',')}`;
+  const filterKey = `${scope}|${search}|${severityFilter}|${selectedTags.join(',')}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {
     setPrevFilterKey(filterKey);
@@ -269,17 +283,70 @@ export default function Archive() {
         )}
       </AnimatePresence>
 
+      {/* Scope tabs + view toggle */}
+      <div className="flex items-end justify-between gap-4 border-b border-[var(--border-default)]">
+        <div role="tablist" aria-label={language === 'fi' ? 'Näkymä' : 'View'} className="-mb-px flex gap-1 overflow-x-auto">
+          {ARCHIVE_SCOPES.map((s) => {
+            const selected = scope === s.id;
+            const count = briefings.filter((b) => inScope(b, s.id)).length;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setScope(s.id)}
+                className={`relative whitespace-nowrap px-3 pb-3 pt-1 text-sm transition-colors ${selected ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'}`}
+              >
+                {s.label[language] || s.label.en}
+                <span className="ml-1.5 text-xs text-[var(--text-muted)]">{count}</span>
+                {selected && (
+                  <motion.span
+                    layoutId="archive-scope"
+                    className="absolute inset-x-2 bottom-0 h-px bg-[var(--text-primary)]"
+                    transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div className="mb-2 flex shrink-0 rounded-full border border-[var(--border-default)] p-0.5">
+          {[['list', List], ['grid', LayoutGrid]].map(([v, Icon]) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              aria-label={v === 'list' ? (language === 'fi' ? 'Luettelo' : 'List view') : (language === 'fi' ? 'Ruudukko' : 'Grid view')}
+              onClick={() => chooseView(v)}
+              className={`rounded-full p-1.5 transition-colors ${view === v ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'}`}
+            >
+              <Icon className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Results count */}
       <p className="text-sm text-[var(--text-muted)]">
         {t('archive.showing')} {filteredBriefings.length} {t('archive.of')} {briefings.length} {t('archive.briefings')}
       </p>
 
-      {/* Briefings Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredBriefings.slice(0, visibleCount).map((briefing, index) => (
-          <BriefingCard key={briefing.id} briefing={briefing} index={index} />
-        ))}
-      </div>
+      {view === 'list' ? (
+        filteredBriefings.length > 0 && (
+          <ul className="divide-y divide-[var(--border-default)] overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-card)]">
+            {filteredBriefings.slice(0, visibleCount).map((briefing) => (
+              <BriefingRow key={briefing.id} briefing={briefing} />
+            ))}
+          </ul>
+        )
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredBriefings.slice(0, visibleCount).map((briefing, index) => (
+            <BriefingCard key={briefing.id} briefing={briefing} index={index} />
+          ))}
+        </div>
+      )}
 
       {filteredBriefings.length > visibleCount && (
         <div className="flex justify-center">
