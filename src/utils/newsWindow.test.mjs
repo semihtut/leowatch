@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { liveNews, sourceDomain, ageInDays } from './newsWindow.js';
 
 const ids = (list) => list.map((n) => n.id);
-const n = (id, added, cloud = false) => ({ id, added, cloud });
+const n = (id, added, cloud = false, action = null) => ({ id, added, cloud, action });
 
 test('keeps items from the last 5 days and drops older or future ones', () => {
   const items = [
@@ -32,4 +32,9 @@ test('sourceDomain strips www and handles bad urls', () => {
 
 test('ageInDays counts calendar days', () => {
   assert.equal(ageInDays('2026-12-05', '2026-12-07'), 2);
+});
+
+test('actionable items come before watch-only ones within the same day and cloud group', () => {
+  const items = [n('a-watch', '2026-12-07', true), n('b-act', '2026-12-07', true, 'Do this'), n('plain', '2026-12-07', false, 'Do that')];
+  assert.deepEqual(ids(liveNews(items, '2026-12-07')), ['b-act', 'a-watch', 'plain']);
 });

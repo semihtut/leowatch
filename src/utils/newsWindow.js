@@ -7,7 +7,7 @@ export function ageInDays(added, today) {
   return Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${added}T00:00:00Z`)) / DAY_MS);
 }
 
-/** Live items, newest day first and cloud items first within a day. Returns a new array. */
+/** Live items: newest day first; within a day cloud first, then actionable. Returns a new array. */
 export function liveNews(items, today) {
   if (!Array.isArray(items)) return [];
   return items
@@ -19,6 +19,7 @@ export function liveNews(items, today) {
     .sort((a, b) =>
       b.added.localeCompare(a.added) ||
       Number(b.cloud === true) - Number(a.cloud === true) ||
+      Number(Boolean(b.action)) - Number(Boolean(a.action)) ||
       String(a.id).localeCompare(String(b.id)));
 }
 

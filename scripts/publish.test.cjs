@@ -378,6 +378,7 @@ const newsItem = (id, overrides = {}) => ({
   summary: 'A news outlet reports a campaign that is not yet confirmed by the vendor.',
   why_it_matters: 'It targets cloud sign-in flows.',
   cloud: true,
+  action: null,
   tags: ['cloud'],
   sources: [{ name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/news/x/', date: id.slice(3, 13), type: 'News' }],
   promoted_to: null,

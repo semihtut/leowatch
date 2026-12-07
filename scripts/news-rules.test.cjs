@@ -12,6 +12,7 @@ function item(n, overrides = {}) {
     summary: 'A security firm reports a phishing wave that tricks users into entering a device code on the real Microsoft sign-in page, handing attackers a valid token.',
     why_it_matters: 'Device code tokens bypass passwords and many MFA prompts.',
     cloud: true,
+    action: 'Block the device code flow with a Conditional Access policy for users who do not need it.',
     tags: ['cloud', 'entra-id'],
     sources: [{ name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/news/security/x/', date: TODAY, type: 'News' }],
     promoted_to: null,
@@ -106,4 +107,19 @@ test('addNews writes the merged file and validate-only writes nothing', () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('action is required: a defensive step or null when there is nothing to do yet', () => {
+  assert.deepEqual(validateNewsItem(item(1, { action: null })), []);
+  const { action, ...withoutAction } = item(1);
+  assert.ok(validateNewsItem(withoutAction).some((e) => /action/.test(e)));
+  assert.ok(validateNewsItem(item(1, { action: '' })).some((e) => /action/.test(e)));
+  assert.ok(validateNewsItem(item(1, { action: 'x'.repeat(201) })).some((e) => /action/.test(e)));
+});
+
+test('merge sorts actionable items before watch-only ones within cloud and day', () => {
+  const watch = item(1, { action: null });
+  const act = item(2);
+  const { items } = mergeNews([], [watch, act], TODAY);
+  assert.deepEqual(items.map((i) => i.id), [`NW-${TODAY}-02`, `NW-${TODAY}-01`]);
 });

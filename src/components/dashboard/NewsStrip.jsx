@@ -30,6 +30,18 @@ function NewsItem({ item, today, fi }) {
       {item.why_it_matters && (
         <p className="text-sm leading-relaxed text-[var(--text-muted)]">{item.why_it_matters}</p>
       )}
+      <div className="border-t border-[var(--border-default)] pt-3 text-sm leading-relaxed">
+        {item.action ? (
+          <>
+            <span className="block text-xs text-[var(--accent)]">{fi ? 'Toimi nyt' : 'What to do now'}</span>
+            <span className="text-[var(--text-primary)]">{item.action}</span>
+          </>
+        ) : (
+          <span className="text-xs text-[var(--text-muted)]">
+            {fi ? 'Ei toimenpiteitä vielä. Seuraa vahvistusta.' : 'No action yet. Watch for confirmation.'}
+          </span>
+        )}
+      </div>
       <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs">
         {sources.map((s) => (
           <a

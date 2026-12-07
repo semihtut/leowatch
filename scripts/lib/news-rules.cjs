@@ -1,6 +1,6 @@
 /**
  * Rules for "Developing" news items: early reports that are not yet verified briefings.
- * Owner decisions 2026-12-07: at most 5 a day, cloud first, each lives 5 days.
+ * Owner decisions 2026-12-07: at most 5 a day, cloud first, then actionable, each lives 5 days.
  */
 const { isLowTier, SOURCE_TYPES } = require('./briefing-rules.cjs');
 
@@ -11,10 +11,12 @@ const MAX_TITLE = 100;
 const MAX_SUMMARY = 400;
 const MAX_WHY = 200;
 const MAX_TAGS = 4;
+const MAX_ACTION = 200;
 const ID_PATTERN = /^NW-(\d{4}-\d{2}-\d{2})-(\d{2})$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BRIEFING_ID = /^TB-\d{4}-\d{2}-\d{2}-\d{3}$/;
-// News is unverified: it never carries a verdict or anything a reader could act on blindly.
+// News is unverified: it never carries a verdict, indicators or commands. `action` is plain
+// defensive advice (or null when there is nothing to do yet), never a command to paste.
 const FORBIDDEN_FIELDS = ['severity', 'cvss', 'cisa_kev', 'exploited_in_wild', 'iocs', 'commands', 'featured'];
 
 const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
@@ -34,6 +36,9 @@ function validateNewsItem(item) {
   if (!isText(item.summary, MAX_SUMMARY)) errors.push(`summary is required, at most ${MAX_SUMMARY} characters`);
   if (!isText(item.why_it_matters, MAX_WHY)) errors.push(`why_it_matters is required, at most ${MAX_WHY} characters`);
   if (typeof item.cloud !== 'boolean') errors.push('cloud must be true or false');
+  if (!('action' in item) || (item.action !== null && !isText(item.action, MAX_ACTION))) {
+    errors.push(`action is required: a defensive step of at most ${MAX_ACTION} characters, or null when there is nothing to do yet`);
+  }
   if (!Array.isArray(item.tags) || item.tags.length > MAX_TAGS || !item.tags.every((t) => isText(t, 40))) {
     errors.push(`tags must be an array of at most ${MAX_TAGS} short strings`);
   }
@@ -72,6 +77,7 @@ function sortNews(items) {
   return [...items].sort((a, b) =>
     b.added.localeCompare(a.added) ||
     Number(b.cloud) - Number(a.cloud) ||
+    Number(Boolean(b.action)) - Number(Boolean(a.action)) ||
     a.id.localeCompare(b.id)
   );
 }
