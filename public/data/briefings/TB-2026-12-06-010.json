@@ -18,6 +18,9 @@
     "ssrf",
     "bedrock"
   ],
+  "platforms": [
+    "aws"
+  ],
   "affected_products": [
     "Perplexity public API surface (attack blocked; Perplexity reports no internal access)",
     "Two unnamed companies (Company A and Company B) that Perplexity says were compromised to varying degrees",

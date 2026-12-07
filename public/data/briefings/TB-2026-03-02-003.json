@@ -21,6 +21,9 @@
     "anomaly-detection",
     "unauthenticated"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Juniper Networks Junos OS Evolved 25.4R1-EVO (before 25.4R1-S1-EVO)",
     "Juniper Networks Junos OS Evolved 25.4R2-EVO",

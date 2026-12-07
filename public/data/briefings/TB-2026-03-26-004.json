@@ -25,6 +25,7 @@
     "api-key-theft",
     "zero-day"
   ],
+  "platforms": [],
   "affected_products": [
     "Langflow versions up to and including 1.8.1",
     "Any Langflow instance with at least one public flow exposed"

@@ -22,6 +22,9 @@
     "endpoint-management",
     "active-exploitation"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Fortinet FortiClient EMS 7.4.5 (fixed in hotfix 7.4.5.2111)",
     "Fortinet FortiClient EMS 7.4.6 (fixed in hotfix 7.4.6.2170)",

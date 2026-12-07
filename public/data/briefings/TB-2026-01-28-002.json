@@ -23,6 +23,7 @@
     "enterprise",
     "cloud"
   ],
+  "platforms": [],
   "affected_products": [
     "HPE OneView versions prior to 11.0",
     "HPE OneView versions 5.20 through 10.20 without hotfix",

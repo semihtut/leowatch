@@ -23,6 +23,7 @@
     "diffie-hellman",
     "encryption-bypass"
   ],
+  "platforms": [],
   "affected_products": [
     "Mbed TLS 3.5.x",
     "Mbed TLS 3.6.0 through 3.6.5",

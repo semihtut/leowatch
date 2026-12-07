@@ -28,6 +28,7 @@
     "webhook",
     "unauthenticated"
   ],
+  "platforms": [],
   "affected_products": [
     "n8n workflow automation platform versions prior to 1.123.17 (stable)",
     "n8n workflow automation platform versions prior to 2.5.2 (beta)",

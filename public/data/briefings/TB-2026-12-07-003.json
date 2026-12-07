@@ -26,6 +26,9 @@
     "http2",
     "rce"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "nginx Open Source 1.9.5 through 1.31.8 with HTTP/2 enabled (fixed in 1.30.7 stable and 1.31.9 mainline)",
     "NGINX Plus 37.0.0 to 37.0.7.1 and 37.1.0 to 37.2.0.1, plus R34, R35 and R36 (fixed in 37.0.8.1 and 37.3.0.1)",

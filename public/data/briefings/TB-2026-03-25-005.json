@@ -23,6 +23,10 @@
     "cloud-security",
     "canisterworm"
   ],
+  "platforms": [
+    "kubernetes",
+    "github"
+  ],
   "affected_products": [
     "Trivy Security Scanner (aquasecurity/trivy-action - 76 of 77 version tags)",
     "Trivy (aquasecurity/setup-trivy - all 7 version tags)",

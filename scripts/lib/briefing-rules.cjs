@@ -8,8 +8,22 @@ const path = require('path');
 const REQUIRED_FIELDS = [
   'briefing_id', 'title', 'generated_date', 'status', 'severity', 'cves', 'tags',
   'affected_products', 'sources_analyzed', 'sources', 'timeline', 'simple_summary',
-  'mitre_attack', 'detection_guidance', 'immediate_actions',
+  'mitre_attack', 'detection_guidance', 'immediate_actions', 'platforms',
 ];
+// Fixed platform vocabulary (owner, 2026-12-07); the app reads the same file.
+const PLATFORMS = require('../../src/data/platforms.json');
+const PLATFORM_IDS = PLATFORMS.map((p) => p.id);
+
+/** @returns {string[]} problems with a platforms array; empty means valid. */
+function validatePlatforms(platforms) {
+  if (!Array.isArray(platforms)) return [`platforms must be an array of: ${PLATFORM_IDS.join(', ')} (may be empty)`];
+  const errors = [];
+  platforms.forEach((p, i) => {
+    if (!PLATFORM_IDS.includes(p)) errors.push(`platforms: unknown platform "${p}" (use: ${PLATFORM_IDS.join(', ')})`);
+    if (platforms.indexOf(p) !== i) errors.push(`platforms: "${p}" listed twice`);
+  });
+  return errors;
+}
 const SEVERITY_LEVELS = ['Critical', 'High', 'Medium', 'Low'];
 const SOURCE_TYPES = ['Research', 'Vendor Advisory', 'Government', 'News'];
 
@@ -110,6 +124,7 @@ function validateBriefing(briefing, options = {}) {
   }
 
   validateSeverity(briefing.severity, errors);
+  errors.push(...validatePlatforms(briefing.platforms));
 
   if ('featured' in briefing && typeof briefing.featured !== 'boolean') {
     errors.push('featured must be a boolean');
@@ -193,6 +208,7 @@ function buildEntry(briefing) {
     date: briefing.generated_date,
     cves: briefing.cves,
     tags: briefing.tags.slice(0, 6),
+    platforms: briefing.platforms,
     sourcesCount: briefing.sources_analyzed,
     excerpt: briefing.simple_summary.what_happened.substring(0, 200) + '...',
   });
@@ -238,6 +254,7 @@ function featuredId(entries) {
 }
 
 module.exports = {
+  PLATFORMS, PLATFORM_IDS, validatePlatforms,
   REQUIRED_FIELDS, SEVERITY_LEVELS, SOURCE_TYPES, MIN_SOURCES, MAX_HEADLINE,
   LOW_TIER_DOMAINS, PRIMARY_RECORD_DOMAINS,
   isLowTier, isPrimaryRecord, countQualifyingSources,

@@ -24,6 +24,7 @@
     "tencent",
     "weknora"
   ],
+  "platforms": [],
   "affected_products": [
     "Tencent WeKnora prior to 0.2.12 (CVE-2026-30860)",
     "Tencent WeKnora 0.2.5 through 0.2.9 (CVE-2026-30861)"

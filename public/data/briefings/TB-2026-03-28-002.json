@@ -25,6 +25,9 @@
     "snap-confine",
     "systemd"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "Ubuntu 24.04 LTS (Noble Numbat) with snapd",
     "Ubuntu 25.10 with snapd",

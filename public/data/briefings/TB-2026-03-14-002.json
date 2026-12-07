@@ -26,6 +26,10 @@
     "phishing",
     "zero-interaction"
   ],
+  "platforms": [
+    "microsoft-365",
+    "windows"
+  ],
   "affected_products": [
     "Microsoft Word 2016",
     "Microsoft Word 2019",

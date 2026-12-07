@@ -22,6 +22,9 @@
     "cisa-kev",
     "actively-exploited"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "Acronis Backup plugin for cPanel & WHM (Linux) before 1.9.3.1031",
     "Acronis Backup plugin for cPanel & WHM (Linux) 1.9.4 through 1.9.4.1022",

@@ -28,6 +28,7 @@
     "persistence",
     "rapid7"
   ],
+  "platforms": [],
   "affected_products": [
     "Zimbra Collaboration Suite (ZCS) 10.1.0 through 10.1.21 per the CVE records; Hive Security reports 10.1.22 is also affected because it fixes none of the open findings",
     "Unpatched: CVE-2026-93648 (Classic client calendar XSS), CVE-2026-137843 (legacy GrantPermissionRequest loginAs bypass), CVE-2026-93627, -93628, -93629 (calendar forgery)",

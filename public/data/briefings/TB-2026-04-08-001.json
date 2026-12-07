@@ -22,6 +22,9 @@
     "rce",
     "cisa-kev"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Fortinet FortiClient EMS 7.4.5",
     "Fortinet FortiClient EMS 7.4.6"

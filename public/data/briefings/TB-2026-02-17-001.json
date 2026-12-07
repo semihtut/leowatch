@@ -26,6 +26,9 @@
     "targeted-attack",
     "google-tag"
   ],
+  "platforms": [
+    "macos"
+  ],
   "affected_products": [
     "Apple iOS before 26.3",
     "Apple iPadOS before 26.3",

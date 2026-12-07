@@ -25,6 +25,9 @@
     "unauthenticated",
     "nosql-injection"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Ubiquiti UniFi Network Application Official Release 10.1.85 and earlier",
     "Ubiquiti UniFi Network Application Release Candidate 10.2.93 and earlier",

@@ -21,6 +21,9 @@
     "traefik",
     "orchestration"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Versa Concerto SD-WAN Orchestration Platform"
   ],

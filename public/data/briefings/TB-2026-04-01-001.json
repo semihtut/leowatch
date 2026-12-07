@@ -22,6 +22,9 @@
     "active-exploitation",
     "endpoint-management"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Fortinet FortiClient EMS 7.4.4"
   ],

@@ -13,6 +13,7 @@ function item(n, overrides = {}) {
     why_it_matters: 'Device code tokens bypass passwords and many MFA prompts.',
     cloud: true,
     action: 'Block the device code flow with a Conditional Access policy for users who do not need it.',
+    platforms: ['entra-id'],
     tags: ['cloud', 'entra-id'],
     sources: [{ name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/news/security/x/', date: TODAY, type: 'News' }],
     promoted_to: null,

@@ -25,6 +25,9 @@
     "use-after-free",
     "coruna"
   ],
+  "platforms": [
+    "macos"
+  ],
   "affected_products": [
     "Apple iOS 13.0 through iOS 17.2.1 (all iPhone XS and later)",
     "Apple iPadOS 13.0 through 17.2.1 (iPad Pro, iPad Air 3rd gen+, iPad 6th gen+, iPad mini 5th gen+)",

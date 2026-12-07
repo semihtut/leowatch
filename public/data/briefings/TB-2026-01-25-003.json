@@ -23,6 +23,7 @@
     "hybrid-cloud",
     "vsphere"
   ],
+  "platforms": [],
   "affected_products": [
     "VMware vCenter Server 8.0 (before 8.0 U3)",
     "VMware vCenter Server 7.0 (before 7.0 U3r)",

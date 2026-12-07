@@ -27,6 +27,9 @@
     "kernel-exploit",
     "exploit-chain"
   ],
+  "platforms": [
+    "macos"
+  ],
   "affected_products": [
     "Apple iOS 18.4 through 18.7",
     "Apple iPadOS 18.4 through 18.7",

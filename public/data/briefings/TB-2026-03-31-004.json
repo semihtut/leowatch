@@ -23,6 +23,9 @@
     "web-server",
     "on-premises"
   ],
+  "platforms": [
+    "microsoft-365"
+  ],
   "affected_products": [
     "Microsoft SharePoint Server Subscription Edition (< 16.0.19127.20442)",
     "Microsoft SharePoint Server 2019 (< 16.0.10417.20083)",

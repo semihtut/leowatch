@@ -23,6 +23,9 @@
     "endpoint-security",
     "enterprise"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Trend Micro Apex Central (on-premise, Windows) - all versions below Build 7190",
     "Trend Micro Apex Central as a Service (check vendor advisory for cloud impact)"

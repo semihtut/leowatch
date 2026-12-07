@@ -18,6 +18,10 @@
     "phishing",
     "identity"
   ],
+  "platforms": [
+    "entra-id",
+    "microsoft-365"
+  ],
   "affected_products": [
     "Microsoft 365",
     "Microsoft Entra ID"

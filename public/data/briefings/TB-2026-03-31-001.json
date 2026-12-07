@@ -24,6 +24,9 @@
     "data-leakage",
     "gateway"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "NetScaler ADC 14.1 before 14.1-66.59",
     "NetScaler Gateway 14.1 before 14.1-66.59",

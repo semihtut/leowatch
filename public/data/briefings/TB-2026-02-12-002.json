@@ -22,6 +22,9 @@
     "cisa-kev",
     "active-exploitation"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "WatchGuard Fireware OS 11.10.2 through 11.12.4 Update1",
     "WatchGuard Fireware OS 12.0 through 12.11.5",

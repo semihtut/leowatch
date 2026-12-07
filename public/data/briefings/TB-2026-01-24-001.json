@@ -26,6 +26,7 @@
     "cloud",
     "virtualization"
   ],
+  "platforms": [],
   "affected_products": [
     "VMware ESXi 7.x and 8.x",
     "VMware Workstation",

@@ -23,6 +23,9 @@
     "espionage",
     "state-sponsored"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "TP-Link SOHO Routers (multiple models)",
     "MikroTik Routers (multiple models)",

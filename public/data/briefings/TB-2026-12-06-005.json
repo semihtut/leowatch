@@ -22,6 +22,10 @@
     "device-code",
     "persistence"
   ],
+  "platforms": [
+    "entra-id",
+    "microsoft-365"
+  ],
   "affected_products": [
     "Microsoft Entra ID",
     "Microsoft 365 (Exchange Online, SharePoint, OneDrive)"

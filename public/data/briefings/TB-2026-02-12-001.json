@@ -26,6 +26,10 @@
     "active-exploitation",
     "windows"
   ],
+  "platforms": [
+    "microsoft-365",
+    "windows"
+  ],
   "affected_products": [
     "Windows 10 (all supported versions)",
     "Windows 11 (25H2, 26H1)",

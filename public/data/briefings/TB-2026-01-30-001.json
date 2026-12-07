@@ -20,6 +20,9 @@
     "cloud",
     "credential-theft"
   ],
+  "platforms": [
+    "gcp"
+  ],
   "affected_products": [
     "Microsoft 365 / Azure AD tenants (targeted victims)",
     "Google Cloud Application Integration (abused service)",

@@ -28,6 +28,9 @@
     "legacy",
     "citrix-netscaler"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "GNU InetUtils telnetd all versions through 2.7",
     "FreeBSD (telnetd component)",

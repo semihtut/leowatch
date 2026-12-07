@@ -21,6 +21,9 @@
     "database",
     "zero-day"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Microsoft SQL Server 2016 (SP3)",
     "Microsoft SQL Server 2017",

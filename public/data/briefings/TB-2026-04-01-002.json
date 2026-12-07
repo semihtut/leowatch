@@ -23,6 +23,9 @@
     "ics-ot",
     "legacy-protocol"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "GNU InetUtils telnetd all versions through 2.7",
     "Debian Linux (inetutils-telnetd)",

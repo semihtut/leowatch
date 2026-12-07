@@ -22,6 +22,7 @@
     "license-management",
     "on-prem"
   ],
+  "platforms": [],
   "affected_products": [
     "Cisco Smart Software Manager On-Prem 9-202502",
     "Cisco Smart Software Manager On-Prem 9-202503",

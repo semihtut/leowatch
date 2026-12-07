@@ -24,6 +24,9 @@
     "endpoint-security",
     "enterprise"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Trend Micro Apex One 2019 (On-Premises, prior to Critical Patch Build 14136)",
     "Trend Micro Apex One as a Service (Trend Vision One Endpoint - Standard Endpoint Protection, auto-mitigated)",

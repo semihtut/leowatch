@@ -24,6 +24,9 @@
     "dll-sideloading",
     "government"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "TrueConf Windows Client 8.1.0 through 8.5.2 (fixed in 8.5.3.884)",
     "Any organization using on-premises TrueConf server deployments"

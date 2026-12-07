@@ -22,6 +22,9 @@
     "cisa-kev",
     "nation-state"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Catalyst SD-WAN Controller (formerly vSmart)",
     "Cisco Catalyst SD-WAN Manager (formerly vManage)",

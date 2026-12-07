@@ -23,6 +23,12 @@
     "react",
     "supply-chain"
   ],
+  "platforms": [
+    "azure",
+    "aws",
+    "gcp",
+    "kubernetes"
+  ],
   "affected_products": [
     "React Server Components packages react-server-dom-webpack, react-server-dom-parcel and react-server-dom-turbopack 19.0.0, 19.1.0, 19.1.1 and 19.2.0",
     "Next.js 14.3.0-canary.77 and later canaries, 15.x and 16.x (App Router) before the patched builds",

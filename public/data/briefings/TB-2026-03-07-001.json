@@ -22,6 +22,7 @@
     "network-security",
     "cameras"
   ],
+  "platforms": [],
   "affected_products": [
     "Hikvision DS-2CD2xx2F-I IP Camera Series",
     "Hikvision DS-2CD2xx0F-I Series",

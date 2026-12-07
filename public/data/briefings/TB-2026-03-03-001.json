@@ -23,6 +23,7 @@
     "privilege-escalation",
     "rce"
   ],
+  "platforms": [],
   "affected_products": [
     "Android OS (all versions with pre-March 2026 patch level)",
     "Qualcomm-powered Android devices (234 affected chipsets)",

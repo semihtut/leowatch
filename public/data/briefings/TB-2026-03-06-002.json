@@ -21,6 +21,7 @@
     "enterprise",
     "cryptography"
   ],
+  "platforms": [],
   "affected_products": [
     "pac4j-jwt versions prior to 4.5.9",
     "pac4j-jwt versions prior to 5.7.9",

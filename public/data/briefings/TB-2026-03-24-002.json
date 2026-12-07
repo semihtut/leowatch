@@ -24,6 +24,9 @@
     "actively-exploited",
     "enterprise-security"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Secure Firewall Management Center (FMC) - versions prior to the March 4, 2026 patch",
     "Enterprise networks managed by vulnerable Cisco FMC deployments"

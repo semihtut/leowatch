@@ -24,6 +24,7 @@
     "enterprise",
     "web-application"
   ],
+  "platforms": [],
   "affected_products": [
     "Spring Boot 4.0.0 through 4.0.3",
     "Spring Boot 3.5.0 through 3.5.10",

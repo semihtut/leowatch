@@ -24,6 +24,9 @@
     "network-infrastructure",
     "actively-exploited"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Secure Firewall Management Center (FMC) - all versions prior to the March 4 2026 security patch",
     "Organizations using Cisco FMC to manage Cisco Secure Firewall (Firepower) appliances",

@@ -24,6 +24,7 @@
     "enterprise",
     "webshell"
   ],
+  "platforms": [],
   "affected_products": [
     "Ivanti Endpoint Manager Mobile (EPMM) 12.7.0.0 and below",
     "Ivanti EPMM 12.6.0.0 and below",

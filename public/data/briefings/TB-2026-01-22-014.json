@@ -24,6 +24,7 @@
     "authentication-bypass",
     "container"
   ],
+  "platforms": [],
   "affected_products": [
     "n8n Self-Hosted (versions < 1.121.0)",
     "n8n Cloud",

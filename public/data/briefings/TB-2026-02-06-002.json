@@ -29,6 +29,7 @@
     "authentication-bypass",
     "hardcoded-credentials"
   ],
+  "platforms": [],
   "affected_products": [
     "SolarWinds Web Help Desk 12.8.8 Hotfix 1 and all prior versions",
     "SolarWinds WHD AjaxProxy / jabsorb JSON-RPC component",

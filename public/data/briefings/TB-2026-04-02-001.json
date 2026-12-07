@@ -22,6 +22,11 @@
     "zero-day",
     "sandbox-escape"
   ],
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
   "affected_products": [
     "Google Chrome < 146.0.7680.177",
     "Microsoft Edge (Chromium-based)",

@@ -23,6 +23,9 @@
     "cloud",
     "enterprise"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "SmarterTools SmarterMail versions prior to Build 9511",
     "SmarterMail Build 9406 and earlier (CVE-2025-52691)",

@@ -20,6 +20,7 @@
     "banking-trojan",
     "remote-access"
   ],
+  "platforms": [],
   "affected_products": [
     "Android devices (all versions supporting Google Gemini)",
     "Google Gemini AI assistant (abused as automation tool)",

@@ -23,6 +23,11 @@
     "azure",
     "gcp"
   ],
+  "platforms": [
+    "azure",
+    "aws",
+    "gcp"
+  ],
   "affected_products": [
     "Chainlit AI Framework (unpatched versions)"
   ],

@@ -22,6 +22,9 @@
     "uem",
     "enterprise"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Ivanti Endpoint Manager (EPM) all versions prior to 2024 SU5",
     "Ivanti Endpoint Manager 2024 SU4 SR1 and earlier"

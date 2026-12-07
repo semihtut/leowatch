@@ -25,6 +25,7 @@
     "state-sponsored",
     "zero-click"
   ],
+  "platforms": [],
   "affected_products": [
     "Zimbra Collaboration Suite (ZCS) 10.0.x before 10.0.18",
     "Zimbra Collaboration Suite (ZCS) 10.1.x before 10.1.13"

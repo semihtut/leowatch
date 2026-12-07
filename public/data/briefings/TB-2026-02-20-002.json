@@ -22,6 +22,7 @@
     "buffer-overflow",
     "network-infrastructure"
   ],
+  "platforms": [],
   "affected_products": [
     "Grandstream GXP1610 VoIP phones (firmware < 1.0.7.81)",
     "Grandstream GXP1615 VoIP phones (firmware < 1.0.7.81)",

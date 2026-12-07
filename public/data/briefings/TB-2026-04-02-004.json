@@ -22,6 +22,9 @@
     "credential-theft",
     "cloud-security"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "axios npm package v1.14.1 (malicious)",
     "axios npm package v0.30.4 (malicious)",

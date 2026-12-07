@@ -22,6 +22,9 @@
     "credential-theft",
     "maintainer-compromise"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "axios npm package version 1.14.1 (any Node.js project)",
     "axios npm package version 0.30.4 (any Node.js project)",

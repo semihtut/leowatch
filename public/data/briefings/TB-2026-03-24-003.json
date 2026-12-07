@@ -23,6 +23,7 @@
     "iam",
     "web-services-manager"
   ],
+  "platforms": [],
   "affected_products": [
     "Oracle Identity Manager versions 12.2.1.4.0 and 14.1.2.1.0",
     "Oracle Web Services Manager versions 12.2.1.4.0 and 14.1.2.1.0",

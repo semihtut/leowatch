@@ -2,7 +2,7 @@
  * Rules for "Developing" news items: early reports that are not yet verified briefings.
  * Owner decisions 2026-12-07: at most 5 a day, cloud first, then actionable, each lives 5 days.
  */
-const { isLowTier, SOURCE_TYPES } = require('./briefing-rules.cjs');
+const { isLowTier, SOURCE_TYPES, validatePlatforms } = require('./briefing-rules.cjs');
 
 const NEWS_FILE = 'public/data/news.json';
 const NEWS_LIFETIME_DAYS = 5;
@@ -42,6 +42,7 @@ function validateNewsItem(item) {
   if (!Array.isArray(item.tags) || item.tags.length > MAX_TAGS || !item.tags.every((t) => isText(t, 40))) {
     errors.push(`tags must be an array of at most ${MAX_TAGS} short strings`);
   }
+  errors.push(...validatePlatforms(item.platforms));
   if (item.promoted_to != null && !BRIEFING_ID.test(item.promoted_to)) {
     errors.push('promoted_to must be null or a briefing id (TB-YYYY-MM-DD-NNN)');
   }

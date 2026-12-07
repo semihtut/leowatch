@@ -23,6 +23,7 @@
     "industrial",
     "scada"
   ],
+  "platforms": [],
   "affected_products": [
     "Rockwell Automation RSLogix 5000 Versions 16 through 20",
     "Rockwell Automation Studio 5000 Logix Designer Versions 21 and later",

@@ -21,6 +21,10 @@
     "misconfiguration",
     "JavaScript-SDK"
   ],
+  "platforms": [
+    "aws",
+    "github"
+  ],
   "affected_products": [
     "AWS CodeBuild CI/CD pipelines",
     "AWS JavaScript SDK (aws-sdk-js)",

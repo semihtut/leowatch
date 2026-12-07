@@ -26,6 +26,9 @@
     "missing-authentication",
     "watchtower"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "SmarterTools SmarterMail versions prior to Build 9511",
     "SmarterMail ConnectToHub API endpoint",

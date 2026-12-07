@@ -21,6 +21,9 @@
     "rce",
     "supply-chain"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds (fixed in 9.3.0.35057)"
   ],

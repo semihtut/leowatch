@@ -23,6 +23,9 @@
     "espionage",
     "southeast-asia"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "TrueConf Client for Windows versions 8.1.0 through 8.5.2"
   ],

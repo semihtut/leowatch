@@ -23,6 +23,9 @@
     "rce",
     "file-exfiltration"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "Visual Studio Code Live Server extension (72 million downloads, unpatched)",
     "Visual Studio Code Code Runner extension (37 million downloads, unpatched)",

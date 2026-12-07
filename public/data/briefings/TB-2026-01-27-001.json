@@ -23,6 +23,7 @@
     "voip",
     "webex"
   ],
+  "platforms": [],
   "affected_products": [
     "Cisco Unified Communications Manager (Unified CM)",
     "Cisco Unified CM Session Management Edition (SME)",

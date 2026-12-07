@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-briefings.cjs && node scripts/check-prerender.cjs",
+    "build": "vite build && node scripts/generate-rss.cjs dist && node scripts/prerender-briefings.cjs && node scripts/check-prerender.cjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "add-briefing": "node scripts/add-briefing.cjs",

@@ -25,6 +25,9 @@
     "unauthenticated",
     "network-infrastructure"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Secure Firewall Management Center (FMC) 6.x (all versions)",
     "Cisco Secure Firewall Management Center (FMC) 7.0.x prior to 7.0.6.3",

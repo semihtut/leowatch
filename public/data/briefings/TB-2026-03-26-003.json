@@ -23,6 +23,9 @@
     "backdoor",
     "trivy"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "LiteLLM 1.82.7 (malicious — removed from PyPI)",
     "LiteLLM 1.82.8 (malicious — removed from PyPI)",

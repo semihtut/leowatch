@@ -23,6 +23,9 @@
     "watchtowr",
     "anomaly-detection"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Juniper Networks PTX Series routers running Junos OS Evolved 25.4R1-EVO through 25.4R1-S1-EVO (pre-patch)",
     "Juniper Networks PTX Series routers running Junos OS Evolved 25.4 releases prior to 25.4R2-EVO"

@@ -24,6 +24,9 @@
     "ci-cd",
     "rust-malware"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "@react-native-community/cli-server-api versions 4.8.0 through 20.0.0-alpha.2",
     "@react-native-community/cli versions 4.8.0 through 20.0.0-alpha.2",

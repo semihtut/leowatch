@@ -22,6 +22,9 @@
     "extortion",
     "golang"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Windows-based enterprise systems",
     "Windows Server environments",

@@ -25,6 +25,7 @@
     "financial-systems",
     "enterprise"
   ],
+  "platforms": [],
   "affected_products": [
     "SAP S/4HANA Private Cloud and On-Premise (S4CORE 102-109)",
     "SAP S/4HANA Financials - General Ledger module",

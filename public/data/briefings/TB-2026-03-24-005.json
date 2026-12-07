@@ -25,6 +25,7 @@
     "iran",
     "unauthenticated"
   ],
+  "platforms": [],
   "affected_products": [
     "Laravel Livewire v3 versions 3.0.0-beta.1 through 3.6.3",
     "All PHP web applications using affected Livewire v3 versions"

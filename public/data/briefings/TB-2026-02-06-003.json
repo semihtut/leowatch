@@ -28,6 +28,7 @@
     "opencv",
     "deserialization"
   ],
+  "platforms": [],
   "affected_products": [
     "vLLM >= 0.8.3 and < 0.14.1 (video-capable multimodal deployments)",
     "OpenCV 4.x with bundled FFmpeg 5.1.x (libopenjp2 JPEG2000 decoder)",

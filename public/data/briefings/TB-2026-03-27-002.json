@@ -23,6 +23,9 @@
     "supply-chain",
     "ci-cd"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "GitLab Community Edition (CE) 7.11 through 18.8.6",
     "GitLab Enterprise Edition (EE) 7.11 through 18.8.6",

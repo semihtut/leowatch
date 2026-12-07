@@ -25,6 +25,11 @@
     "skia",
     "rce"
   ],
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
   "affected_products": [
     "Google Chrome (all versions prior to 146.0.7680.75)",
     "Microsoft Edge (all versions prior to 126.0.2592.68)",

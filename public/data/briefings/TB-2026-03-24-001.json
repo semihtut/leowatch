@@ -23,6 +23,7 @@
     "supply-chain",
     "rag-pipeline"
   ],
+  "platforms": [],
   "affected_products": [
     "Langflow open-source AI agent and RAG pipeline platform versions up to and including 1.8.1",
     "Any cloud or self-hosted deployment exposing the Langflow API to the internet"

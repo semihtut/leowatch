@@ -12,6 +12,7 @@
       "saas",
       "data-breach"
     ],
+    "platforms": [],
     "sources": [
       {
         "name": "BleepingComputer",
@@ -34,6 +35,9 @@
       "microsoft",
       "exchange",
       "zero-day"
+    ],
+    "platforms": [
+      "microsoft-365"
     ],
     "sources": [
       {
@@ -58,6 +62,7 @@
       "exploited",
       "open-source"
     ],
+    "platforms": [],
     "sources": [
       {
         "name": "BleepingComputer",
@@ -87,6 +92,7 @@
       "data-breach",
       "fintech"
     ],
+    "platforms": [],
     "sources": [
       {
         "name": "Cybersecurity360",

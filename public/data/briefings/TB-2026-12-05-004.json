@@ -21,6 +21,9 @@
     "authentication-bypass",
     "devops"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "JetBrains TeamCity On-Premises before 2026.1.7",
     "JetBrains TeamCity On-Premises 2026.2.x before 2026.2.3"

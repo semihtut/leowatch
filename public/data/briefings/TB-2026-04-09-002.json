@@ -23,6 +23,10 @@
     "data-exfiltration",
     "rce"
   ],
+  "platforms": [
+    "windows",
+    "macos"
+  ],
   "affected_products": [
     "Adobe Acrobat Reader DC prior to version 25.001.21288",
     "Adobe Acrobat DC prior to version 25.001.21288",

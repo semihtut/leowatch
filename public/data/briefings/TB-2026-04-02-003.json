@@ -24,6 +24,7 @@
     "iam",
     "enterprise"
   ],
+  "platforms": [],
   "affected_products": [
     "Oracle Identity Manager 12.2.1.4.0",
     "Oracle Identity Manager 14.1.2.1.0",

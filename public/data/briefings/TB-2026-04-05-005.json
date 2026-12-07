@@ -26,6 +26,7 @@
     "government",
     "bash-injection"
   ],
+  "platforms": [],
   "affected_products": [
     "Ivanti Endpoint Manager Mobile (EPMM) 12.5.0.0",
     "Ivanti Endpoint Manager Mobile (EPMM) 12.5.1.0",

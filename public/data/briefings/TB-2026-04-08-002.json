@@ -23,6 +23,7 @@
     "supply-chain",
     "unauthenticated"
   ],
+  "platforms": [],
   "affected_products": [
     "Flowise AI Agent Builder >= 2.2.7-patch.1 and < 3.0.6"
   ],

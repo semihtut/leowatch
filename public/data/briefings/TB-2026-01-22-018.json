@@ -25,6 +25,9 @@
     "admission-controller",
     "cluster-takeover"
   ],
+  "platforms": [
+    "kubernetes"
+  ],
   "affected_products": [
     "Ingress NGINX Controller < 1.11.5",
     "Ingress NGINX Controller 1.12.0",

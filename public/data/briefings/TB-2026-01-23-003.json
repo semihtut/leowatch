@@ -22,6 +22,9 @@
     "data-exfiltration",
     "RBAC-bypass"
   ],
+  "platforms": [
+    "kubernetes"
+  ],
   "affected_products": [
     "External Secrets Operator < 1.2.0",
     "Kubernetes clusters using external-secrets",

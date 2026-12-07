@@ -22,6 +22,9 @@
     "solana-c2",
     "transitive-dependency"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "Open VSX extension registry and any IDE consuming Open VSX extensions (Eclipse Theia, VSCodium, Gitpod, OpenVSCode Server)",
     "72 identified malicious Open VSX extensions mimicking popular developer utilities including linters, formatters, code runners, and AI coding assistants",

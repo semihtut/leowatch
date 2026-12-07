@@ -25,6 +25,7 @@
     "ai-malware",
     "middle-east"
   ],
+  "platforms": [],
   "affected_products": [
     "Microsoft Office (macro-based phishing delivery)",
     "AnyDesk Remote Desktop Software",

@@ -23,6 +23,7 @@
     "cryptominer",
     "supply-chain"
   ],
+  "platforms": [],
   "affected_products": [
     "Craft CMS 3.0.0-RC1 through 3.9.14",
     "Craft CMS 4.0.0-RC1 through 4.14.14",

@@ -22,6 +22,9 @@
     "eol-device",
     "cisa-kev"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "D-Link DSL-2740R",
     "D-Link DSL-2640B",

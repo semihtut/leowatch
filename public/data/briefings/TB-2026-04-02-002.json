@@ -23,6 +23,7 @@
     "content-type-confusion",
     "active-exploitation"
   ],
+  "platforms": [],
   "affected_products": [
     "n8n versions 1.65.0 through 1.120.4",
     "n8n (self-hosted deployments only)"

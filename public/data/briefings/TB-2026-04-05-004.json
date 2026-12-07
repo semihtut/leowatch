@@ -24,6 +24,9 @@
     "vpn",
     "network-security"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "F5 BIG-IP APM 17.5.0 – 17.5.1",
     "F5 BIG-IP APM 17.1.0 – 17.1.2",

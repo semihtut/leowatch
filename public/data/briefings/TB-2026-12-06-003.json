@@ -20,6 +20,9 @@
     "firewall",
     "kubernetes"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "Linux kernel from 2.6.15 before 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1",
     "Distribution kernels: RHEL, Ubuntu, Debian, SUSE, Amazon Linux (fix status varies)"

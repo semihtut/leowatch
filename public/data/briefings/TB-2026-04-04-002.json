@@ -23,6 +23,7 @@
     "infrastructure",
     "hardware"
   ],
+  "platforms": [],
   "affected_products": [
     "Cisco UCS C-Series M5 Rack Servers (standalone mode, IMC 4.3 and earlier)",
     "Cisco UCS C-Series M6 Rack Servers (standalone mode, IMC 4.3 and 6.0)",

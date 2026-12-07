@@ -18,6 +18,7 @@
     "incident-reporting",
     "critical-infrastructure"
   ],
+  "platforms": [],
   "affected_products": [
     "UK public sector bodies, including schools, councils and NHS hospitals (payment ban)",
     "UK critical national infrastructure providers, notified directly by government (payment ban)",

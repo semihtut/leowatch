@@ -24,6 +24,7 @@
     "internal-network",
     "active-exploitation"
   ],
+  "platforms": [],
   "affected_products": [
     "Omnissa (VMware) Workspace ONE UEM 20.0.8 prior to 20.0.8.37",
     "Omnissa (VMware) Workspace ONE UEM 20.11.0 prior to 20.11.0.40",

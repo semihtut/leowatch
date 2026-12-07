@@ -21,6 +21,9 @@
     "on-premises",
     "improper-input-validation"
   ],
+  "platforms": [
+    "microsoft-365"
+  ],
   "affected_products": [
     "Microsoft SharePoint Server 2016",
     "Microsoft SharePoint Server 2019",

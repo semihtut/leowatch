@@ -23,6 +23,9 @@
     "file-upload",
     "webshell"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Progress ShareFile Storage Zones Controller 5.x (prior to 5.12.4)"
   ],

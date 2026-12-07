@@ -245,6 +245,7 @@ test('CLI prints the ids, and exits 1 on failure', (t) => {
   for (const lib of ['briefing-rules.cjs', 'news-rules.cjs']) {
     write(repo, `scripts/lib/${lib}`, fs.readFileSync(path.join(__dirname, 'lib', lib), 'utf8'));
   }
+  write(repo, 'src/data/platforms.json', fs.readFileSync(path.join(__dirname, '../src/data/platforms.json'), 'utf8'));
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'add script');
   git(repo, 'push', '-q', 'origin', 'main');
@@ -379,6 +380,7 @@ const newsItem = (id, overrides = {}) => ({
   why_it_matters: 'It targets cloud sign-in flows.',
   cloud: true,
   action: null,
+  platforms: ['azure'],
   tags: ['cloud'],
   sources: [{ name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/news/x/', date: id.slice(3, 13), type: 'News' }],
   promoted_to: null,

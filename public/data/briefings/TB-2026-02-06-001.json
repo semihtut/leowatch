@@ -24,6 +24,10 @@
     "lotus-blossom",
     "espionage"
   ],
+  "platforms": [
+    "github",
+    "windows"
+  ],
   "affected_products": [
     "Notepad++ versions prior to 8.8.9",
     "WinGUp (Generic Updater / GUP) component",

@@ -24,6 +24,7 @@
     "supply-chain",
     "api-token"
   ],
+  "platforms": [],
   "affected_products": [
     "Gradio Python package 4.16.0 through 6.5.x",
     "Any application using gr.LoginButton or Gradio OAuth integration outside Hugging Face Spaces"

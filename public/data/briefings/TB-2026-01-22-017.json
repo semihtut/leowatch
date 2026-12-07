@@ -20,6 +20,11 @@
     "data-exfiltration",
     "extortion"
   ],
+  "platforms": [
+    "azure",
+    "entra-id",
+    "windows"
+  ],
   "affected_products": [
     "Microsoft Azure hybrid environments",
     "Microsoft Entra ID (Azure AD)",

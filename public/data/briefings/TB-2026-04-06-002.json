@@ -22,6 +22,7 @@
     "observability",
     "low-privilege"
   ],
+  "platforms": [],
   "affected_products": [
     "Grafana OSS 11.6.0 - 11.6.13",
     "Grafana Enterprise 11.6.0 - 11.6.13",

@@ -22,6 +22,9 @@
     "linux",
     "legacy-protocol"
   ],
+  "platforms": [
+    "linux"
+  ],
   "affected_products": [
     "GNU InetUtils 1.9.3 through 2.7",
     "Debian (all versions shipping inetutils-telnetd)",

@@ -24,6 +24,9 @@
     "credential-theft",
     "LLM"
   ],
+  "platforms": [
+    "aws"
+  ],
   "affected_products": [
     "Chainlit < 2.9.4",
     "AI applications built on Chainlit framework",

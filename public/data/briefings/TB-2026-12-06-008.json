@@ -21,6 +21,7 @@
     "sso",
     "identity"
   ],
+  "platforms": [],
   "affected_products": [
     "OpenSAML C++ library before 3.3.2",
     "Shibboleth Service Provider (SP) using OpenSAML C++ before 3.3.2 (Windows: SP before 3.6.1); the researcher reports all SP releases back to 2.0.0",

@@ -23,6 +23,9 @@
     "authenticated",
     "data-protection"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Veeam Backup & Replication 12.x (all versions before 12.3.2.4465)",
     "Veeam Backup & Replication 13.x (all versions before 13.0.1.2067)"

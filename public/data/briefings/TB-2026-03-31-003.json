@@ -23,6 +23,7 @@
     "python",
     "patch-bypass"
   ],
+  "platforms": [],
   "affected_products": [
     "Langflow versions prior to and including 1.8.1",
     "Langflow 1.9.0 (JFrog reports patch bypass still possible)",

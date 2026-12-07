@@ -22,6 +22,7 @@
     "xss",
     "cisa-kev"
   ],
+  "platforms": [],
   "affected_products": [
     "Roundcube Webmail 1.1.0 through 1.5.9 (CVE-2025-49113)",
     "Roundcube Webmail 1.6.0 through 1.6.10 (CVE-2025-49113)",

@@ -22,6 +22,7 @@
     "deserialization",
     "state-sponsored"
   ],
+  "platforms": [],
   "affected_products": [
     "React 19.0, 19.1.0, 19.1.1, 19.2.0",
     "Next.js 15.x with App Router",

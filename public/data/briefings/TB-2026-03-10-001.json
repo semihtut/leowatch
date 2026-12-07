@@ -22,6 +22,7 @@
     "supply-chain",
     "active-exploitation"
   ],
+  "platforms": [],
   "affected_products": [
     "SolarWinds Web Help Desk 12.8.7 and all prior versions"
   ],

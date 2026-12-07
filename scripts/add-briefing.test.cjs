@@ -14,10 +14,11 @@ test('exits 1 when adding fails unexpectedly', (t) => {
   fs.copyFileSync(path.join(__dirname, 'add-briefing.cjs'), script);
   fs.mkdirSync(path.join(root, 'scripts/lib'));
   fs.copyFileSync(path.join(__dirname, 'lib/briefing-rules.cjs'), path.join(root, 'scripts/lib/briefing-rules.cjs'));
+  fs.cpSync(path.join(__dirname, '../src/data'), path.join(root, 'src/data'), { recursive: true });
   const input = path.join(root, 'input.json');
   fs.writeFileSync(input, JSON.stringify({
     briefing_id: 'TB-2026-01-02-001', title: 't', headline: 'h', generated_date: '2026-01-02', status: 's',
-    severity: { level: 'High' }, cves: [], tags: [], affected_products: [], sources_analyzed: 8,
+    severity: { level: 'High' }, cves: [], tags: [], platforms: [], affected_products: [], sources_analyzed: 8,
     sources: Array.from({ length: 8 }, (_, i) => ({
       name: `s${i}`, url: `https://s${i}.example.com/`, date: '2026-01-02', type: 'Vendor Advisory',
     })), timeline: [], mitre_attack: {}, detection_guidance: {}, immediate_actions: [],
@@ -37,6 +38,7 @@ test('--validate-only checks a briefing and writes nothing', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'add-briefing-vo-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.cpSync(path.join(__dirname), path.join(root, 'scripts'), { recursive: true });
+  fs.cpSync(path.join(__dirname, '../src/data'), path.join(root, 'src/data'), { recursive: true });
   const data = path.join(root, 'public/data/briefings');
   fs.mkdirSync(data, { recursive: true });
   fs.writeFileSync(path.join(data, 'index.json'), '["TB-2026-01-01-001"]');
@@ -46,7 +48,7 @@ test('--validate-only checks a briefing and writes nothing', (t) => {
   const before = snapshot();
   const base = {
     briefing_id: 'TB-2026-01-02-001', title: 't', headline: 'h', generated_date: '2026-01-02', status: 's',
-    severity: { level: 'High' }, cves: [], tags: [], affected_products: [], sources_analyzed: 8,
+    severity: { level: 'High' }, cves: [], tags: [], platforms: [], affected_products: [], sources_analyzed: 8,
     sources: Array.from({ length: 8 }, (_, i) => ({
       name: `s${i}`, url: `https://s${i}.example.com/`, date: '2026-01-02', type: 'Vendor Advisory',
     })), timeline: [], mitre_attack: {}, detection_guidance: {}, immediate_actions: [],

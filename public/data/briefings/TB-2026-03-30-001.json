@@ -21,6 +21,9 @@
     "steganography",
     "python"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "telnyx Python SDK 4.87.1",
     "telnyx Python SDK 4.87.2",

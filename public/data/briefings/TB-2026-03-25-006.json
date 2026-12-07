@@ -25,6 +25,9 @@
     "network-security",
     "vpn"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Citrix NetScaler ADC 14.1 (before 14.1-66.59)",
     "Citrix NetScaler Gateway 14.1 (before 14.1-66.59)",

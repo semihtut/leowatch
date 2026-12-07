@@ -18,6 +18,7 @@
     "sweden",
     "cryptography"
   ],
+  "platforms": [],
   "affected_products": [
     "Systems using public-key cryptography such as TLS, certificates and software signing"
   ],

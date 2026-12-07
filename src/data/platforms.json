@@ -1,0 +1,13 @@
+[
+  { "id": "azure", "label": "Azure", "description": "Azure services and the Azure control plane: App Service, API Management, Key Vault, storage, managed identities." },
+  { "id": "entra-id", "label": "Entra ID", "description": "Microsoft Entra ID identity: sign-ins, device code and token theft, Conditional Access, app registrations." },
+  { "id": "microsoft-365", "label": "Microsoft 365", "description": "Exchange, Outlook, Teams, SharePoint and OneDrive, online and on-premises." },
+  { "id": "aws", "label": "AWS", "description": "Amazon Web Services: IAM keys, EC2 and IMDS, S3, CloudTrail and AWS-hosted services." },
+  { "id": "gcp", "label": "Google Cloud", "description": "Google Cloud: service accounts, GKE, Cloud Storage and Google-hosted services." },
+  { "id": "kubernetes", "label": "Kubernetes", "description": "Kubernetes, container runtimes and container images." },
+  { "id": "github", "label": "CI/CD and packages", "description": "GitHub, GitLab and CI/CD pipelines, npm, PyPI and other package supply chains." },
+  { "id": "windows", "label": "Windows", "description": "Windows clients and servers, Active Directory and Windows software." },
+  { "id": "linux", "label": "Linux", "description": "Linux kernels, distributions and Linux server software." },
+  { "id": "macos", "label": "macOS and iOS", "description": "Apple macOS and iOS devices and software." },
+  { "id": "network-edge", "label": "Network edge", "description": "Firewalls, VPNs, gateways and other internet-facing appliances." }
+]

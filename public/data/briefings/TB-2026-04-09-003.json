@@ -22,6 +22,9 @@
     "cloud-credentials",
     "waveshaper"
   ],
+  "platforms": [
+    "github"
+  ],
   "affected_products": [
     "npm (JavaScript) ecosystem — malicious packages including dev-log-core, logger-base, logkitx, pino-debugger",
     "PyPI (Python) ecosystem — malicious packages including logutilkit, apachelicense, fluxhttp, license-utils-kit",

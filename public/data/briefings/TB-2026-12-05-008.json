@@ -20,6 +20,7 @@
     "phishing",
     "pii"
   ],
+  "platforms": [],
   "affected_products": [
     "Woolworths Group customer database (Australia)",
     "Everyday Rewards members and card numbers",

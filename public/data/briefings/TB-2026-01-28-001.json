@@ -23,6 +23,10 @@
     "enterprise",
     "cloud"
   ],
+  "platforms": [
+    "microsoft-365",
+    "windows"
+  ],
   "affected_products": [
     "Microsoft Office 2016",
     "Microsoft Office 2019",

@@ -23,6 +23,7 @@
     "critical-infrastructure",
     "supply-chain"
   ],
+  "platforms": [],
   "affected_products": [
     "PTC Windchill PDMLink 11.0 M030",
     "PTC Windchill PDMLink 11.1 M020",

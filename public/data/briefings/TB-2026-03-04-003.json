@@ -21,6 +21,7 @@
     "ssrf",
     "enterprise-ecm"
   ],
+  "platforms": [],
   "affected_products": [
     "Hyland Alfresco Transformation Service (Enterprise) versions prior to 4.2.3",
     "Alfresco Community Transform Core versions prior to 5.2.4"

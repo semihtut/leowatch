@@ -23,6 +23,7 @@
     "cisa-kev",
     "actively-exploited"
   ],
+  "platforms": [],
   "affected_products": [
     "PingIDM 7.3.0-7.3.3 and 7.4.0-7.4.3",
     "PingIDM 7.5.0-7.5.3",

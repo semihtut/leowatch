@@ -22,6 +22,9 @@
     "social-engineering",
     "saas"
   ],
+  "platforms": [
+    "entra-id"
+  ],
   "affected_products": [
     "Okta Identity Cloud",
     "Microsoft Entra ID (Azure AD)",

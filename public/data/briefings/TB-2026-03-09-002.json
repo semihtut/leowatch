@@ -23,6 +23,9 @@
     "webshell",
     "lateral-movement"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Catalyst SD-WAN Manager (vManage) prior to 20.9.8.2",
     "Cisco Catalyst SD-WAN Manager 20.12.x prior to 20.12.6.1",

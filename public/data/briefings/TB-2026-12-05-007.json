@@ -28,6 +28,7 @@
     "active-directory",
     "voip"
   ],
+  "platforms": [],
   "affected_products": [
     "Mitel MiCollab 10.3 (10.3.0.18) and earlier - Audio, Web and Video Conferencing (AWV) component"
   ],

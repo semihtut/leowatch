@@ -24,6 +24,9 @@
     "Microsoft",
     "actively-exploited"
   ],
+  "platforms": [
+    "azure"
+  ],
   "affected_products": [
     "Azure API Management Developer tier (classic)",
     "Azure API Management Basic tier (classic)",

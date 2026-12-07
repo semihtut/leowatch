@@ -22,6 +22,7 @@
     "authenticated",
     "supply-chain"
   ],
+  "platforms": [],
   "affected_products": [
     "PostgreSQL 14 before 14.22",
     "PostgreSQL 15 before 15.17",

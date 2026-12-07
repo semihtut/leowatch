@@ -21,6 +21,7 @@
     "cisa-kev",
     "cloud-infrastructure"
   ],
+  "platforms": [],
   "affected_products": [
     "VMware Aria Operations 8.x (prior to 8.18.6)",
     "VMware Cloud Foundation Operations 9.x (prior to 9.0.2.0)",

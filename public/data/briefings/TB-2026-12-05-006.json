@@ -23,6 +23,7 @@
     "ssrf",
     "open-source"
   ],
+  "platforms": [],
   "affected_products": [
     "OSGeo GeoServer 2.27.6 and earlier",
     "OSGeo GeoServer 2.28.0 through 2.28.5",

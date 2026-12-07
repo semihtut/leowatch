@@ -21,6 +21,7 @@
     "ebpf",
     "nation-state"
   ],
+  "platforms": [],
   "affected_products": [
     "Government ministries and agencies worldwide (37 countries confirmed breached)",
     "Critical infrastructure operators (telecommunications, energy, water)",

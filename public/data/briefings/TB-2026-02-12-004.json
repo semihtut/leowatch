@@ -22,6 +22,9 @@
     "enterprise",
     "poc-available"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Fortinet FortiClientEMS 7.4.4",
     "Organizations using FortiClientEMS for endpoint management",

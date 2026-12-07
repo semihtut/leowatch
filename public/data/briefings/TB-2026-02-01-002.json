@@ -23,6 +23,7 @@
     "web",
     "supply-chain"
   ],
+  "platforms": [],
   "affected_products": [
     "WordPress Modular DS plugin versions 2.5.1 and earlier (CVE-2026-23550)",
     "WordPress Modular DS plugin versions prior to 2.6.0 (CVE-2026-23800)"

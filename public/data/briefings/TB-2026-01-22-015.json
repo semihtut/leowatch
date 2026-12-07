@@ -22,6 +22,7 @@
     "zlib",
     "CISA-KEV"
   ],
+  "platforms": [],
   "affected_products": [
     "MongoDB Server 8.2.0 - 8.2.2",
     "MongoDB Server 8.0.0 - 8.0.16",

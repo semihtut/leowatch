@@ -23,6 +23,9 @@
     "firewall",
     "cloud"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "FortiOS (all versions with FortiCloud SSO enabled)",
     "FortiManager (with FortiCloud SSO enabled)",

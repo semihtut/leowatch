@@ -20,6 +20,7 @@
     "chrome",
     "pqc"
   ],
+  "platforms": [],
   "affected_products": [
     "Public TLS certificates that chain to a CA key using ECDSA P-256",
     "Google Chrome (certificate trust from 2027-03-15)"

@@ -22,6 +22,9 @@
     "rce",
     "network-security"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Secure Firewall Management Center (FMC) 6.4.0.x",
     "Cisco Secure Firewall Management Center (FMC) 7.0.x",

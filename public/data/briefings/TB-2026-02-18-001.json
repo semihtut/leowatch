@@ -21,6 +21,7 @@
     "hardcoded-credentials",
     "vmware"
   ],
+  "platforms": [],
   "affected_products": [
     "Dell RecoverPoint for Virtual Machines (all versions prior to 6.0.3.1 HF1)",
     "Dell RecoverPoint for VMs 5.3 SP2",

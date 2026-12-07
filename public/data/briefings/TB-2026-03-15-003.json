@@ -23,6 +23,9 @@
     "critical-infrastructure",
     "uat-8616"
   ],
+  "platforms": [
+    "network-edge"
+  ],
   "affected_products": [
     "Cisco Catalyst SD-WAN Controller (formerly vSmart) all versions prior to 20.9.8.2",
     "Cisco Catalyst SD-WAN Manager (formerly vManage) all versions prior to 20.9.8.2",

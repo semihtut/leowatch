@@ -23,6 +23,11 @@
     "cisa-kev",
     "chromium"
   ],
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
   "affected_products": [
     "Google Chrome < 146.0.7680.177 (Windows/macOS)",
     "Google Chrome < 146.0.7680.177 (Linux)",

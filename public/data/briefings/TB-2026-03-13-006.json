@@ -23,6 +23,9 @@
     "jwt",
     "base64"
   ],
+  "platforms": [
+    "windows"
+  ],
   "affected_products": [
     "Microsoft .NET 9.0 (all versions before 9.0.14)",
     "Microsoft .NET 10.0 (all versions before 10.0.4)",
