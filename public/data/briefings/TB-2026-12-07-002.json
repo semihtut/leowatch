@@ -1,0 +1,204 @@
+{
+  "briefing_id": "TB-2026-12-07-002",
+  "title": "VMSA-2026-0011: Broadcom patches 23 VMware flaws including a vCenter vmdir authentication bypass (CVE-2026-123903, CVSS 9.8) with a public PoC and two ESX host code-execution bugs; Google Cloud VMware Engine affected",
+  "headline": "VMware vCenter flaw lets attackers skip login, and a public exploit exists",
+  "generated_date": "2026-12-07",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.8,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-123903",
+    "CVE-2026-123910",
+    "CVE-2026-123911",
+    "CVE-2026-123912",
+    "CVE-2026-123904"
+  ],
+  "tags": [
+    "cloud",
+    "vmware",
+    "vcenter",
+    "esxi",
+    "authentication-bypass",
+    "gcp"
+  ],
+  "affected_products": [
+    "VMware vCenter 9.1.x, 9.0.x and 8.0 (fixed in 9.1.2, 9.0.2.0300 and 8.0 U3m)",
+    "VMware ESX 9.1.x, 9.0.x and 8.0 (fixed in ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133 and ESXi80U3m-25926933)",
+    "VMware Cloud Foundation and vSphere Foundation 9.x and 5.x (Rapid7: 5.x fixed in 5.2.5)",
+    "VMware Telco Cloud Platform and Telco Cloud Infrastructure",
+    "VMware Workstation, Fusion, Tools and Avi Load Balancer",
+    "Google Cloud VMware Engine (GCP-2026-091)"
+  ],
+  "sources_analyzed": 7,
+  "sources": [
+    {
+      "name": "Broadcom: VMSA-2026-0011, VMware ESX, vCenter, Workstation, Fusion and Avi Load Balancer updates",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+      "date": "2026-11-24",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "VMware (GitHub): VMSA-2026-0011 questions and answers",
+      "url": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0011/README.md",
+      "date": "2026-11-24",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Google Cloud: Security bulletin GCP-2026-091",
+      "url": "https://docs.cloud.google.com/support/bulletins/index#gcp-2026-091",
+      "date": "2026-11-25",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org: CVE-2026-123903 record (CNA: VMware)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123903",
+      "date": "2026-11-26",
+      "type": "Government"
+    },
+    {
+      "name": "Rapid7: CVE-2026-123903, critical VMware Directory Service authentication bypass affects vCenter",
+      "url": "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter",
+      "date": "2026-11-25",
+      "type": "Research"
+    },
+    {
+      "name": "CSA Singapore: Alert AL-2026-171",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-171/",
+      "date": "2026-11-27",
+      "type": "Government"
+    },
+    {
+      "name": "CSO Online: Broadcom issues fixes for 23 new VMware flaws, three critical",
+      "url": "https://www.csoonline.com/article/4253329/broadcom-issues-fixes-for-23-new-vmware-flaws-three-critical.html",
+      "date": "2026-11-25",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-19",
+      "event": "Broadcom discloses CVE-2026-123890, an earlier vCenter vmdir authentication bypass (advisory 39495)"
+    },
+    {
+      "date": "2026-11-20",
+      "event": "CISA adds CVE-2026-123890 to KEV with a 2026-11-23 due date; this is a different CVE from CVE-2026-123903"
+    },
+    {
+      "date": "2026-11-24",
+      "event": "Broadcom publishes VMSA-2026-0011 covering 23 CVEs across vCenter, ESX, Workstation, Fusion, Tools and Avi Load Balancer"
+    },
+    {
+      "date": "2026-11-25",
+      "event": "Google Cloud publishes GCP-2026-091 for VMware Engine; Rapid7 reports a public proof of concept for CVE-2026-123903 and confirms it bypasses authentication"
+    },
+    {
+      "date": "2026-11-26",
+      "event": "CVE-2026-123903 and the other records are published on CVE.org and NVD"
+    },
+    {
+      "date": "2026-11-27",
+      "event": "Singapore's CSA issues alert AL-2026-171"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Broadcom released fixes for 23 VMware vulnerabilities on 24 November 2026. The most serious, CVE-2026-123903 (CVSS 9.8), is in vCenter's directory service (vmdir): anyone who can reach vCenter over the network can bypass the login and get unauthorised access, and Broadcom lists no workaround. Rapid7 says a public proof of concept exists and that it confirmed the bypass works, but no exploitation in the wild has been reported and the CVE is not in CISA KEV as of 2026-12-07. Two ESX bugs, CVE-2026-123910 and CVE-2026-123911 (both CVSS 9.8 per CSA Singapore), let an attacker with network access to an ESX host run code on it. This arrives days after a different vCenter vmdir bypass, CVE-2026-123890, was added to CISA KEV on 20 November as actively exploited.",
+    "who_is_affected": "Organisations running vCenter 8.0, 9.0 or 9.1 and ESX 8.0, 9.0 or 9.1, including VMware Cloud Foundation, vSphere Foundation and Telco Cloud deployments, and customers of Google Cloud VMware Engine, where Google's bulletin covers the update. ESX 7.0 has no fix listed; Broadcom tells customers with extended support to contact support. Workstation, Fusion, Tools and Avi Load Balancer users have lower-severity fixes in the same advisory.",
+    "what_attackers_do": "Step 1: An attacker finds a vCenter whose directory service is reachable on the network; no credentials are needed. Step 2: Using the public proof of concept, they bypass vCenter authentication and get unauthorised access to the management plane. Step 3: From vCenter they can reach every host and VM it manages. Step 4: Separately, with network access to an ESX host's I/O filter service, CVE-2026-123910 or CVE-2026-123911 can give code execution on the host itself. Step 5: A VM administrator can use CVE-2026-123912 in the virtual USB controller to run code in the host's VMX process, which stays inside the VMX sandbox on ESX.",
+    "what_you_should_do": [
+      "Patch vCenter now to 9.1.2, 9.0.2.0300 or 8.0 U3m; Broadcom lists no workaround for CVE-2026-123903",
+      "Patch ESX to ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133 or ESXi80U3m-25926933",
+      "Make sure vCenter and ESX management interfaces are reachable only from a dedicated admin network, never from the internet or general user networks",
+      "On Google Cloud VMware Engine, follow GCP-2026-091 and confirm when your private cloud has been updated",
+      "If you have not yet applied the fix for the KEV-listed CVE-2026-123890, treat both vCenter bypasses as one emergency change"
+    ],
+    "why_this_is_serious": "vCenter controls the whole virtual estate, so a login bypass there gives an attacker the keys to every VM it manages, a favourite route for ransomware groups that encrypt ESX hosts. A public proof of concept and a sibling flaw already exploited in the wild make quick weaponisation likely. Rapid7 notes that vCenter updates cannot use Quick Patch, so teams should plan an out-of-cycle change."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Network access to vCenter vmdir is enough to bypass authentication (Intelleo mapping)"
+      },
+      {
+        "tactic": "Lateral Movement",
+        "technique_id": "T1210",
+        "technique_name": "Exploitation of Remote Services",
+        "description": "ESX I/O filter service flaws give code execution on hosts over the network (Intelleo mapping)"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1611",
+        "technique_name": "Escape to Host",
+        "description": "XHCI USB controller bug lets a VM admin run code in the host VMX process (Intelleo mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "None of the sources publishes IOCs, log indicators or hunting queries for the CVE-2026-123903 exploit. Rapid7's detection rules and checks are for its customers only. Watch vCenter authentication and directory-service activity, and restrict who can reach it.",
+    "log_sources": [
+      {
+        "source": "vCenter vmdir and SSO logs",
+        "description": "Directory-service connections and binds from hosts outside the admin network",
+        "priority": "Critical"
+      },
+      {
+        "source": "vCenter events and tasks",
+        "description": "New administrators, role changes, VM exports or snapshot downloads that no admin made",
+        "priority": "High"
+      },
+      {
+        "source": "Network flow logs around the management network",
+        "description": "LDAP (389/636) or HTTPS connections to vCenter and ESX from unexpected sources",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Directory-service access from non-admin networks",
+        "description": "Possible authentication bypass attempts against vmdir",
+        "log_field": "dest_port IN (389,636) AND dest_host='vcenter' AND src_net NOT IN admin_nets",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unexpected privileged account or role creation in vCenter",
+        "description": "Follow-on activity after a bypass",
+        "log_field": "event_type IN ('UserCreatedEvent','RoleAddedEvent','PermissionAddedEvent')",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Patch vCenter",
+      "description": "Apply 9.1.2, 9.0.2.0300 or 8.0 U3m. No workaround exists for CVE-2026-123903.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Patch ESX hosts",
+      "description": "Apply ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133 or ESXi80U3m-25926933. Until then, restrict network access to the ESX I/O filter service, which Broadcom says covers only part of the issue.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Lock down management access",
+      "description": "Allow vCenter and ESX management only from a dedicated admin network or jump host.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Reduce VM-side exposure",
+      "description": "Remove virtual XHCI USB controllers from VMs that do not need them (CVE-2026-123912) and keep vDS security policies set to Reject (CVE-2026-123909).",
+      "command": null
+    }
+  ]
+}

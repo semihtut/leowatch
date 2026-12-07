@@ -1,0 +1,210 @@
+{
+  "briefing_id": "TB-2026-12-07-001",
+  "title": "React2Keys: automated campaign exploits React2Shell (CVE-2025-55182) on unpatched Next.js servers to harvest AWS, Azure, GCP, AI-platform, GitHub and database credentials",
+  "headline": "Automated campaign hits unpatched Next.js apps to steal cloud and AI keys",
+  "generated_date": "2026-12-07",
+  "status": "ACTIVE",
+  "featured": true,
+  "severity": {
+    "level": "Critical",
+    "cvss": 10,
+    "cisa_kev": true,
+    "exploited_in_wild": true,
+    "cisa_deadline": "2025-12-12"
+  },
+  "cves": [
+    "CVE-2025-55182"
+  ],
+  "tags": [
+    "cloud",
+    "actively-exploited",
+    "credential-theft",
+    "nextjs",
+    "react",
+    "supply-chain"
+  ],
+  "affected_products": [
+    "React Server Components packages react-server-dom-webpack, react-server-dom-parcel and react-server-dom-turbopack 19.0.0, 19.1.0, 19.1.1 and 19.2.0",
+    "Next.js 14.3.0-canary.77 and later canaries, 15.x and 16.x (App Router) before the patched builds",
+    "Cloud workloads running those apps on AWS (including EKS), Azure and GCP, whose environment variables, metadata services and credential files hold secrets"
+  ],
+  "sources_analyzed": 6,
+  "sources": [
+    {
+      "name": "CloudSEK: React2Keys, React2Shell exploited for AI-powered credential theft",
+      "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft",
+      "date": "2026-11-30",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: AI-powered React2Keys campaign steals secrets from 400 organizations",
+      "url": "https://bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations",
+      "date": "2026-11-30",
+      "type": "News"
+    },
+    {
+      "name": "React team: Critical Security Vulnerability in React Server Components",
+      "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+      "date": "2025-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Vercel: Summary of CVE-2025-55182",
+      "url": "https://vercel.com/changelog/summary-of-CVE-2025-55182",
+      "date": "2025-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA: CISA adds one Known Exploited Vulnerability to catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2025/12/05/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "date": "2025-12-05",
+      "type": "Government"
+    },
+    {
+      "name": "CVE.org: CVE-2025-55182 record (CNA: Meta)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2025-55182",
+      "date": "2025-12-03",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-12-03",
+      "event": "React discloses CVE-2025-55182 (React2Shell), an unauthenticated RCE in React Server Components rated CVSS 10.0; Vercel publishes Next.js guidance"
+    },
+    {
+      "date": "2025-12-05",
+      "event": "CISA adds CVE-2025-55182 to the KEV catalog based on evidence of active exploitation, due date 2025-12-12"
+    },
+    {
+      "date": "2026-01-26",
+      "event": "React updates its advisory with later patched Next.js builds"
+    },
+    {
+      "date": "2026-11-09",
+      "event": "React2Keys campaign begins, according to BleepingComputer's reporting of CloudSEK's research"
+    },
+    {
+      "date": "2026-11-19",
+      "event": "The ten-day campaign window ends, per the same reporting"
+    },
+    {
+      "date": "2026-11-30",
+      "event": "CloudSEK publishes the React2Keys research; BleepingComputer reports it"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "CloudSEK found an automated campaign it calls React2Keys that broke into web apps built on React and Next.js that were never patched for React2Shell, a year-old flaw with a maximum CVSS score of 10.0. Once inside, the tooling copied every secret it could find on the server: cloud keys, AI-platform API keys, GitHub tokens and database passwords. CloudSEK says it recovered the attacker's logs and counted more than 50,000 credentials from more than 19,000 hosts linked to over 400 organisations in dozens of countries. These figures come from CloudSEK alone; BleepingComputer, Dark Reading and SecurityWeek repeat them but did not verify them independently. Intelleo covered React2Shell itself in January (TB-2026-01-22-016); this briefing is about the new mass credential-theft use of it.",
+    "who_is_affected": "Any organisation still running a React Server Components or Next.js App Router app on a vulnerable build, especially when the app runs in AWS, Azure, GCP or Kubernetes with secrets in environment variables or .env files. According to CloudSEK and BleepingComputer, stolen items included AWS access keys and session credentials, Azure managed-identity tokens, GCP service-account keys, Anthropic, OpenAI and Google Gemini API keys, Claude Code OAuth tokens, GitHub tokens, PostgreSQL, Redis and MongoDB credentials, and crypto exchange keys.",
+    "what_attackers_do": "Step 1: The operator watches six public Certificate Transparency logs every three minutes for newly issued TLS certificates and checks the new domains for Next.js. Step 2: It sends unauthenticated CVE-2025-55182 requests to Server Function endpoints on unpatched apps to run code. Step 3: Harvest scripts read environment variables, .env files, cloud credential files, SSH keys and the Kubernetes service-account token, and query cloud metadata services (AWS EKS Pod Identity and IRSA, Azure IMDS). Step 4: Stolen keys are tested automatically against cloud and AI providers and ranked by value. Step 5: An attacker SSH key is added to authorized_keys for persistence. Step 6: Working cloud credentials are reused to widen scanning.",
+    "what_you_should_do": [
+      "Upgrade react-server-dom-* to 19.0.1, 19.1.2 or 19.2.1 or later, and Next.js to the latest patched build for your line (react.dev lists 14.2.35, 15.0.8, 15.1.12, 15.2.9, 15.3.9, 15.4.11, 15.5.10, 16.0.11 and 16.1.5)",
+      "If an app ran a vulnerable build while reachable from the internet, treat every secret it could read as stolen and rotate it: cloud keys and roles, AI-platform keys, GitHub tokens, database passwords",
+      "Check authorized_keys on those hosts and containers for unknown keys, including one labelled bluelocale-foothold",
+      "Review cloud audit logs (CloudTrail, Azure Activity Log, GCP Audit Logs) and AI-platform usage since early November for use of keys from unfamiliar IPs",
+      "Move secrets out of plain environment variables into a secrets manager and scope workload identities to least privilege"
+    ],
+    "why_this_is_serious": "Patching closes the hole but does not take back keys that were already copied. One vulnerable app in a cloud account can hand over keys that reach far beyond that app, and stolen AI-platform keys can be resold or run up large bills. The attacker finds new targets within minutes of a certificate being issued, so a newly deployed unpatched app is exposed almost immediately."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Reconnaissance",
+        "technique_id": "T1596",
+        "technique_name": "Search Open Technical Databases",
+        "description": "Polls Certificate Transparency logs to find newly certified domains running Next.js (Intelleo mapping)"
+      },
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated CVE-2025-55182 requests to React Server Function endpoints"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.001",
+        "technique_name": "Unsecured Credentials: Credentials In Files",
+        "description": "Reads .env files, cloud credential files and SSH keys (Intelleo mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.005",
+        "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+        "description": "Queries AWS and Azure metadata endpoints for workload credentials (Intelleo mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1098.004",
+        "technique_name": "Account Manipulation: SSH Authorized Keys",
+        "description": "Adds an attacker SSH key to authorized_keys (Intelleo mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "CloudSEK published no attacker IPs, domains or hashes. Hunt for the persistence SSH key, unexpected child processes of Node.js app servers, and use of the app's cloud and AI credentials from places the app never runs from.",
+    "log_sources": [
+      {
+        "source": "Cloud audit logs (CloudTrail, Azure Activity Log, GCP Audit Logs)",
+        "description": "Use of workload keys or roles from external IPs, new IAM users or access keys, unusual API calls after 2026-11-09",
+        "priority": "Critical"
+      },
+      {
+        "source": "Host and container process telemetry (EDR, Falco)",
+        "description": "Node.js or next-server spawning shells, curl or wget, or reading credential files",
+        "priority": "High"
+      },
+      {
+        "source": "AI-platform usage and billing (OpenAI, Anthropic, Google Gemini, Amazon Bedrock)",
+        "description": "Usage spikes or calls from unknown IPs with keys the app held",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "SSH key comment bluelocale-foothold in authorized_keys",
+        "description": "Persistence key published by CloudSEK",
+        "log_field": "file_path='*/.ssh/authorized_keys' AND content contains 'bluelocale-foothold'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Node.js process spawning a shell",
+        "description": "Likely code execution through React2Shell",
+        "log_field": "parent_process IN ('node','next-server') AND process IN ('sh','bash')",
+        "severity": "High"
+      },
+      {
+        "indicator": "Metadata service requests from the app process",
+        "description": "Credential theft from 169.254.169.254 or EKS Pod Identity endpoints by code the app does not normally run",
+        "log_field": "dest_ip='169.254.169.254' AND process='node'",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Patch React and Next.js",
+      "description": "Move to react-server-dom-* 19.0.1, 19.1.2 or 19.2.1 or later and the latest patched Next.js release for your line, then redeploy.",
+      "command": "npm ls react-server-dom-webpack next"
+    },
+    {
+      "priority": 2,
+      "action": "Rotate secrets on exposed apps",
+      "description": "Rotate every credential an exposed app could read, including cloud, AI-platform, GitHub and database secrets. Patching does not undo theft.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Remove attacker SSH keys",
+      "description": "Search hosts and images for unknown keys and the bluelocale-foothold label.",
+      "command": "grep -r 'bluelocale-foothold' /root/.ssh /home/*/.ssh 2>/dev/null"
+    },
+    {
+      "priority": 4,
+      "action": "Harden metadata access",
+      "description": "Enforce IMDSv2 on AWS and restrict workload roles to what the app needs.",
+      "command": null
+    }
+  ]
+}

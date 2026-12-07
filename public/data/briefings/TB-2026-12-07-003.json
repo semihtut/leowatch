@@ -1,0 +1,200 @@
+{
+  "briefing_id": "TB-2026-12-07-003",
+  "title": "NGINX HTTP/2 flow-control memory corruption (CVE-2026-123007) allows unauthenticated remote code execution in worker processes; public PoC, NCSC-FI and CERT-EU advisories, fixed in nginx 1.30.7 / 1.31.9 and NGINX Plus 37.0.8.1 / 37.3.0.1",
+  "headline": "NGINX HTTP/2 bug can let attackers run code on web servers",
+  "generated_date": "2026-12-07",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": 8.1,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-123007",
+    "CVE-2026-123633",
+    "CVE-2026-121810",
+    "CVE-2026-123634",
+    "CVE-2026-113425"
+  ],
+  "tags": [
+    "nordic",
+    "finland",
+    "cloud",
+    "nginx",
+    "http2",
+    "rce"
+  ],
+  "affected_products": [
+    "nginx Open Source 1.9.5 through 1.31.8 with HTTP/2 enabled (fixed in 1.30.7 stable and 1.31.9 mainline)",
+    "NGINX Plus 37.0.0 to 37.0.7.1 and 37.1.0 to 37.2.0.1, plus R34, R35 and R36 (fixed in 37.0.8.1 and 37.3.0.1)",
+    "Distribution and container images that bundle affected nginx builds; ingress-nginx and NGINX Ingress Controller status not confirmed by the sources"
+  ],
+  "sources_analyzed": 7,
+  "sources": [
+    {
+      "name": "nginx.org: nginx security advisories",
+      "url": "https://nginx.org/en/security_advisories.html",
+      "date": "2026-11-18",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org: CVE-2026-123007 record (CNA: F5)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-123007",
+      "date": "2026-11-18",
+      "type": "Government"
+    },
+    {
+      "name": "NCSC-FI (Traficom): Haavoittuvuus 39/2026",
+      "url": "https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet/haavoittuvuus-2026-39",
+      "date": "2026-11-18",
+      "type": "Government"
+    },
+    {
+      "name": "CERT-EU: Security Advisory 2026-022",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-022/",
+      "date": "2026-11-18",
+      "type": "Government"
+    },
+    {
+      "name": "Rapid7: CVE-2026-123007, critical NGINX HTTP/2 integer underflow leads to RCE (fixed)",
+      "url": "https://rapid7.com/blog/post/ve-cve-2026-123007-critical-nginx-http-2-integer-underflow-leads-to-rce-fixed",
+      "date": "2026-11-18",
+      "type": "Research"
+    },
+    {
+      "name": "Cloudflare: nginx2root",
+      "url": "https://blog.cloudflare.com/nginx2root/",
+      "date": "2026-11-18",
+      "type": "Research"
+    },
+    {
+      "name": "CSA Singapore: Alert AL-2026-168",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-168/",
+      "date": "2026-11-26",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-11",
+      "event": "Researchers at Xint find the HTTP/2 bugs, per Cloudflare"
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Xint reports the bugs to F5"
+    },
+    {
+      "date": "2026-11-18",
+      "event": "F5 releases nginx 1.30.7 and 1.31.9 and NGINX Plus fixes; CVE-2026-123007 published; NCSC-FI and CERT-EU issue advisories"
+    },
+    {
+      "date": "2026-11-18",
+      "event": "Rapid7 publishes a working proof of concept for CVE-2026-123007"
+    },
+    {
+      "date": "2026-11-19",
+      "event": "Cloudflare notes none of the five CVEs is in CISA KEV"
+    },
+    {
+      "date": "2026-11-26",
+      "event": "Singapore's CSA alert says CVE-2026-123007 is reportedly being actively exploited; no other source confirms this"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "F5 fixed a set of memory-safety bugs in NGINX's HTTP/2 and HTTP/3 code on 18 November 2026. The most serious, CVE-2026-123007, is in HTTP/2 flow control: a remote attacker without credentials can corrupt memory in an nginx worker process and run code with that worker's privileges. F5 scores it 8.1 under CVSS 3.1 and 9.2 under CVSS 4.0; the attack is rated hard because Rapid7's demonstration needed about 128 GB of HTTP/2 traffic on one connection. Rapid7 published a working proof of concept the same day. Finland's NCSC-FI flagged it in advisory 39/2026. It is not in CISA KEV as of 2026-12-07. Singapore's CSA says it is reportedly being exploited, but CERT-EU, Cloudflare and other sources reported no exploitation as of their publication, so treat the claim as unconfirmed.",
+    "who_is_affected": "Anyone running nginx 1.9.5 to 1.31.8 or NGINX Plus before 37.0.8.1 or 37.3.0.1 with HTTP/2 enabled, which is common on public web servers, reverse proxies, load balancers and API gateways in cloud environments. Container images and Linux distributions that ship older nginx builds need their own updates. None of the sources says whether ingress-nginx or the NGINX Ingress Controller for Kubernetes is affected, so check your vendor's notice.",
+    "what_attackers_do": "Step 1: The attacker finds an internet-facing nginx with HTTP/2 enabled. Step 2: They open an HTTP/2 connection and send a very large volume of control frames, about 128 GB in Rapid7's test. Step 3: By cancelling queued stream data, they push nginx's flow-control window past its limit so the counter wraps. Step 4: The bad value causes an out-of-bounds heap write in the worker process. Step 5: Using the public proof of concept, they leak memory addresses, forge nginx objects and redirect a callback to run their own command. Step 6: The command runs as the nginx worker user; no source reports root access.",
+    "what_you_should_do": [
+      "Upgrade to nginx 1.30.7 or 1.31.9, NGINX Plus 37.0.8.1 or 37.3.0.1, or your distribution's fixed package, then fully restart nginx; a reload does not replace the running binary",
+      "If you cannot patch yet, set http2 off; in each server block (nginx 1.25.1 and later) and reload; this covers CVE-2026-123007 and CVE-2026-123633 only",
+      "Rebuild container images that bundle nginx and check managed load balancers, ingress controllers and appliances with their vendors",
+      "Alert on nginx worker crashes and on worker processes starting unexpected programs"
+    ],
+    "why_this_is_serious": "nginx sits in front of a large share of the internet and of cloud workloads, often as the first thing an attacker can reach. A public proof of concept lowers the bar, and the worker process can usually read TLS keys and reach internal back ends. The traffic needed makes mass exploitation slower, but a single determined attacker can do it."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated HTTP/2 traffic corrupts nginx worker memory to run code (Intelleo mapping)"
+      },
+      {
+        "tactic": "Impact",
+        "technique_id": "T1499",
+        "technique_name": "Endpoint Denial of Service",
+        "description": "Failed attempts and the DoS-only CVEs in the same set crash worker processes (Intelleo mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "CERT-EU and Cloudflare point to worker crashes as the main sign of exploitation attempts, and to unexpected programs started by nginx workers as the strongest sign of success. Very long HTTP/2 connections that move tens of gigabytes are also unusual.",
+    "log_sources": [
+      {
+        "source": "nginx error log",
+        "description": "Worker crashes and connection-reuse warnings",
+        "priority": "Critical"
+      },
+      {
+        "source": "Host process telemetry (EDR, auditd)",
+        "description": "Child processes started by nginx worker processes",
+        "priority": "Critical"
+      },
+      {
+        "source": "Network flow and load-balancer logs",
+        "description": "Single HTTP/2 connections carrying very large data volumes",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "worker process <pid> exited on signal 11",
+        "description": "Worker segfault, a sign of exploitation attempts (Cloudflare wording)",
+        "log_field": "message contains 'exited on signal'",
+        "severity": "High"
+      },
+      {
+        "indicator": "worker_connections are not enough, reusing connections",
+        "description": "Warning Cloudflare lists as a related signal",
+        "log_field": "message contains 'reusing connections'",
+        "severity": "Medium"
+      },
+      {
+        "indicator": "nginx worker spawning a shell or other program",
+        "description": "Likely successful code execution",
+        "log_field": "parent_process='nginx' AND process IN ('sh','bash','curl','wget')",
+        "severity": "Critical"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check version and HTTP/2 use",
+      "description": "Find the running version and whether HTTP/2 is enabled. Distribution backports may not change the version string, so also check your package changelog.",
+      "command": "nginx -V && nginx -T | grep -n http2"
+    },
+    {
+      "priority": 2,
+      "action": "Patch and restart",
+      "description": "Install nginx 1.30.7 or 1.31.9, NGINX Plus 37.0.8.1 or 37.3.0.1, or the distribution fix, then restart rather than reload.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Disable HTTP/2 as a stopgap",
+      "description": "Add http2 off; to server blocks, test the config and reload.",
+      "command": "sudo nginx -t && sudo nginx -s reload"
+    },
+    {
+      "priority": 4,
+      "action": "Verify HTTP/2 is off",
+      "description": "Confirm the server no longer negotiates h2.",
+      "command": "openssl s_client -connect <host>:443 -servername <host> -alpn h2 </dev/null"
+    }
+  ]
+}

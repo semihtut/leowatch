@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-06T11:03:25.831Z",
-  "date": "2026-12-06",
+  "lastUpdated": "2026-12-07T06:25:23.315Z",
+  "date": "2026-12-07",
   "stats": {
-    "total": 156,
-    "critical": 103,
-    "high": 49,
+    "total": 159,
+    "critical": 105,
+    "high": 50,
     "medium": 3,
     "low": 1,
-    "cisaKev": 67,
-    "activeExploits": 74,
-    "totalSources": 2011
+    "cisaKev": 68,
+    "activeExploits": 75,
+    "totalSources": 2031
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,77 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-06-009",
+  "featuredBriefing": "TB-2026-12-07-002",
   "briefings": [
+    {
+      "id": "TB-2026-12-07-003",
+      "title": "NGINX HTTP/2 flow-control memory corruption (CVE-2026-123007) allows unauthenticated remote code execution in worker processes; public PoC, NCSC-FI and CERT-EU advisories, fixed in nginx 1.30.7 / 1.31.9 and NGINX Plus 37.0.8.1 / 37.3.0.1",
+      "headline": "NGINX HTTP/2 bug can let attackers run code on web servers",
+      "severity": "High",
+      "date": "2026-12-07",
+      "cves": [
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-121810",
+        "CVE-2026-123634",
+        "CVE-2026-113425"
+      ],
+      "tags": [
+        "nordic",
+        "finland",
+        "cloud",
+        "nginx",
+        "http2",
+        "rce"
+      ],
+      "sourcesCount": 7,
+      "excerpt": "F5 fixed a set of memory-safety bugs in NGINX's HTTP/2 and HTTP/3 code on 18 November 2026. The most serious, CVE-2026-123007, is in HTTP/2 flow control: a remote attacker without credentials can corr..."
+    },
+    {
+      "id": "TB-2026-12-07-002",
+      "title": "VMSA-2026-0011: Broadcom patches 23 VMware flaws including a vCenter vmdir authentication bypass (CVE-2026-123903, CVSS 9.8) with a public PoC and two ESX host code-execution bugs; Google Cloud VMware Engine affected",
+      "headline": "VMware vCenter flaw lets attackers skip login, and a public exploit exists",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "cves": [
+        "CVE-2026-123903",
+        "CVE-2026-123910",
+        "CVE-2026-123911",
+        "CVE-2026-123912",
+        "CVE-2026-123904"
+      ],
+      "tags": [
+        "cloud",
+        "vmware",
+        "vcenter",
+        "esxi",
+        "authentication-bypass",
+        "gcp"
+      ],
+      "sourcesCount": 7,
+      "excerpt": "Broadcom released fixes for 23 VMware vulnerabilities on 24 November 2026. The most serious, CVE-2026-123903 (CVSS 9.8), is in vCenter's directory service (vmdir): anyone who can reach vCenter over th..."
+    },
+    {
+      "id": "TB-2026-12-07-001",
+      "title": "React2Keys: automated campaign exploits React2Shell (CVE-2025-55182) on unpatched Next.js servers to harvest AWS, Azure, GCP, AI-platform, GitHub and database credentials",
+      "headline": "Automated campaign hits unpatched Next.js apps to steal cloud and AI keys",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "cves": [
+        "CVE-2025-55182"
+      ],
+      "tags": [
+        "cloud",
+        "actively-exploited",
+        "credential-theft",
+        "nextjs",
+        "react",
+        "supply-chain"
+      ],
+      "sourcesCount": 6,
+      "excerpt": "CloudSEK found an automated campaign it calls React2Keys that broke into web apps built on React and Next.js that were never patched for React2Shell, a year-old flaw with a maximum CVSS score of 10.0....",
+      "featured": true
+    },
     {
       "id": "TB-2026-12-06-011",
       "title": "UK to ban ransomware payments by public sector bodies and critical national infrastructure providers and require medium and large firms to report attacks, with details due in the National Cyber Action Plan",
