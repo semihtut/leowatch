@@ -7,6 +7,7 @@ import SeverityStats from '../components/dashboard/SeverityStats';
 import InsightsRow from '../components/dashboard/InsightsRow';
 import FeaturedThreat from '../components/dashboard/FeaturedThreat';
 import SeverityStrip from '../components/dashboard/SeverityStrip';
+import NewsStrip from '../components/dashboard/NewsStrip';
 import BriefingGrid from '../components/briefing/BriefingGrid';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { featuredFirst } from '../utils/featuredFirst';
@@ -129,6 +130,9 @@ export default function Dashboard() {
     <div className="space-y-6">
       {/* 1. Daily Summary Header */}
       <DailySummary date={today} count={stats?.total} />
+
+      {/* Developing news: fresh, not yet verified */}
+      <NewsStrip />
 
       {/* 2. Severity Stats Row - Clickable */}
       <SeverityStats

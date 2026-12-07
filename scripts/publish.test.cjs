@@ -242,6 +242,9 @@ test('CLI prints the ids, and exits 1 on failure', (t) => {
   const repos = makeRepo(t);
   const { repo } = repos;
   write(repo, 'scripts/publish.cjs', fs.readFileSync(path.join(__dirname, 'publish.cjs'), 'utf8'));
+  for (const lib of ['briefing-rules.cjs', 'news-rules.cjs']) {
+    write(repo, `scripts/lib/${lib}`, fs.readFileSync(path.join(__dirname, 'lib', lib), 'utf8'));
+  }
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'add script');
   git(repo, 'push', '-q', 'origin', 'main');
@@ -363,6 +366,56 @@ test('does not push a commit that differs from what was validated', async (t) =>
       const remoteHead = git(repos.remote, 'rev-parse', 'main');
       assert.throws(() => publish(repos.repo), /not pushed/i);
       assert.equal(git(repos.remote, 'rev-parse', 'main'), remoteHead);
+    });
+  }
+});
+
+const NEWS = 'public/data/news.json';
+const newsItem = (id, overrides = {}) => ({
+  id,
+  added: id.slice(3, 13),
+  title: 'Early report of a cloud identity attack',
+  summary: 'A news outlet reports a campaign that is not yet confirmed by the vendor.',
+  why_it_matters: 'It targets cloud sign-in flows.',
+  cloud: true,
+  tags: ['cloud'],
+  sources: [{ name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/news/x/', date: id.slice(3, 13), type: 'News' }],
+  promoted_to: null,
+  ...overrides,
+});
+const writeNews = (repo, items) => write(repo, NEWS, `${JSON.stringify(items, null, 2)}\n`);
+
+test('publishes news on its own and reports the new news ids', (t) => {
+  const repos = makeRepo(t);
+  writeNews(repos.repo, [newsItem('NW-2026-01-02-01')]);
+  assert.deepEqual(publish(repos.repo), { ids: ['NW-2026-01-02-01'] });
+  assert.deepEqual(git(repos.repo, 'show', '--name-only', '--format=', 'HEAD').split('\n'), [NEWS]);
+  const [head, remoteHead] = heads(repos);
+  assert.equal(head, remoteHead);
+});
+
+test('publishes briefings and news together', (t) => {
+  const repos = makeRepo(t);
+  writeNews(repos.repo, [newsItem('NW-2026-01-02-01')]);
+  git(repos.repo, 'add', NEWS);
+  git(repos.repo, 'commit', '-q', '-m', 'news');
+  git(repos.repo, 'push', '-q', 'origin', 'main');
+  addBriefing(repos.repo);
+  writeNews(repos.repo, [newsItem('NW-2026-01-03-01'), newsItem('NW-2026-01-02-01')]);
+  assert.deepEqual(publish(repos.repo), { ids: ['TB-2026-01-02-001', 'NW-2026-01-03-01'] });
+});
+
+test('rejects an invalid news file', async (t) => {
+  const cases = {
+    'not an array': '{"items":[]}\n',
+    'bad item': `${JSON.stringify([newsItem('NW-2026-01-02-01', { severity: 'High' })])}\n`,
+    'not json': 'oops\n',
+  };
+  for (const [name, content] of Object.entries(cases)) {
+    await t.test(name, (t) => {
+      const repos = makeRepo(t);
+      write(repos.repo, NEWS, content);
+      assertRejected(repos, /news\.json/);
     });
   }
 });

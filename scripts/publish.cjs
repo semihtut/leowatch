@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { NEWS_FILE, validateNewsItem } = require('./lib/news-rules.cjs');
 
 const BRANCH = 'main';
 const OPERATION_MARKERS = [
@@ -86,12 +87,17 @@ function collectChanges(repoDir) {
   const changes = []; // as 'git diff --name-status' will list them once committed
   const ids = [];
   const unexpected = [];
+  let newsChanged = false;
   for (const { state, file } of entries) {
     const id = BRIEFING_FILE.exec(file)?.[1];
     // New briefings only: an existing one is never overwritten.
     if (id && ['??', 'A ', 'AM'].includes(state)) {
       ids.push(id);
       changes.push({ status: 'A', file });
+    } else if (file === NEWS_FILE && ['??', 'A ', 'AM', ' M', 'M ', 'MM'].includes(state)) {
+      // The news file is rewritten every run (new items, promotions, expiry).
+      newsChanged = true;
+      changes.push({ status: state === '??' || state.startsWith('A') ? 'A' : 'M', file });
     } else if (INDEX_FILES.includes(file) && [' M', 'M ', 'MM'].includes(state)) {
       changes.push({ status: 'M', file });
     } else {
@@ -101,8 +107,8 @@ function collectChanges(repoDir) {
   if (unexpected.length) {
     throw new Error(`Unexpected changes, nothing committed: ${unexpected.join(', ')}`);
   }
-  if (!ids.length) throw new Error('Nothing new to publish');
-  return { changes, ids: ids.sort() };
+  if (!ids.length && !newsChanged) throw new Error('Nothing new to publish');
+  return { changes, ids: ids.sort(), newsChanged };
 }
 
 function parseJson(text, name) {
@@ -130,6 +136,28 @@ function readRegularFile(repoDir, file) {
   const fullPath = path.join(repoDir, file);
   if (!fs.lstatSync(fullPath).isFile()) throw new Error(`${file} is not a regular file`);
   return fs.readFileSync(fullPath, 'utf8');
+}
+
+function newsIds(text, name) {
+  const items = parseJson(text, name);
+  if (!Array.isArray(items)) throw new Error(`${name} is not a JSON array`);
+  return items.map((item, i) => {
+    const errors = validateNewsItem(item);
+    if (errors.length) throw new Error(`${name} item ${item?.id ?? i + 1}: ${errors.join('; ')}`);
+    return item.id;
+  });
+}
+
+/** @returns {string[]} ids in the news file that HEAD does not have yet. */
+function validateNews(repoDir) {
+  const current = newsIds(readRegularFile(repoDir, NEWS_FILE), NEWS_FILE);
+  let before = [];
+  try {
+    before = newsIds(git(repoDir, ['show', `HEAD:${NEWS_FILE}`]), `HEAD:${NEWS_FILE}`);
+  } catch (error) {
+    if (!/does not exist|exists on disk/.test(String(error.stderr || error.message))) throw error;
+  }
+  return current.filter((id) => !before.includes(id));
 }
 
 /** A broken briefing or index would break the live site, so check before staging. */
@@ -209,8 +237,9 @@ function localDate() {
 /** @returns {{ids: string[]}} ids of the briefings committed and pushed. */
 function publish(repoDir) {
   const base = assertSafeToCommit(repoDir);
-  const { changes, ids } = collectChanges(repoDir);
-  validateContent(repoDir, ids);
+  const { changes, ids, newsChanged } = collectChanges(repoDir);
+  if (ids.length) validateContent(repoDir, ids);
+  const newNews = newsChanged ? validateNews(repoDir) : [];
 
   stageAndCommit(repoDir, changes.map(({ file }) => file));
   const commit = git(repoDir, ['rev-parse', 'HEAD']).trim();
@@ -224,7 +253,7 @@ function publish(repoDir) {
       `Push failed. Commit ${commit.slice(0, 7)} exists locally and was not confirmed on origin/${BRANCH}.\n${reason}`
     );
   }
-  return { ids };
+  return { ids: [...ids, ...newNews] };
 }
 
 module.exports = { publish };

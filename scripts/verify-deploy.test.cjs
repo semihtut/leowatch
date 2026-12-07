@@ -122,3 +122,29 @@ test('CLI', async (t) => {
     assert.match(result.stderr, /usage/i);
   });
 });
+
+test('news ids are checked against the live news file', async () => {
+  let newsPolls = 0;
+  const fetchJson = async (url) => {
+    const id = fileId(url);
+    if (id) return { briefing_id: id };
+    if (/\/data\/news\.json\?/.test(url)) {
+      newsPolls++;
+      return newsPolls < 2 ? [] : [{ id: 'NW-2026-01-02-01' }];
+    }
+    return index('TB-2026-01-02-001');
+  };
+  assert.deepEqual(
+    await verifyDeploy(['TB-2026-01-02-001', 'NW-2026-01-02-01'], { fetchJson, ...fast }),
+    []
+  );
+  assert.ok(newsPolls >= 2);
+});
+
+test('only news ids: the briefing index is not required', async () => {
+  const fetchJson = async (url) => {
+    if (/\/data\/news\.json\?/.test(url)) return [{ id: 'NW-2026-01-02-01' }];
+    throw new Error('index should not be needed');
+  };
+  assert.deepEqual(await verifyDeploy(['NW-2026-01-02-01'], { fetchJson, ...fast }), []);
+});

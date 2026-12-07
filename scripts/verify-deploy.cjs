@@ -2,6 +2,7 @@
 
 /**
  * Waits until the live site lists the given briefing ids and serves their files.
+ * News ids (NW-...) are checked against the live news.json instead.
  *
  * Usage: node scripts/verify-deploy.cjs <id>...   (exit 1 listing missing ids)
  */
@@ -35,6 +36,20 @@ async function withDeadline(fetchJson, url, ms) {
 
 /** Throws if the index cannot be read; a failing briefing file only marks its id missing. */
 async function findMissing(ids, get) {
+  const newsIds = ids.filter((id) => id.startsWith('NW-'));
+  const briefingIds = ids.filter((id) => !id.startsWith('NW-'));
+  let liveNews = new Set();
+  if (newsIds.length) {
+    const news = await get('news.json');
+    liveNews = new Set(Array.isArray(news) ? news.map((item) => item?.id) : []);
+  }
+  const missingNews = newsIds.filter((id) => !liveNews.has(id));
+  if (!briefingIds.length) return missingNews;
+  return [...(await findMissingBriefings(briefingIds, get)), ...missingNews]
+    .sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+}
+
+async function findMissingBriefings(ids, get) {
   const index = await get('index.json');
   const listed = new Set(index.briefings.map((briefing) => briefing.id));
   const live = await Promise.all(ids.map(async (id) => {
