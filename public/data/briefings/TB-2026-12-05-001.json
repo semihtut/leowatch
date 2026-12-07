@@ -1,7 +1,7 @@
 {
   "briefing_id": "TB-2026-12-05-001",
-  "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
-  "headline": "Azure API Management flaw lets anyone without a login perform admin actions",
+  "title": "Azure API Management Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV) Behind Attacks on Norwegian Energy Firms Equinor and Skagerak Energi: Rotate Stored Secrets Now",
+  "headline": "Azure API Management flaw used against Norway's Equinor and Skagerak Energi",
   "generated_date": "2026-12-05",
   "status": "ACTIVE",
   "severity": {
@@ -15,11 +15,13 @@
   ],
   "tags": [
     "cloud",
+    "nordic",
+    "norway",
     "azure",
+    "cisa-kev",
+    "credential-theft",
     "api-management",
     "Microsoft",
-    "credential-theft",
-    "cisa-kev",
     "actively-exploited"
   ],
   "affected_products": [
@@ -28,7 +30,7 @@
     "Azure API Management Standard tier (classic)",
     "Azure API Management Premium tier (classic)"
   ],
-  "sources_analyzed": 17,
+  "sources_analyzed": 18,
   "sources": [
     {
       "name": "CISA: Adds Three Known Exploited Vulnerabilities to Catalog",
@@ -103,6 +105,12 @@
       "type": "News"
     },
     {
+      "name": "The Record: Norway says hackers exploited Microsoft security flaw to attack energy firms Equinor and Skagerak",
+      "url": "https://therecord.media/norway-microsoft-cyberattack-equinor",
+      "date": "2026-11-23",
+      "type": "News"
+    },
+    {
       "name": "The Register: Norway links energy firm cyberattacks to Azure API Management flaw",
       "url": "https://www.theregister.com/security/2026/11/23/norway-links-energy-firm-cyberattacks-to-critical-azure-api-management-flaw/5311598",
       "date": "2026-11-23",
@@ -143,6 +151,10 @@
       "event": "Microsoft identifies the issue"
     },
     {
+      "date": "2026-11-18",
+      "event": "Norwegian electricity producer Skagerak Energi discloses a cyberattack, later also linked by NSM to the APIM flaw"
+    },
+    {
       "date": "2026-11-19",
       "event": "Microsoft remediates the platform and rotates Microsoft-controlled keys"
     },
@@ -153,6 +165,10 @@
     {
       "date": "2026-11-21",
       "event": "Microsoft notifies customers and publishes credential rotation guidance"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "Norwegian authorities publicly link the Equinor and Skagerak Energi attacks to the Azure API Management flaw"
     },
     {
       "date": "2026-11-24",
@@ -172,7 +188,7 @@
     }
   ],
   "simple_summary": {
-    "what_happened": "A critical authorization flaw in the Classic tiers of Azure API Management let attackers without any login perform administrative operations, including reading secrets. Microsoft fixed the platform on November 19, but any secret that was already accessed stays usable until the customer replaces it.",
+    "what_happened": "Norway's NSM linked November cyberattacks on the energy companies Equinor and Skagerak Energi to a critical authorization flaw in the Classic tiers of Azure API Management. A critical authorization flaw in the Classic tiers of Azure API Management let attackers without any login perform administrative operations, including reading secrets. Microsoft fixed the platform on November 19, but any secret that was already accessed stays usable until the customer replaces it. Both companies say operations were not affected, and Equinor says it found no evidence that data was stolen or altered; the link between the two incidents rests on NSM's assessment.",
     "who_is_affected": "Organizations running Azure API Management on the classic Developer, Basic, Standard or Premium tiers, especially where recommended network protections were not used or secrets were stored directly in APIM instead of Key Vault references. The v2 and Consumption tiers are not affected.",
     "what_attackers_do": "Step 1: Find an internet-reachable classic tier API Management instance. Step 2: Send crafted requests that bypass authorization checks without any credentials. Step 3: Perform administrative operations on the instance. Step 4: Collect stored secrets such as named values, client secrets, subscription keys and management tokens. Step 5: Those secrets can then be used against the backend systems, cloud resources and third-party services they unlock.",
     "what_you_should_do": [
@@ -276,5 +292,6 @@
       "description": "Disable the legacy management REST API, regenerate tenant access keys, lock down unused developer portals, and use Key Vault references with managed identity",
       "command": null
     }
-  ]
+  ],
+  "featured": true
 }

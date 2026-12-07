@@ -1,0 +1,100 @@
+[
+  {
+    "id": "NW-2026-12-07-01",
+    "added": "2026-12-07",
+    "title": "Mixpanel discloses a new breach through a flaw in third-party open-source software",
+    "summary": "Mixpanel says attackers exploited a flaw in open-source software used by its web app earlier this week and reached a subset of customers. It has not said which flaw, how many customers or what data was exposed, and declined to answer when asked.",
+    "why_it_matters": "SaaS analytics data and API or OAuth integrations are a common path into cloud environments.",
+    "cloud": true,
+    "action": "Move Mixpanel export and query integrations to service accounts (project API secrets are disabled), re-authorise third-party OAuth apps, and warn staff about Mixpanel-themed phishing.",
+    "tags": [
+      "cloud",
+      "saas",
+      "data-breach"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+        "date": "2026-12-05",
+        "type": "News"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-07-02",
+    "added": "2026-12-07",
+    "title": "Microsoft warns of an exploited Exchange Server zero-day in Outlook Web Access",
+    "summary": "Microsoft says exploitation has been detected of a spoofing / cross-site scripting flaw in OWA on Exchange Server SE, tracked as CVE-2026-145693 per BleepingComputer. There is no security update yet; Exchange 2016 and 2019 are also affected but out of support. The mitigation guidance quoted refers to CVE-2026-42897, so the CVE mapping is not yet clear.",
+    "why_it_matters": "Many hybrid Microsoft 365 tenants still run on-premises Exchange, often exposed to the internet.",
+    "cloud": false,
+    "action": "Make sure the Exchange Emergency Mitigation Service is enabled so Microsoft's mitigation is applied, or run Microsoft's EOMT tool; expect calendar and inline-image side effects.",
+    "tags": [
+      "microsoft",
+      "exchange",
+      "zero-day"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+        "date": "2026-12-07",
+        "type": "News"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-07-03",
+    "added": "2026-12-07",
+    "title": "Eight OpenEMR flaws exploited for credential theft and web shells, VulnCheck reports",
+    "summary": "VulnCheck honeypots recorded 1,053 attacks on OpenEMR between 9 and 27 November from 14 IP addresses, starting within a day of disclosure and aimed at database credentials and PHP web shells. None of the eight flaws was in CISA KEV at the time of reporting.",
+    "why_it_matters": "OpenEMR is widely used open-source healthcare software; exposed instances leak patient data.",
+    "cloud": false,
+    "action": "Upgrade OpenEMR to 8.5.0, which fixes all eight flaws; if that is not possible, remove direct internet access and check exposed servers for web shells and unknown SSH keys.",
+    "tags": [
+      "healthcare",
+      "exploited",
+      "open-source"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+        "date": "2026-12-04",
+        "type": "News"
+      },
+      {
+        "name": "CyberScoop",
+        "url": "https://cyberscoop.com/openemr-vulnerabilities-exploited-vulncheck-cisa-kev/",
+        "date": "2026-12-04",
+        "type": "News"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-07-04",
+    "added": "2026-12-07",
+    "title": "Italian e-money firm Mooney confirms a cyberattack and data theft",
+    "summary": "Mooney says an intrusion was detected and blocked, data was stolen, operations were not affected, no ransom was paid and authorities were notified. The group h4x0r LAaB claims about 66 GB, including tax codes and IBANs; Mooney has not confirmed the volume or the date of the theft.",
+    "why_it_matters": "Leaked identity and IBAN data fuels targeted payment fraud and phishing in Italy.",
+    "cloud": false,
+    "action": "Mooney merchants and customers: verify unusual requests through known channels, check statements, and ignore calls or messages asking for bank details or codes.",
+    "tags": [
+      "italy",
+      "data-breach",
+      "fintech"
+    ],
+    "sources": [
+      {
+        "name": "Cybersecurity360",
+        "url": "https://www.cybersecurity360.it/nuove-minacce/mooney-conferma-lattacco-informatico-e-il-furto-di-dati-cosa-sappiamo/",
+        "date": "2026-12-05",
+        "type": "News"
+      }
+    ],
+    "promoted_to": null
+  }
+]

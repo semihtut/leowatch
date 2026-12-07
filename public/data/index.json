@@ -398,8 +398,8 @@
     },
     {
       "id": "TB-2026-12-05-001",
-      "title": "Microsoft Azure API Management Authorization Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV): Classic Tier Instances Exploited to Access Stored Secrets — Rotate Credentials Now, Federal Deadline December 7",
-      "headline": "Azure API Management flaw lets anyone without a login perform admin actions",
+      "title": "Azure API Management Flaw CVE-2026-139934 (CVSS 9.8, CISA KEV) Behind Attacks on Norwegian Energy Firms Equinor and Skagerak Energi: Rotate Stored Secrets Now",
+      "headline": "Azure API Management flaw used against Norway's Equinor and Skagerak Energi",
       "severity": "Critical",
       "date": "2026-12-05",
       "cves": [
@@ -407,14 +407,15 @@
       ],
       "tags": [
         "cloud",
+        "nordic",
+        "norway",
         "azure",
-        "api-management",
-        "Microsoft",
-        "credential-theft",
-        "cisa-kev"
+        "cisa-kev",
+        "credential-theft"
       ],
-      "sourcesCount": 17,
-      "excerpt": "A critical authorization flaw in the Classic tiers of Azure API Management let attackers without any login perform administrative operations, including reading secrets. Microsoft fixed the platform on..."
+      "sourcesCount": 18,
+      "excerpt": "Norway's NSM linked November cyberattacks on the energy companies Equinor and Skagerak Energi to a critical authorization flaw in the Classic tiers of Azure API Management. A critical authorization fl...",
+      "featured": true
     },
     {
       "id": "TB-2026-12-05-002",
