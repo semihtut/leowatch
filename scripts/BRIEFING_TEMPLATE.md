@@ -24,6 +24,7 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
   },
   "cves": ["CVE-2026-XXXXX"],
   "tags": ["cloud", "aws", "azure", "gcp", "kubernetes", "container"],
+  "platforms": ["azure", "aws", "gcp", "kubernetes"],
   "affected_products": ["Product 1", "Product 2"],
   "sources_analyzed": 10,
   "sources": [
@@ -118,6 +119,12 @@ Guncel (2026 yilinda gerceklesen) cloud security haberlerini arastir ve asagidak
 - No CVSS (breach, campaign): set `cvss` to null. Critical = confirmed mass impact or active widespread exploitation of many orgs; High = confirmed incident, limited or unclear scope; Medium = credible but unconfirmed; Low = informational.
 - `featured` (optional top-level boolean): set to `true` by the star rule in the workspace instructions. It shows a star and pins the briefing to the top for 7 days. Omit it otherwise; add no reason field.
 - `stats.activeExploits` counts briefings with `cisa_kev`, `exploited_in_wild` or the tag `actively-exploited`.
+
+### Platform rule (enforced by add-briefing.cjs and add-news.cjs)
+- `platforms` is required on every briefing and news item: an array of ids from `src/data/platforms.json` (`azure`, `entra-id`, `microsoft-365`, `aws`, `gcp`, `kubernetes`, `github`, `windows`, `linux`, `macos`, `network-edge`). Empty `[]` when no platform fits.
+- List a platform when people running it must act or watch: the flaw is in it, the attack targets it, or the product runs only on it. Do not list it just because the text mentions it.
+- Each platform has a page (`/platforms/<id>`) and an RSS feed (`/feeds/<id>.xml`), so a wrong platform shows the story to the wrong readers.
+- Tags stay free-form for detail; filtering uses `platforms` only.
 
 ### Source quality rule (D4, enforced by add-briefing.cjs)
 - Minimum 3 sources (owner, 2026-12-06; was 8), not counting low-tier domains (forums, aggregators, SEO blogs): windowsforum.com, cyberkendra.com, threadlinqs.com, brandefense.io, medium.com, linkedin.com, reddit.com, youtube.com. They may be listed but do not count. The list is `LOW_TIER_DOMAINS` in `scripts/lib/briefing-rules.cjs`.

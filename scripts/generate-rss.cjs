@@ -78,7 +78,7 @@ function buildFeeds(index, now = new Date().toISOString()) {
     feeds[self] = channel({
       title: `Intelleo - ${p.label}`,
       description: `Intelleo threat briefings for ${p.label}. ${p.description}`,
-      link: `${SITE_URL}/platform/${p.id}`,
+      link: `${SITE_URL}/platforms/${p.id}`,
       self,
       briefings: all.filter((b) => (b.platforms || []).includes(p.id)).slice(0, FEED_SIZE),
       now,

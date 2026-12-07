@@ -8,6 +8,8 @@ import ThreatPulse from './pages/ThreatPulse';
 import Favorites from './pages/Favorites';
 import Archive from './pages/Archive';
 import About from './pages/About';
+import Platforms from './pages/Platforms';
+import PlatformPage from './pages/PlatformPage';
 
 export default function App() {
   return (
@@ -21,6 +23,8 @@ export default function App() {
             <Route path="favorites" element={<Favorites />} />
             <Route path="briefing/:id" element={<BriefingPage />} />
             <Route path="archive" element={<Archive />} />
+            <Route path="platforms" element={<Platforms />} />
+            <Route path="platforms/:id" element={<PlatformPage />} />
             <Route path="about" element={<About />} />
           </Route>
         </Routes>

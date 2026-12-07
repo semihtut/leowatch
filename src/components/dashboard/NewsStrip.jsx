@@ -67,13 +67,16 @@ function NewsItem({ item, today, fi }) {
   );
 }
 
-/** Developing, unverified reports from the last 5 days. Renders nothing when there are none. */
-export default function NewsStrip() {
+/** Developing, unverified reports from the last 5 days (optionally one platform's). Renders nothing when there are none. */
+export default function NewsStrip({ platform } = {}) {
   const { language } = useLanguage();
   const fi = language === 'fi';
   const raw = useNews();
   const today = localToday();
-  const items = useMemo(() => liveNews(raw, today), [raw, today]);
+  const items = useMemo(
+    () => liveNews(raw, today).filter((item) => !platform || (item.platforms || []).includes(platform)),
+    [raw, today, platform],
+  );
 
   if (!items.length) return null;
 

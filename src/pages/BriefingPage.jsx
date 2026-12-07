@@ -18,6 +18,7 @@ import Timeline from '../components/briefing/Timeline';
 import SourceList from '../components/briefing/SourceList';
 import RelatedBriefings from '../components/briefing/RelatedBriefings';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { platformById } from '../utils/platforms';
 
 const tabs = [
   { id: 'overview', label: 'Overview', icon: FileText },
@@ -190,6 +191,21 @@ export default function BriefingPage() {
                 {cve}
                 <ExternalLink className="w-3 h-3" />
               </a>
+            ))}
+          </div>
+        )}
+
+        {/* Platforms: links to the platform pages */}
+        {briefing.platforms?.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            {briefing.platforms.map((id) => (
+              <Link
+                key={id}
+                to={`/platforms/${id}`}
+                className="rounded-full border border-[var(--border-default)] px-3 py-1 text-[var(--text-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+              >
+                {platformById(id)?.label ?? id}
+              </Link>
             ))}
           </div>
         )}
