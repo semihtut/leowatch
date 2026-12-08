@@ -1,0 +1,188 @@
+{
+  "briefing_id": "TB-2026-12-08-003",
+  "title": "HashiCorp CI Compromise (HCSEC-2026-64): Attackers Used Two GitHub Bot Accounts to Steal Release-Signing Keys and Cloud Secrets from Terraform, Vault and Packer Pipelines",
+  "headline": "Stolen HashiCorp release keys put Terraform and Vault users on alert",
+  "generated_date": "2026-12-08",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "featured": true,
+  "cves": [],
+  "tags": [
+    "cloud",
+    "supply-chain",
+    "github-actions",
+    "terraform",
+    "vault",
+    "ci-cd"
+  ],
+  "platforms": [
+    "github"
+  ],
+  "affected_products": [
+    "HashiCorp GitHub repositories with credential exposure confirmed by Aikido: terraform-provider-azurerm, vault, terraform-provider-google, terraform-provider-aws, dev-portal, packer",
+    "terraform-provider-hcp: exposure described as highly likely, not confirmed",
+    "Users who install or auto-upgrade HashiCorp releases published from 5 December 2026 until HashiCorp confirms remediation"
+  ],
+  "sources": [
+    {
+      "name": "HashiCorp HCSEC-2026-64: Security Update Regarding HashiCorp CI Systems",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "date": "2026-12-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Aikido Security: Stolen HashiCorp release keys put Terraform and Vault users at risk",
+      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+      "date": "2026-12-07",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: HashiCorp GitHub breach exposes keys used to publish software",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "The Register: HashiCorp's keys to the kingdom allegedly nicked in GitHub raid",
+      "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+      "date": "2026-12-07",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-05",
+      "event": "13:59 UTC: the bot account hc-github-team-secure-vault-core pushes a probe branch to hashicorp/vault, then to other repositories over three hours (Aikido)"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "14:21 UTC: the bot account hashibot-web creates probe branches in vault and consul; from 18:47 UTC it is active in dev-portal and packer (Aikido)"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "HashiCorp identifies potentially malicious activity involving its CI systems (HCSEC-2026-64)"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "Aikido publishes its analysis; HashiCorp publishes HCSEC-2026-64; BleepingComputer and The Register report"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Attackers controlled two HashiCorp GitHub bot accounts on 5 December and used them to run code in the CI jobs of about a dozen repositories, according to Aikido. Aikido says secrets were stolen from six of them, including production and staging release keys, signing-service credentials, GitHub tokens and cloud CI credentials. HashiCorp confirmed suspicious activity in its CI systems in HCSEC-2026-64 and says it has found no evidence that published releases were compromised. How the bot accounts were taken over is not known.",
+    "who_is_affected": "Anyone who installs HashiCorp software or Terraform providers, especially through automatic upgrades: Terraform with the AWS, Azure and Google providers, Vault, Packer and the developer site. No malicious release has been found; the risk is a future release signed with stolen keys until HashiCorp confirms the keys are rotated.",
+    "what_attackers_do": "Step 1: The attacker gains control of two legitimate HashiCorp GitHub bot accounts; the method is not known. Step 2: The accounts push branches with GitHub Actions workflows and Go test files to about 12 repositories. Step 3: The payload runs inside routine CI jobs, so the repository's own pipelines read their secrets. Step 4: Secrets go to external servers and webhooks, some printed to public job logs encoded to slip past GitHub masking. Step 5: Branches are deleted and pull requests closed; per Aikido the stolen keys have not been seen used to publish anything.",
+    "what_you_should_do": [
+      "Pin exact versions of HashiCorp tools and Terraform providers, commit .terraform.lock.hcl, and pause automatic upgrades (Dependabot, Renovate, terraform init -upgrade).",
+      "Until HashiCorp confirms remediation, use only packages published before 5 December 2026 and verify checksums; treat releases with odd timing or no matching tag and changelog as suspect.",
+      "Do not copy install commands or download links from HashiCorp's developer site without checking another source.",
+      "Follow HCSEC-2026-64 for updates on key rotation and remediation.",
+      "Check your own GitHub and network logs for the published IOCs."
+    ],
+    "why_this_is_serious": "Terraform providers and Vault sit at the centre of cloud infrastructure and secrets management. If an attacker can sign a release as HashiCorp, signature checks no longer protect users, and automatic upgrades would pull a malicious build straight into pipelines with cloud admin rights."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1195.002",
+        "technique_name": "Supply Chain Compromise: Compromise Software Supply Chain",
+        "description": "Abuse of the vendor's CI and release pipeline (inference)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1078.004",
+        "technique_name": "Valid Accounts: Cloud Accounts",
+        "description": "Two legitimate GitHub bot accounts were used; entry method unknown (inference)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.001",
+        "technique_name": "Unsecured Credentials: Credentials In Files",
+        "description": "CI secrets read inside pipeline jobs (inference)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "description": "GitHub, signing-service and cloud tokens taken (inference)"
+      },
+      {
+        "tactic": "Exfiltration",
+        "technique_id": "T1567.004",
+        "technique_name": "Exfiltration Over Web Service: Exfiltration Over Webhook",
+        "description": "Secrets sent to external webhooks (inference)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "IOCs come from Aikido (one IP, two bot account names) and HashiCorp (one IP in HCSEC-2026-64). For users, detection is mostly about what entered your pipelines after 5 December.",
+    "log_sources": [
+      {
+        "source": "Terraform lock files and CI dependency logs",
+        "description": "Provider and tool versions downloaded since 5 December 2026",
+        "priority": "High"
+      },
+      {
+        "source": "GitHub audit log",
+        "description": "Activity by hc-github-team-secure-vault-core or hashibot-web in your organisation, for example on forks or mirrors",
+        "priority": "Medium"
+      },
+      {
+        "source": "Firewall and proxy logs",
+        "description": "Connections to the published IP addresses",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "HashiCorp releases dated on or after 2026-12-05",
+        "description": "Releases published before HashiCorp confirms key rotation",
+        "log_field": "publisher = 'hashicorp' AND release_date >= '2026-12-05'",
+        "severity": "High"
+      },
+      {
+        "indicator": "Published IOC addresses",
+        "description": "82.47.0.124 (Aikido) and 32.197.127.15 (HCSEC-2026-64)",
+        "log_field": "dest_ip IN ('82.47.0.124','32.197.127.15') OR src_ip IN ('82.47.0.124','32.197.127.15')",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": [
+      "82.47.0.124",
+      "32.197.127.15"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Freeze HashiCorp versions",
+      "description": "Pin exact versions, commit .terraform.lock.hcl and pause automatic upgrades.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Use pre-incident releases",
+      "description": "Only use packages published before 5 December 2026 and verify their checksums until HashiCorp confirms remediation.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Track HCSEC-2026-64",
+      "description": "Watch the bulletin for key rotation and any revoked releases.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Search for the IOCs",
+      "description": "Look for 82.47.0.124 and 32.197.127.15 in network logs and for the two bot account names in GitHub audit logs.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 4
+}

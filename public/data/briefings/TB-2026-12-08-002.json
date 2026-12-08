@@ -1,0 +1,173 @@
+{
+  "briefing_id": "TB-2026-12-08-002",
+  "title": "TeamViewer Critical Vulnerability Chain CVE-2026-125690 (CVSS 10.0): Unauthenticated Remote Code Execution in TeamViewer Remote, Tensor and ONE Clients: Update to 15.84.7",
+  "headline": "TeamViewer flaw chain lets attackers take over devices without logging in",
+  "generated_date": "2026-12-08",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 10,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-125690"
+  ],
+  "tags": [
+    "teamviewer",
+    "remote-access",
+    "rce",
+    "unauthenticated",
+    "windows",
+    "macos"
+  ],
+  "platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "affected_products": [
+    "TeamViewer Remote, Tensor and ONE desktop clients for Windows, Linux, macOS and Windows ARM (Full Client, Host, QuickSupport, Portable) before 15.84.7",
+    "TeamViewer mobile apps (Android QuickSupport and Host, iOS QuickSupport, Assist AR, Android SDK) before the builds listed in TV-2026-1017",
+    "Legacy branches: fixed in 15.64.12 (Windows 7 and 8) and 14.7.48883",
+    "Not affected: TeamViewer DEX, Frontline and Engage"
+  ],
+  "sources": [
+    {
+      "name": "TeamViewer Security Bulletin TV-2026-1017: Critical Vulnerability Chain in TeamViewer Clients",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "date": "2026-12-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CVE.org: CVE-2026-125690",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-125690",
+      "date": "2026-12-07",
+      "type": "Government"
+    },
+    {
+      "name": "GitHub Advisory Database GHSA-m3gf-q6p9-3hwr",
+      "url": "https://github.com/advisories/GHSA-m3gf-q6p9-3hwr",
+      "date": "2026-12-07",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: TeamViewer urges customers to patch max severity RCE chain",
+      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "CSO Online: TeamViewer's critical RCE flaw could give attackers the keys to the enterprise",
+      "url": "https://www.csoonline.com/article/4257731/teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-the-enterprise.html",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "CyberInsider: TeamViewer critical vulnerability allows remote code execution",
+      "url": "https://cyberinsider.com/teamviewer-critical-vulnerability-remote-code-execution/",
+      "date": "2026-12-07",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-10",
+      "event": "TeamViewer reserves CVE-2026-125690 after a report through its bug bounty programme"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "TeamViewer publishes bulletin TV-2026-1017 and fixed builds; the CVE record is published with CVSS 10.0"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "TeamViewer restricts affected devices on its side so they accept connections only from previously connected partners"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "TeamViewer disclosed a chain of vulnerabilities in its Remote, Tensor and ONE clients that could let an unauthenticated attacker run code on the device. The CVE record scores it 10.0, the maximum. TeamViewer has fixed builds out, is withholding technical details for now, and says there is no sign of exploitation at the time of publication.",
+    "who_is_affected": "Any organisation or person running TeamViewer Remote, Tensor or ONE clients before 15.84.7 on Windows, Linux or macOS, older mobile builds, or the legacy 15.64 and 14.7 branches. Remote support tools are common on servers, admin workstations and helpdesk machines. DEX, Frontline and Engage are not affected.",
+    "what_attackers_do": "Step 1: The attacker reaches a TeamViewer client over the network. Step 2: No credentials and no user action are needed, according to the CVSS vector. Step 3: An unpublished chain of flaws gives the attacker code execution on the device. Step 4: TeamViewer has not described the individual steps and no public exploit is reported; these steps are a reading of the CVSS vector, not a described attack.",
+    "what_you_should_do": [
+      "Update desktop clients to 15.84.7, and mobile and legacy installs to the builds listed in TV-2026-1017.",
+      "Turn on automatic updates, or a daily update policy for managed devices, as TeamViewer recommends.",
+      "Where you cannot update now, stop the TeamViewer applications and services on the device until you can.",
+      "Inventory every TeamViewer install, including unmanaged ones on servers and contractor machines, and check versions."
+    ],
+    "why_this_is_serious": "A score of 10.0 means remote takeover without a password or a click, in software built to give remote control. TeamViewer is installed widely and often outside central patching. The vendor-side restriction only lets previously connected partners reach unpatched devices; TeamViewer says it does not replace the update."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1210",
+        "technique_name": "Exploitation of Remote Services",
+        "description": "Network exploitation of the TeamViewer client (inference from the CVSS vector)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1219",
+        "technique_name": "Remote Access Software",
+        "description": "A compromised remote access client gives the attacker a ready channel (inference)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "TeamViewer publishes no IOCs, log indicators or detection guidance, and no exploitation is known. Focus on finding unpatched installs and on connections from partners you do not recognise.",
+    "log_sources": [
+      {
+        "source": "Endpoint and software inventory",
+        "description": "TeamViewer installs and versions on every endpoint and server",
+        "priority": "Critical"
+      },
+      {
+        "source": "TeamViewer connection history and management console reports",
+        "description": "Incoming connections to affected devices (inference; not a vendor recommendation)",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "TeamViewer below a fixed build",
+        "description": "Device is exposed to CVE-2026-125690",
+        "log_field": "product = 'TeamViewer' AND version < '15.84.7'",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Incoming sessions from unknown partners",
+        "description": "Unexpected remote sessions on affected devices (inference)",
+        "log_field": "connection_direction = 'incoming' AND partner_id NOT IN known_partners",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Update TeamViewer",
+      "description": "Desktop 15.84.7; mobile and legacy builds as listed in TV-2026-1017.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Enable automatic updates",
+      "description": "Use automatic updates or a daily update policy for managed devices.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Stop TeamViewer where you cannot update",
+      "description": "TeamViewer recommends stopping its applications and services on affected devices until the update is applied.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Find every install",
+      "description": "Inventory TeamViewer across servers, admin workstations and third-party machines.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 6
+}

@@ -1,5 +1,84 @@
 [
   {
+    "id": "NW-2026-12-08-01",
+    "added": "2026-12-08",
+    "title": "Istio fixes istiod denial of service and identity injection flaws",
+    "summary": "Istio bulletin ISTIO-SECURITY-2026-010 fixes CVE-2026-145368, a denial of service in istiod reachable through the plaintext xDS port 15010, and CVE-2026-145366, a SAN identity injection that affects meshes using external certificate signers. Istio scores them 8.6 and 8.2. No exploitation is reported.",
+    "why_it_matters": "istiod is the control plane of the mesh: if it goes down, workloads stop getting configuration, and a forged identity can pass authorization policies.",
+    "cloud": true,
+    "action": "Upgrade Istio to 1.30.9, 1.31.5 or 1.32.1, block access to port 15010 from workloads, and review AuthorizationPolicy before upgrading ambient mode.",
+    "platforms": [
+      "kubernetes"
+    ],
+    "tags": [
+      "istio",
+      "service-mesh",
+      "kubernetes"
+    ],
+    "sources": [
+      {
+        "name": "Istio: ISTIO-SECURITY-2026-010",
+        "url": "https://istio.io/latest/news/security/istio-security-2026-010/",
+        "date": "2026-12-02",
+        "type": "Vendor Advisory"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-08-02",
+    "added": "2026-12-08",
+    "title": "AWS fixes command injection and MCP consent flaws in its IDE language servers",
+    "summary": "AWS bulletin 2026-206-AWS fixes five flaws (CVE-2026-137931 to CVE-2026-137935) in AWS Language Servers, used by Amazon Q and Kiro IDE plugins: MCP server consent bypass, command injection and symlink issues. AWS reports no exploitation.",
+    "why_it_matters": "The language server runs with the developer's AWS credentials, so a malicious repository opened in the IDE could reach cloud accounts.",
+    "cloud": true,
+    "action": "Update AWS Language Servers to 1.81.0 (npm @aws/lsp-codewhisperer 0.0.130) and restart the IDE.",
+    "platforms": [
+      "aws",
+      "github"
+    ],
+    "tags": [
+      "aws",
+      "ide",
+      "mcp",
+      "developer-tools"
+    ],
+    "sources": [
+      {
+        "name": "AWS Security Bulletin 2026-206-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+        "date": "2026-12-01",
+        "type": "Vendor Advisory"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-08-03",
+    "added": "2026-12-08",
+    "title": "CrowdStrike: LLM-assisted intrusions stole TOTP seeds and signing keys from Apereo CAS",
+    "summary": "CrowdStrike reports three intrusions in October 2026 against Apereo CAS single sign-on servers through an unauthenticated SpEL injection with no CVE yet. Attackers took about 9,000 TOTP seeds, keytabs and SAML/OAuth signing keys. CrowdStrike assesses with moderate confidence that the attacker used an LLM.",
+    "why_it_matters": "Stolen signing keys and TOTP seeds let an attacker forge logins and pass MFA for every application behind the SSO server.",
+    "cloud": true,
+    "action": "Upgrade Apereo CAS to 7.3.8.3 or later, rotate SAML/OAuth signing keys and TOTP seeds, and check servers for an SSH key named root@blackfyre.",
+    "platforms": [],
+    "tags": [
+      "sso",
+      "identity",
+      "apereo-cas",
+      "mfa"
+    ],
+    "sources": [
+      {
+        "name": "CrowdStrike: CrowdStrike observed LLM-assisted campaign against Apereo CAS",
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+        "date": "2026-12-07",
+        "type": "Research"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
     "id": "NW-2026-12-07-01",
     "added": "2026-12-07",
     "title": "Mixpanel discloses a new breach through a flaw in third-party open-source software",
@@ -47,7 +126,7 @@
         "type": "News"
       }
     ],
-    "promoted_to": null
+    "promoted_to": "TB-2026-12-08-001"
   },
   {
     "id": "NW-2026-12-07-03",

@@ -1,0 +1,227 @@
+{
+  "briefing_id": "TB-2026-12-08-001",
+  "title": "Microsoft Exchange Server OWA Zero-Day CVE-2026-145693 (CVSS 9.3, CISA KEV): A Crafted Email Runs JavaScript in Outlook Web Access, No Patch Yet: Confirm Microsoft's Mitigation Before the December 10 Deadline",
+  "headline": "Exchange Server zero-day runs code through a crafted email, no patch yet",
+  "generated_date": "2026-12-08",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.3,
+    "cisa_kev": true,
+    "exploited_in_wild": true,
+    "cisa_deadline": "2026-12-10"
+  },
+  "featured": true,
+  "cves": [
+    "CVE-2026-145693"
+  ],
+  "tags": [
+    "cloud",
+    "italy",
+    "microsoft-365",
+    "exchange",
+    "zero-day",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "platforms": [
+    "microsoft-365",
+    "windows"
+  ],
+  "affected_products": [
+    "Microsoft Exchange Server Subscription Edition (SE), any update level: mitigation only, security update not yet released",
+    "Microsoft Exchange Server 2016 and 2019: out of support, no fix planned (Microsoft: consider permanently vulnerable)",
+    "Not affected: Exchange Online"
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Exchange Team: Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+      "date": "2026-12-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: Exchange Emergency Mitigation Service",
+      "url": "https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service",
+      "date": "2026-12-07",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA: CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "date": "2026-12-07",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities Catalog (CVE-2026-145693)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-07",
+      "type": "Government"
+    },
+    {
+      "name": "CERT-EU Security Advisory 2026-023",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-023/",
+      "date": "2026-12-07",
+      "type": "Government"
+    },
+    {
+      "name": "CSIRT Italia (ACN): Microsoft, exploitation of CVE-2026-145693 detected",
+      "url": "https://www.acn.gov.it/portale/w/microsoft-rilevato-sfruttamento-in-rete-della-cve-2026-145693",
+      "date": "2026-12-07",
+      "type": "Government"
+    },
+    {
+      "name": "BleepingComputer: Microsoft warns of Exchange Server zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "Security Affairs: U.S. CISA adds Microsoft Exchange Server flaw to its Known Exploited Vulnerabilities catalog",
+      "url": "https://securityaffairs.com/204892/hacking/u-s-cisa-adds-microsoft-exchange-server-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "Security Affairs: CVE-2026-42897, Microsoft confirms active exploitation of Exchange Server zero-day",
+      "url": "https://www.securityaffairs.com/192204/security/cve-2026-42897-microsoft-confirms-active-exploitation-of-exchange-server-zero-day.html",
+      "date": "2026-05-15",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-05-15",
+      "event": "Microsoft confirms exploitation of an earlier Outlook Web Access cross-site scripting zero-day, CVE-2026-42897"
+    },
+    {
+      "date": "2026-12-06",
+      "event": "Microsoft discloses CVE-2026-145693 and says exploitation has been detected; only an emergency mitigation is available"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "Microsoft updates its advisory; the Emergency Mitigation Service pushes the mitigation worldwide"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "CSIRT Italia (ACN) and CERT-EU publish advisories"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "CISA adds CVE-2026-145693 to the Known Exploited Vulnerabilities catalog"
+    },
+    {
+      "date": "2026-12-10",
+      "event": "CISA remediation deadline for US federal agencies"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Microsoft disclosed on 6 December a cross-site scripting flaw in Outlook Web Access on Exchange Server and says it is already being exploited. A specially crafted email can run JavaScript in the reader's OWA session when certain interaction conditions are met. There is no security update yet, only an emergency mitigation, and CISA added the flaw to its Known Exploited Vulnerabilities list on 7 December. CVSS 9.3 is the score given by CERT-EU; the scoring source and vector are not published in the sources we could read.",
+    "who_is_affected": "Organisations running Exchange Server Subscription Edition at any update level, and anyone still on Exchange 2016 or 2019, which are out of support and will not be fixed. Many hybrid Microsoft 365 tenants keep an on-premises Exchange server. Exchange Online is not affected.",
+    "what_attackers_do": "Step 1: The attacker sends a specially crafted email to a user on an on-premises Exchange server. Step 2: The user opens it in Outlook Web Access and, if certain interaction conditions are met, attacker JavaScript runs in the browser. Step 3: The script runs inside the user's OWA session; CSIRT Italia says this can expose sensitive information and let the attacker act as the user. Step 4: No source names the attacker, the start date or the campaign behind the exploitation.",
+    "what_you_should_do": [
+      "Check that the Exchange Emergency Mitigation Service has applied mitigation M2 on every Mailbox server, and that M2 is not listed under MitigationsBlocked.",
+      "Where the service cannot reach Microsoft, apply the mitigation with Microsoft's EOMT script, using the commands Microsoft published.",
+      "Tell users not to open OWA in Internet Explorer or Edge IE mode; Microsoft says the mitigation does not protect them there.",
+      "Treat Exchange 2016 and 2019 as permanently vulnerable: plan the move to Exchange SE or Exchange Online and limit OWA exposure meanwhile.",
+      "Install the Exchange SE security update as soon as Microsoft releases it, and follow CISA's instruction to run forensic triage on exposed servers."
+    ],
+    "why_this_is_serious": "OWA is internet-facing on most Exchange servers, the attack only needs an email, and exploitation is confirmed while no patch exists. An attacker inside a user's mail session can read mail and impersonate the user, which feeds business email compromise and phishing from a trusted address."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1566",
+        "technique_name": "Phishing",
+        "description": "A specially crafted email delivers the exploit (inference from Microsoft's description)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059.007",
+        "technique_name": "Command and Scripting Interpreter: JavaScript",
+        "description": "Attacker JavaScript runs in the victim's OWA browser session (inference)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1185",
+        "technique_name": "Browser Session Hijacking",
+        "description": "The script acts within the authenticated OWA session (inference)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1114.002",
+        "technique_name": "Email Collection: Remote Email Collection",
+        "description": "CSIRT Italia says sensitive information can be accessed (inference)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Microsoft, CISA, CERT-EU and CSIRT Italia publish no IOCs or log indicators for the exploitation. Detection here means confirming the mitigation is in place and noticing when it is missing or blocked.",
+    "log_sources": [
+      {
+        "source": "Exchange Management Shell (Get-ExchangeServer)",
+        "description": "MitigationsApplied and MitigationsBlocked per server; M2 must be applied, not blocked",
+        "priority": "Critical"
+      },
+      {
+        "source": "Windows Application log, source MSExchange Mitigation Service",
+        "description": "Events 1005 and 1006 record applied mitigations; event 1008 records errors such as the service not reaching Microsoft",
+        "priority": "High"
+      },
+      {
+        "source": "Exchange admin audit log (Search-AdminAuditLog)",
+        "description": "Changes that block or remove mitigations",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Mitigation M2 missing or blocked",
+        "description": "Server is exposed to CVE-2026-145693",
+        "log_field": "MitigationsApplied does not contain M2, or MitigationsBlocked contains M2",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Mitigation service errors",
+        "description": "The server cannot download mitigations from Microsoft, so it is not protected automatically",
+        "log_field": "EventID = 1008 AND Source = 'MSExchange Mitigation Service'",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Confirm the mitigation on every Mailbox server",
+      "description": "Mitigation M2 covers both CVE-2026-42897 and CVE-2026-145693; servers that still carry the CVE-2026-42897 mitigation are already covered, per Microsoft.",
+      "command": "Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked"
+    },
+    {
+      "priority": 2,
+      "action": "Apply the mitigation manually where the service cannot",
+      "description": "Download EOMT from aka.ms/UnifiedEOMT and run it on each non-Edge server. Expect side effects: OWA Print Calendar fails, inline images may not show, the OWACalendar.Proxy health set may report unhealthy, published calendars may return error 500.",
+      "command": "Get-ExchangeServer | Where-Object { $_.ServerRole -ne \"Edge\" } | .\\EOMT.ps1 -CVE \"CVE-2026-145693\""
+    },
+    {
+      "priority": 3,
+      "action": "Keep OWA out of Internet Explorer mode",
+      "description": "Microsoft says the mitigation does not protect OWA opened in Internet Explorer or Edge IE mode.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Plan for unsupported servers",
+      "description": "Exchange 2016 and 2019 will not receive a fix. Move to Exchange SE or Exchange Online and limit OWA exposure until then.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Patch and triage",
+      "description": "Install the Exchange SE security update when Microsoft releases it, and follow CISA's KEV instruction to run forensic triage on exposed servers.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 9
+}

@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-07T06:25:23.315Z",
-  "date": "2026-12-07",
+  "lastUpdated": "2026-12-08T06:22:54.922Z",
+  "date": "2026-12-08",
   "stats": {
-    "total": 159,
-    "critical": 105,
-    "high": 50,
+    "total": 163,
+    "critical": 107,
+    "high": 52,
     "medium": 3,
     "low": 1,
-    "cisaKev": 68,
-    "activeExploits": 75,
-    "totalSources": 2031
+    "cisaKev": 69,
+    "activeExploits": 77,
+    "totalSources": 2055
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,101 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-07-002",
+  "featuredBriefing": "TB-2026-12-08-002",
   "briefings": [
+    {
+      "id": "TB-2026-12-08-004",
+      "title": "NHN Cloud Breach: Attackers Used NVIDIA GPU Driver Flaws to Enter Containers in the Gwangju AI Data Center Region, Malware Found on Some Hypervisors",
+      "headline": "Attackers breach NHN Cloud through GPU driver flaws, malware hits hypervisors",
+      "severity": "High",
+      "date": "2026-12-08",
+      "cves": [],
+      "tags": [
+        "hot-topic",
+        "cloud",
+        "gpu",
+        "nvidia",
+        "south-korea",
+        "data-breach"
+      ],
+      "platforms": [
+        "kubernetes"
+      ],
+      "sourcesCount": 4,
+      "excerpt": "South Korean cloud provider NHN Cloud says an outsider gained unauthorised access to its cloud service and installed malware. Korean press and BleepingComputer report that the attacker used flaws in a..."
+    },
+    {
+      "id": "TB-2026-12-08-003",
+      "title": "HashiCorp CI Compromise (HCSEC-2026-64): Attackers Used Two GitHub Bot Accounts to Steal Release-Signing Keys and Cloud Secrets from Terraform, Vault and Packer Pipelines",
+      "headline": "Stolen HashiCorp release keys put Terraform and Vault users on alert",
+      "severity": "High",
+      "date": "2026-12-08",
+      "cves": [],
+      "tags": [
+        "cloud",
+        "supply-chain",
+        "github-actions",
+        "terraform",
+        "vault",
+        "ci-cd"
+      ],
+      "platforms": [
+        "github"
+      ],
+      "sourcesCount": 4,
+      "excerpt": "Attackers controlled two HashiCorp GitHub bot accounts on 5 December and used them to run code in the CI jobs of about a dozen repositories, according to Aikido. Aikido says secrets were stolen from s...",
+      "featured": true
+    },
+    {
+      "id": "TB-2026-12-08-002",
+      "title": "TeamViewer Critical Vulnerability Chain CVE-2026-125690 (CVSS 10.0): Unauthenticated Remote Code Execution in TeamViewer Remote, Tensor and ONE Clients: Update to 15.84.7",
+      "headline": "TeamViewer flaw chain lets attackers take over devices without logging in",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "cves": [
+        "CVE-2026-125690"
+      ],
+      "tags": [
+        "teamviewer",
+        "remote-access",
+        "rce",
+        "unauthenticated",
+        "windows",
+        "macos"
+      ],
+      "platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "sourcesCount": 6,
+      "excerpt": "TeamViewer disclosed a chain of vulnerabilities in its Remote, Tensor and ONE clients that could let an unauthenticated attacker run code on the device. The CVE record scores it 10.0, the maximum. Tea..."
+    },
+    {
+      "id": "TB-2026-12-08-001",
+      "title": "Microsoft Exchange Server OWA Zero-Day CVE-2026-145693 (CVSS 9.3, CISA KEV): A Crafted Email Runs JavaScript in Outlook Web Access, No Patch Yet: Confirm Microsoft's Mitigation Before the December 10 Deadline",
+      "headline": "Exchange Server zero-day runs code through a crafted email, no patch yet",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "cves": [
+        "CVE-2026-145693"
+      ],
+      "tags": [
+        "cloud",
+        "italy",
+        "microsoft-365",
+        "exchange",
+        "zero-day",
+        "cisa-kev"
+      ],
+      "platforms": [
+        "microsoft-365",
+        "windows"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Microsoft disclosed on 6 December a cross-site scripting flaw in Outlook Web Access on Exchange Server and says it is already being exploited. A specially crafted email can run JavaScript in the reade...",
+      "featured": true
+    },
     {
       "id": "TB-2026-12-07-003",
       "title": "NGINX HTTP/2 flow-control memory corruption (CVE-2026-123007) allows unauthenticated remote code execution in worker processes; public PoC, NCSC-FI and CERT-EU advisories, fixed in nginx 1.30.7 / 1.31.9 and NGINX Plus 37.0.8.1 / 37.3.0.1",

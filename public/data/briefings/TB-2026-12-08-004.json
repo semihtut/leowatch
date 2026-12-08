@@ -1,0 +1,171 @@
+{
+  "briefing_id": "TB-2026-12-08-004",
+  "title": "NHN Cloud Breach: Attackers Used NVIDIA GPU Driver Flaws to Enter Containers in the Gwangju AI Data Center Region, Malware Found on Some Hypervisors",
+  "headline": "Attackers breach NHN Cloud through GPU driver flaws, malware hits hypervisors",
+  "generated_date": "2026-12-08",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "hot-topic",
+    "cloud",
+    "gpu",
+    "nvidia",
+    "south-korea",
+    "data-breach"
+  ],
+  "platforms": [
+    "kubernetes"
+  ],
+  "affected_products": [
+    "NHN Cloud container environment in the Gwangju region (AI data center)",
+    "Some NHN Cloud hypervisors and customer instances running on them",
+    "NVIDIA GPU driver: the specific vulnerabilities used are not confirmed"
+  ],
+  "sources": [
+    {
+      "name": "BleepingComputer: Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "ETNews (Korean): NHN Cloud security breach",
+      "url": "https://www.etnews.com/20261207000050",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "ZDNet Korea: NHN Cloud Gwangju data center hacked, personal data leak under investigation",
+      "url": "https://zdnet.co.kr/view/?no=20261207090646",
+      "date": "2026-12-07",
+      "type": "News"
+    },
+    {
+      "name": "Newsis (Korean): NHN Cloud breach",
+      "url": "https://newsis.com/view/NISX20261207_0003897917",
+      "date": "2026-12-07",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-09-30",
+      "event": "NVIDIA publishes a GPU display driver security bulletin with several high-severity flaws; BleepingComputer names five of them, but which ones were used against NHN is not known"
+    },
+    {
+      "date": "2026-11-29",
+      "event": "First intrusion attempt, around 05:25 Korean time (ZDNet Korea)"
+    },
+    {
+      "date": "2026-12-04",
+      "event": "A separate DDoS attack disrupts NHN's public-sector cloud in the Pyeongchon region for about 1 hour 50 minutes"
+    },
+    {
+      "date": "2026-12-05",
+      "event": "NHN confirms the breach and reports it to KISA (ETNews)"
+    },
+    {
+      "date": "2026-12-06",
+      "event": "NHN posts a public notice on unauthorised access and malware installation"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "Korean press and BleepingComputer report the breach"
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "South Korean cloud provider NHN Cloud says an outsider gained unauthorised access to its cloud service and installed malware. Korean press and BleepingComputer report that the attacker used flaws in an NVIDIA GPU driver to enter the container environment in the Gwangju region, and that malware traces were found on some hypervisors, with some customer instances on them talking to outside servers. The specific NVIDIA vulnerabilities and how the attacker moved from containers to hypervisors are not published; NHN says the investigation continues. Sourcing note: NHN's own notice could not be read directly, so this briefing relies on four independent press reports that quote it.",
+    "who_is_affected": "NHN Cloud customers, especially those with instances in the Gwangju region; NHN has notified affected customers individually and says no personal data leak has been confirmed so far. More broadly, any provider or company running shared GPU infrastructure where tenants reach NVIDIA drivers.",
+    "what_attackers_do": "Step 1: The attacker exploits an NVIDIA GPU driver vulnerability, not yet identified, to get into containers in the Gwangju region. Step 2: The sources do not explain how the attacker then reached the hypervisors. Step 3: Malware is installed on some hypervisors, and some customer instances on them communicate with attacker servers. Step 4: NHN blocks the attacker's IP addresses, isolates nodes, disables the compromised management tool's API and revokes possibly leaked privileges.",
+    "what_you_should_do": [
+      "NHN Cloud customers: check outbound traffic from your instances for the two published IP addresses and follow NHN's notice.",
+      "If you run shared GPU infrastructure, apply NVIDIA's September 2026 GPU driver and vGPU fixes and keep tenant workloads off hosts with outdated drivers.",
+      "Rotate credentials and tokens held on any instance that talked to the published addresses.",
+      "Watch for NVIDIA or NHN statements naming the vulnerabilities used."
+    ],
+    "why_this_is_serious": "A tenant-side flaw that leads to malware on the provider's hypervisors breaks the isolation cloud customers rely on. GPU capacity for AI is shared and in high demand, so driver flaws on those hosts become a path from one customer to the platform and to other customers."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1068",
+        "technique_name": "Exploitation for Privilege Escalation",
+        "description": "GPU driver flaw used to break out of the tenant environment (inference)"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1611",
+        "technique_name": "Escape to Host",
+        "description": "Malware reached hypervisors; the exact path is not published (inference)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1071",
+        "technique_name": "Application Layer Protocol",
+        "description": "Customer instances communicated with attacker servers (inference)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "NHN published two attacker IP addresses and asked customers whose instances communicated with them to make contact. No file hashes or CVE IDs are published.",
+    "log_sources": [
+      {
+        "source": "VPC flow logs and firewall logs",
+        "description": "Outbound connections from cloud instances to the published addresses",
+        "priority": "Critical"
+      },
+      {
+        "source": "GPU host driver inventory",
+        "description": "NVIDIA driver and vGPU manager versions on shared GPU hosts",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Traffic to published attacker addresses",
+        "description": "Instances in contact with the NHN attacker infrastructure",
+        "log_field": "dest_ip IN ('84.32.70.155','66.165.226.43')",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Outdated NVIDIA drivers on shared GPU hosts",
+        "description": "Hosts missing the September 2026 NVIDIA fixes",
+        "log_field": "nvidia_driver_version < fixed_version_per_bulletin",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": [
+      "84.32.70.155",
+      "66.165.226.43"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check for the attacker addresses",
+      "description": "Search outbound logs for 84.32.70.155 and 66.165.226.43 and contact NHN if you find hits.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Patch NVIDIA drivers on GPU hosts",
+      "description": "Apply NVIDIA's September 2026 GPU driver and vGPU fixes; the exact fix used against NHN is not known.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Rotate exposed credentials",
+      "description": "Rotate keys and tokens on instances that communicated with the published addresses.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 4
+}
