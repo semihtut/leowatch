@@ -1,0 +1,201 @@
+{
+  "briefing_id": "TB-2026-12-09-002",
+  "title": "A human-guided AI agent broke into Apereo CAS single sign-on servers at three organisations and took about 9,000 MFA seeds plus SAML, OAuth and Kerberos signing material",
+  "headline": "AI-assisted attacker steals MFA seeds and signing keys from Apereo CAS servers",
+  "generated_date": "2026-12-09",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "identity",
+    "sso",
+    "apereo-cas",
+    "mfa",
+    "credential-theft",
+    "ai-assisted",
+    "signing-keys"
+  ],
+  "platforms": [],
+  "affected_products": [
+    "Apereo CAS 7.3.x before 7.3.8.3"
+  ],
+  "sources": [
+    {
+      "name": "CrowdStrike: LLM-assisted campaign against Apereo CAS",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas",
+      "date": "2026-12-07",
+      "type": "Research"
+    },
+    {
+      "name": "Apereo CAS vulnerability disclosure (2026-09-08)",
+      "url": "https://apereo.github.io/2026/09/08/vuln/",
+      "date": "2026-09-08",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "BleepingComputer: AI-assisted hackers stole auth secrets in Apereo CAS attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+      "date": "2026-12-08",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-09-04",
+      "event": "Anonymous third-party researchers, working almost entirely through AI analysis, report the flaw to Apereo."
+    },
+    {
+      "date": "2026-09-08",
+      "event": "Apereo discloses the flaw and publishes fixed releases, including CAS 7.3.8.3."
+    },
+    {
+      "date": "2026-10-04",
+      "event": "First intrusion, at a US logistics company (about 3 hours, from 02:26 UTC)."
+    },
+    {
+      "date": "2026-10-05",
+      "event": "Second intrusion, at a multinational insurer (03:48 to 04:57 UTC)."
+    },
+    {
+      "date": "2026-10-09",
+      "event": "Third intrusion, at a US insurer (01:22 to 02:36 UTC)."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "CrowdStrike publishes its report on the campaign."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "BleepingComputer reports the findings."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "CrowdStrike reports that an attacker used an AI agent, steered by a human, to break into Apereo CAS servers at three organisations in early October 2026. CAS is an open-source single sign-on system that many universities and companies run. The attacker reached the servers through a flaw Apereo had already patched on 2026-09-08, then took about 9,000 one-time-password (TOTP) seeds from an MFA database at the insurer, plus Kerberos keytabs and the keys used to sign SAML, OAuth and JWT tokens. CrowdStrike says that material is enough to forge sign-in tokens. It did not establish whether the stolen secrets were used afterwards. No CVE has been assigned to the flaw, and CrowdStrike asked that one be requested.",
+    "who_is_affected": "Organisations running Apereo CAS 7.3.x that had not moved to 7.3.8.3 or later. Apereo says other maintained versions are best-effort confirmed as not affected. Three victims are confirmed: a US logistics company, a multinational insurer and a US insurer. We found no Nordic victim and no advisory from a Nordic authority; whether Nordic organisations run CAS was not confirmed. Sourcing is thin: three sources, one primary research report, no CVE and no CISA KEV entry found.",
+    "what_attackers_do": "Step 1: Send an unauthenticated request with a crafted theme value to the public CAS login page; Apereo says this reaches an expression parser and runs commands as the CAS service account (CrowdStrike did not directly observe the first exploit). Step 2: Drop tools under /tmp, open a command channel to a server on ports 8443 and 8444 and set up an SSH tunnel. Step 3: Dump the MFA database and collect Kerberos keytabs and SAML, OAuth and JWT signing keys. Step 4: At one victim, overwrite the passwords of four accounts. Step 5: Try a Linux kernel exploit to gain root; CrowdStrike saw no evidence it worked.",
+    "what_you_should_do": [
+      "Upgrade CAS to 7.3.8.3 or later. Apereo says to update cas.version in gradle.properties and rebuild; it gives no workaround.",
+      "Hunt for the indicators below on every CAS host, including the /tmp files, the SSH tunnel key and connections to the listed address.",
+      "If you find a hit, or cannot rule one out, treat TOTP seeds, Kerberos keytabs, SAML and OAuth or JWT signing keys and stored credentials as exposed and rotate them. This is our inference: neither CrowdStrike nor Apereo gives rotation advice.",
+      "Limit outbound traffic from CAS hosts to an allowlist and alert on child processes started by the CAS Java process.",
+      "Run CAS in minimal containers and disable JShell and Python interpreters where they are not needed."
+    ],
+    "why_this_is_serious": "A single sign-on server is the key store for every application behind it. Stolen signing keys let an attacker forge logins that look valid to downstream services, including cloud applications that trust the CAS identity provider, and stolen TOTP seeds remove the second factor. Resetting passwords does not help once keys and seeds are out. The flaw was found by AI analysis, patched in September and exploited within a month, which shortens the time defenders have to apply the update. Apereo does not use the term SpEL injection that CrowdStrike uses, and no CVSS score exists."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Crafted theme value sent to the CAS login endpoint (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1111",
+        "technique_name": "Multi-Factor Authentication Interception",
+        "description": "Theft of about 9,000 TOTP seeds (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.004",
+        "technique_name": "Unsecured Credentials: Private Keys",
+        "description": "Kerberos keytabs and SAML, OAuth and JWT signing keys taken (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1098",
+        "technique_name": "Account Manipulation",
+        "description": "Passwords of four accounts overwritten at one victim (analyst mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1572",
+        "technique_name": "Protocol Tunneling",
+        "description": "SSH tunnel and command channel on ports 8443 and 8444 (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "The indicators below are as written in CrowdStrike's report and were not verified independently. CrowdStrike published no domains or user agents. The IP address is short-lived evidence, not a complete blocklist.",
+    "log_sources": [
+      {
+        "source": "CAS host process and file telemetry (EDR or auditd)",
+        "description": "Child processes of the CAS Java process, files under /tmp and the tomcat user's .ssh directory",
+        "priority": "Critical"
+      },
+      {
+        "source": "Firewall and proxy logs for CAS hosts",
+        "description": "Outbound connections on ports 8443 and 8444 and to the listed address",
+        "priority": "High"
+      },
+      {
+        "source": "CAS access logs and downstream IdP audit logs",
+        "description": "Requests with unusual theme values, and logins that use forged tokens or unexpected signing keys",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Connections to 84.75.40[.]95 on ports 8443 or 8444",
+        "description": "Command-and-control address in CrowdStrike's report",
+        "log_field": "destination IP and port",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Files /tmp/poc, /tmp/poc.log, /tmp/.x2 and /home/tomcat/.ssh/tun",
+        "description": "Exploit and tunnel artefacts",
+        "log_field": "file path",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Exploit binary SHA-256 a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+        "description": "Hash from CrowdStrike",
+        "log_field": "SHA256",
+        "severity": "High"
+      },
+      {
+        "indicator": "SSH key comment root@blackfyre and the string KANAL-TEST-blackfyre",
+        "description": "Attacker key and token strings; the attacker's commands also contained Turkish text",
+        "log_field": "authorized_keys, command lines",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": [
+      "84.75.40.95"
+    ]
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Upgrade Apereo CAS to 7.3.8.3 or later",
+      "description": "Set cas.version in gradle.properties and rebuild. No workaround exists. We found no GitHub release page for 7.3.8.3, so check Apereo's release notes.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Hunt for the indicators on all CAS hosts",
+      "description": "Check for the /tmp files, the tun key, the key comment and outbound traffic to 84.75.40.95 on 8443 and 8444.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Rotate secrets if exposure is possible",
+      "description": "Re-enrol MFA seeds, replace Kerberos keytabs, SAML, OAuth and JWT signing keys and any credentials stored in LDAP or the CAS database. Do this from a clean host. This is our inference, not vendor guidance.",
+      "command": null
+    },
+    {
+      "priority": 4,
+      "action": "Restrict egress and process behaviour on CAS hosts",
+      "description": "Allowlist outbound traffic and alert on child processes of the Java CAS process.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 3
+}

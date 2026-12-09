@@ -1,0 +1,235 @@
+{
+  "briefing_id": "TB-2026-12-09-001",
+  "title": "A stolen Microsoft 365 access token kept working after a password reset and session revocation until it expired, in a helpdesk-impersonation case reported by Triskele Labs",
+  "headline": "Revoking sessions did not stop a stolen Microsoft 365 access token",
+  "generated_date": "2026-12-09",
+  "status": "ACTIVE",
+  "featured": true,
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "cloud",
+    "microsoft-365",
+    "entra-id",
+    "identity",
+    "token-theft",
+    "session-revocation",
+    "helpdesk-impersonation",
+    "sharepoint"
+  ],
+  "platforms": [
+    "microsoft-365",
+    "entra-id"
+  ],
+  "affected_products": [
+    "Microsoft 365 (SharePoint Online, Exchange Online, Teams)",
+    "Microsoft Entra ID access tokens"
+  ],
+  "sources": [
+    {
+      "name": "Triskele Labs: Revoke sessions won't stop a stolen M365 access token",
+      "url": "https://www.triskelelabs.com/resources/revoke-sessions-wont-stop-a-stolen-m365-access-token",
+      "date": "2026-12-09",
+      "type": "Research"
+    },
+    {
+      "name": "Microsoft Learn: Access tokens in the Microsoft identity platform",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens",
+      "date": "2026-12-05",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: Continuous access evaluation in Microsoft Entra",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation",
+      "date": "2026-09-22",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: user: revokeSignInSessions (Microsoft Graph)",
+      "url": "https://learn.microsoft.com/en-us/graph/api/user-revokesigninsessions?view=graph-rest-1.0",
+      "date": "2025-07-23",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: How Token Protection enhances Conditional Access",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection",
+      "date": "2026-08-20",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: Protecting tokens in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/devices/protecting-tokens-microsoft-entra-id",
+      "date": "2026-12-08",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Learn: AADNonInteractiveUserSignInLogs table reference",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs",
+      "date": "2026-08-28",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA Eviction Strategies Tool: CM0077 Revoke Microsoft 365 Refresh Tokens",
+      "url": "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0077",
+      "date": "2025-03-14",
+      "type": "Government"
+    },
+    {
+      "name": "Huntress: Microsoft 365 token spray and replay campaign",
+      "url": "https://www.huntress.com/blog/token-replay-spray",
+      "date": "2026-10-22",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2025-03-14",
+      "event": "CISA's eviction tool page states that Microsoft 365 access tokens cannot be revoked and expire on their own (the page footer says 2025-03-13)."
+    },
+    {
+      "date": "2026-07-14",
+      "event": "Start of a separate token replay campaign tracked by Huntress (to 2026-09-22): at least 497 successful sign-ins across 79 organisations."
+    },
+    {
+      "date": "2026-10-22",
+      "event": "Huntress publishes its token replay research."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "Triskele Labs' article shows a last-updated date of this day. The article does not state when its incident happened or when it was first published."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Triskele Labs, an Australian security firm, describes an incident in which an attacker posing as the help desk on Microsoft Teams got an employee to open Quick Assist. During the screen share the employee signed in to Microsoft 365 on their own laptop, which produced a valid access token. Triskele believes the token was copied out with browser developer tools. About a minute later a wildcard search of SharePoint ran through Microsoft Graph from a hosting-provider address, and thousands of files were downloaded. The company reset the password and revoked the user's sessions, and neither stopped the downloads. They ended roughly 90 minutes after the token was issued, when it expired. This is not a software flaw and has no CVE. It is a gap between what administrators expect session revocation to do and what it does.",
+    "who_is_affected": "Any Microsoft 365 organisation that relies on password reset and session revocation as its main response to a compromised account. The incident itself rests on Triskele's own report and lab tests, and no other source confirms it. The mechanism is confirmed by Microsoft's documentation: revokeSignInSessions invalidates refresh tokens and browser session cookies, and CISA states that access tokens cannot be revoked. No Nordic victim or Nordic authority advisory was found for this case.",
+    "what_attackers_do": "Step 1: Message and phone staff from an external Teams account that poses as the help desk. Step 2: Persuade one person to open Quick Assist and sign in to Microsoft 365 during the session, so a genuine MFA sign-in issues an access token. Step 3: Copy the token out of the browser with developer tools, with no malware involved, and pass it to the attacker. Step 4: Replay the token against SharePoint through Microsoft Graph from a hosting-provider address, then bulk download after the victim's laptop is switched off. Step 5: Keep downloading until the token expires, because password reset and session revocation do not end it.",
+    "what_you_should_do": [
+      "When an account is compromised, disable it first and keep it disabled until the access token lifetime has passed, then reset the password and revoke sessions. In Triskele's lab, disabling the account blocked SharePoint downloads within about 1 minute, and re-enabling it restored access at once.",
+      "Hunt for token replay: non-interactive sign-ins from an address that has no matching interactive sign-in for the same session (query below).",
+      "Turn on Conditional Access Token Protection where it is supported. It binds sign-in session tokens to the device, so a token copied to another machine is rejected. Browser support is limited to preview and Azure Resource Manager, so do not count on it alone.",
+      "Make sure continuous access evaluation is not undermined: use IP-based named locations only, because CAE does not evaluate country-based locations or MFA trusted IPs.",
+      "Restrict who can start Teams chats from outside the organisation, and block or limit Quick Assist where the help desk does not need it."
+    ],
+    "why_this_is_serious": "The standard first response to a phished account is a password reset plus session revocation, and in this case neither ended the access. Microsoft's own pages describe lifetimes of 60 to 90 minutes for ordinary access tokens, 1 to 2 hours in some tenant configurations, and up to 28 hours for CAE-capable sessions, so the exposure window is hours, not seconds. Triskele reports that the attacker needed no malware and no stolen password. The sources disagree on whether revocation 'works': Microsoft's page says it invalidates refresh tokens and cookies only, while Huntress says sessions must be revoked to stop a stolen token. Read together, revocation stops new tokens being issued and does not kill the access token already issued. Sourcing note: the incident is single-source, the mechanics are well supported."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1566",
+        "technique_name": "Phishing",
+        "description": "Teams message and phone call posing as the help desk (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1219.002",
+        "technique_name": "Remote Access Software",
+        "description": "Quick Assist screen share used to get the user to sign in (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "description": "Access token copied from the browser with developer tools (analyst mapping)"
+      },
+      {
+        "tactic": "Defense Evasion",
+        "technique_id": "T1550.001",
+        "technique_name": "Use Alternate Authentication Material: Application Access Token",
+        "description": "Replay of the copied token from a different address; Huntress lists this technique for its own campaign"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1213.002",
+        "technique_name": "Data from Information Repositories: SharePoint",
+        "description": "Wildcard search and bulk download of SharePoint files (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Token replay shows up as a sign-in without a matching sign-in: the user signed in once on their own machine, and the replay comes from a different address with no sign-in of its own. Triskele names only 'Unified Audit Log and Entra sign-in logs' and publishes no queries. The KQL below is our own illustration built on the AADNonInteractiveUserSignInLogs columns Microsoft documents; it has not been run against a tenant, so test it and tune the resources and time window first. The replay address in Triskele's case is not published, so there are no indicators of compromise to list.",
+    "log_sources": [
+      {
+        "source": "Entra non-interactive sign-in logs (AADNonInteractiveUserSignInLogs)",
+        "description": "Token use by apps and clients; fields include IPAddress, UserAgent, ResourceDisplayName, IncomingTokenType, UniqueTokenIdentifier, SessionId and TokenProtectionStatusDetails",
+        "priority": "Critical"
+      },
+      {
+        "source": "Entra interactive sign-in logs (SigninLogs)",
+        "description": "The original sign-in and its address, used as the baseline for the session",
+        "priority": "High"
+      },
+      {
+        "source": "Unified Audit Log (SharePoint file access, download and search events)",
+        "description": "Bulk FileDownloaded and search activity by the affected user from an unexpected address",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Non-interactive sign-in to Microsoft Graph or SharePoint from an address that never signed in interactively in the same session",
+        "description": "The core replay pattern from Triskele's lab",
+        "log_field": "IPAddress, SessionId",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Hosting-provider addresses and scripted user agents (node, bare Mozilla/5.0) using OAuth2:Token",
+        "description": "Seen in the separate Huntress campaign",
+        "log_field": "UserAgent, IPAddress",
+        "severity": "High"
+      },
+      {
+        "indicator": "Bulk SharePoint downloads shortly after a Quick Assist session",
+        "description": "Thousands of files taken in about 90 minutes in Triskele's case",
+        "log_field": "Operation = FileDownloaded",
+        "severity": "High"
+      },
+      {
+        "indicator": "Sign-in with token protection not applied on a supported native app",
+        "description": "Unbound tokens are the ones that can be replayed",
+        "log_field": "TokenProtectionStatusDetails",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Change the containment order for compromised accounts",
+      "description": "Disable the account first, keep it disabled for at least 90 minutes after the last suspicious sign-in (Triskele's recommendation, based on its lab), then reset the password and revoke sessions. Re-enabling early restores access while the token is still alive.",
+      "command": "Update-MgUser -UserId <user-object-id> -AccountEnabled:$false"
+    },
+    {
+      "priority": 2,
+      "action": "Revoke refresh tokens and sessions after disabling",
+      "description": "This stops new tokens being issued. It does not end an access token already issued.",
+      "command": "Revoke-MgUserSignInSession -UserId <user-object-id>"
+    },
+    {
+      "priority": 3,
+      "action": "Hunt for replayed tokens in the last 7 days",
+      "description": "Run the illustrative KQL in detection guidance, then review SharePoint downloads for the affected users in the Unified Audit Log. The query is our own illustration and untested: Illustrative: non-interactive token use from an address with no interactive sign-in in the same session (untested).",
+      "command": "let interactive = SigninLogs\n| where TimeGenerated > ago(7d) and ResultType == 0\n| summarize InteractiveIPs = make_set(IPAddress) by UserPrincipalName, SessionId;\nAADNonInteractiveUserSignInLogs\n| where TimeGenerated > ago(7d) and ResultType == 0\n| where ResourceDisplayName in (\"Microsoft Graph\", \"Office 365 SharePoint Online\")\n| join kind=inner interactive on UserPrincipalName, SessionId\n| where not(set_has_element(InteractiveIPs, IPAddress))\n| project TimeGenerated, UserPrincipalName, IPAddress, UserAgent, AppDisplayName, ResourceDisplayName, SessionId, UniqueTokenIdentifier, IncomingTokenType\n| order by TimeGenerated desc"
+    },
+    {
+      "priority": 4,
+      "action": "Review Token Protection and CAE settings",
+      "description": "Enable Token Protection for supported native clients in report-only mode first. Check that Conditional Access uses IP-based named locations so CAE can enforce in real time.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Tighten external Teams and Quick Assist exposure",
+      "description": "Limit external Teams chats from unknown tenants and remove Quick Assist where the help desk does not use it.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 9
+}

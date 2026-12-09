@@ -1,5 +1,56 @@
 [
   {
+    "id": "NW-2026-12-09-01",
+    "added": "2026-12-09",
+    "title": "AWS fixes unverified S3 bucket ownership in the Aspire.Hosting.AWS CDK bootstrap",
+    "summary": "AWS bulletin 2026-210-AWS (CVE-2026-146623, labelled Important, no CVSS given) says a remote unauthenticated actor might read CDK file assets, including Lambda packages and nested CloudFormation templates, and replace Lambda code and templates deployed in a customer account. Affected: Aspire.Hosting.AWS 13.3.0 up to 13.7.3. AWS reports no exploitation.",
+    "why_it_matters": "A bootstrap bucket that your account does not own can let someone else swap the code your pipeline deploys into AWS.",
+    "cloud": true,
+    "action": "Upgrade Aspire.Hosting.AWS to 13.7.4 or later, and confirm the default CDK bootstrap assets bucket exists and is owned by your own account.",
+    "platforms": [
+      "aws"
+    ],
+    "tags": [
+      "aws",
+      "cdk",
+      "supply-chain",
+      "lambda"
+    ],
+    "sources": [
+      {
+        "name": "AWS Security Bulletin 2026-210-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-210-aws/",
+        "date": "2026-12-08",
+        "type": "Vendor Advisory"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-09-02",
+    "added": "2026-12-09",
+    "title": "Norway: Digi.no says thousands of Nginx servers are still unpatched after an NSM warning",
+    "summary": "Digi.no reports that the Norwegian National Security Authority (NSM) warned in mid-November about several critical Nginx vulnerabilities and urged all Norwegian organisations to update, and that thousands of servers are still unpatched. The article is paywalled; the CVE IDs and the exact count were not visible, and we found no NSM advisory text.",
+    "why_it_matters": "A Nordic authority warning that is still largely unheeded points to exposed Nginx servers in the owner's region.",
+    "cloud": false,
+    "action": null,
+    "platforms": [],
+    "tags": [
+      "nordic",
+      "norway",
+      "nginx"
+    ],
+    "sources": [
+      {
+        "name": "Digi.no: NSM varslet om kritisk sarbarhet, men nesten ingen folger radene",
+        "url": "https://www.digi.no/sikkerhet/nsm-varslet-om-kritisk-sarbarhet-men-nesten-ingen-folger-radene/7192695",
+        "date": "2026-12-09",
+        "type": "News"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
     "id": "NW-2026-12-08-01",
     "added": "2026-12-08",
     "title": "Istio fixes istiod denial of service and identity injection flaws",
@@ -76,7 +127,7 @@
         "type": "Research"
       }
     ],
-    "promoted_to": null
+    "promoted_to": "TB-2026-12-09-002"
   },
   {
     "id": "NW-2026-12-07-01",

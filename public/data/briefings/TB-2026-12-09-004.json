@@ -1,0 +1,207 @@
+{
+  "briefing_id": "TB-2026-12-09-004",
+  "title": "Microsoft December 2026 Patch Tuesday: a publicly disclosed Entra Connect Sync flaw can let an on-premises attacker take over a cloud administrator account",
+  "headline": "Patch Tuesday: Entra Connect flaw lets on-prem attackers hijack cloud admins",
+  "generated_date": "2026-12-09",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": 7.2,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [
+    "CVE-2026-20961",
+    "CVE-2026-135312",
+    "CVE-2026-145693",
+    "CVE-2026-139934"
+  ],
+  "tags": [
+    "hot-topic",
+    "cloud",
+    "microsoft",
+    "entra-id",
+    "azure",
+    "identity",
+    "patch-tuesday"
+  ],
+  "platforms": [
+    "entra-id",
+    "azure",
+    "windows"
+  ],
+  "affected_products": [
+    "Microsoft Entra Connect Sync",
+    "Windows (Narrator, lock screen)",
+    "Microsoft Exchange Server Subscription Edition (on-premises)",
+    "Azure API Management (Classic tiers)"
+  ],
+  "sources": [
+    {
+      "name": "Tenable: Microsoft's December 2026 Patch Tuesday addresses 1,323 CVEs",
+      "url": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "date": "2026-12-08",
+      "type": "Research"
+    },
+    {
+      "name": "Rapid7: Patch Tuesday, December 2026",
+      "url": "https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/",
+      "date": "2026-12-08",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero-days",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+      "date": "2026-12-08",
+      "type": "News"
+    },
+    {
+      "name": "MSRC CSAF advisory: CVE-2026-145693 (Exchange Server)",
+      "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-145693.json",
+      "date": "2026-12-06",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "MSRC CSAF advisory: CVE-2026-139934 (Azure API Management)",
+      "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-139934.json",
+      "date": "2026-12-03",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "MSRC CSAF advisory: CVE-2026-135312 (Windows Narrator)",
+      "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-135312.json",
+      "date": "2026-12-08",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-07",
+      "type": "Government"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-03",
+      "event": "Microsoft releases the advisory for Azure API Management CVE-2026-139934 (rated 9.8 by Microsoft); CISA adds it to the KEV catalog on 2026-12-04."
+    },
+    {
+      "date": "2026-12-06",
+      "event": "Microsoft discloses Exchange Server CVE-2026-145693 (CVSS 9.3, exploited, no patch yet); CISA adds it to KEV on 2026-12-07 with a due date of 2026-12-10."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Patch Tuesday. Microsoft publishes Entra Connect Sync CVE-2026-20961 and Windows Narrator CVE-2026-135312, both publicly disclosed before a patch."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Microsoft's December Patch Tuesday on 2026-12-08 fixed more than 1,300 flaws (Tenable counts 1,323, Rapid7 1,329, BleepingComputer 1,541) and was described as having four zero-days. Two of them, Exchange Server CVE-2026-145693 and Azure API Management CVE-2026-139934, are exploited and were released before Patch Tuesday; we cover them in earlier briefings. The two new ones were publicly disclosed but not exploited, according to Tenable and Rapid7. The one that matters most for cloud teams is CVE-2026-20961 in Microsoft Entra Connect Sync, nicknamed Syncjacking, with a score of 7.2. An attacker with on-premises Active Directory rights below Global Administrator can delete the local account linked to a cloud admin, give a local account they control the same identifier and have Entra Connect link it. They then get administrator rights in the cloud tenant with no user interaction. The other zero-day, CVE-2026-135312 in Windows Narrator, is a lock-screen bypass that needs physical access and scores 6.8.",
+    "who_is_affected": "Organisations that synchronise on-premises Active Directory to Microsoft Entra ID with Entra Connect Sync, which is common in Nordic and other hybrid environments. The attacker needs an existing foothold in on-premises AD. We could not read Microsoft's own advisory for CVE-2026-20961: the update guide page returned only a page title and the CSAF file returned a 404. The fixed Entra Connect Sync version, the CVSS vector and the detection guidance Rapid7 says Microsoft gave are therefore not confirmed here. Narrator fixed builds are listed in Microsoft's CSAF file for Windows 11 24H2, 25H2 and 26H2, Server 2025 and Windows 11 26H1. No Nordic authority advisory was found for this release.",
+    "what_attackers_do": "Step 1: Gain a foothold in the on-premises Active Directory with permissions below Global Administrator. Step 2: Delete the local account that is linked to a cloud administrator. Step 3: Apply that administrator's sourceAnchor to a local account the attacker controls. Step 4: Entra Connect Sync links the attacker's account to the cloud administrator identity. Step 5: The attacker holds administrator privileges in the cloud tenant. This sequence is Rapid7's description; Tenable only says an authenticated attacker can elevate privileges over a network because of incorrect authorization.",
+    "what_you_should_do": [
+      "Apply the December update for Entra Connect Sync as soon as Microsoft's advisory gives the fixed version, and check it before the rollout. We could not confirm the version number.",
+      "Until it is patched, tighten who can delete or modify objects in the synchronised OUs, and treat cloud admin accounts that are synced from on-premises as exposed.",
+      "Where possible, use cloud-only administrator accounts that are not synchronised from on-premises AD.",
+      "Watch Entra Connect for InvalidHardMatch sync errors, which BleepingComputer's reporting points to as a sign of this activity. Rapid7 says Microsoft published detection advice; read the Microsoft advisory.",
+      "Apply the Narrator fix to Windows 11 24H2 and later and Server 2025 devices that sit in public or shared spaces."
+    ],
+    "why_this_is_serious": "A hybrid identity link that lets someone with on-premises rights below Global Administrator end up as a cloud admin collapses the boundary many tenants rely on. The flaw was publicly disclosed before the patch, which gives attackers time. Microsoft rates exploitation as less likely and neither source reports exploitation, so the urgency is for planning, not panic. Sourcing is thinner than usual: two security vendors and a news site, with the Microsoft advisory for this CVE unreadable, and the CVSS score of 7.2 comes from vendor blogs, not from a record we could open."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1098.001",
+        "technique_name": "Account Manipulation: Additional Cloud Credentials",
+        "description": "Attacker links a controlled on-premises account to a cloud administrator identity (analyst mapping)"
+      },
+      {
+        "tactic": "Persistence",
+        "technique_id": "T1078.004",
+        "technique_name": "Valid Accounts: Cloud Accounts",
+        "description": "Resulting access runs as the cloud administrator (analyst mapping)"
+      },
+      {
+        "tactic": "Privilege Escalation",
+        "technique_id": "T1548",
+        "technique_name": "Abuse Elevation Control Mechanism",
+        "description": "Narrator lock-screen bypass from physical access (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "We could not read Microsoft's detection advice for CVE-2026-20961, and no source we opened lists log events other than the InvalidHardMatch sync error mentioned by BleepingComputer. The KQL below is an untested illustration for hunting changes to the on-premises-to-cloud link: it uses Entra audit logs and must be tuned to your tenant.",
+    "log_sources": [
+      {
+        "source": "Entra audit logs (AuditLogs)",
+        "description": "Changes to synchronised users and role assignments made by the sync service account",
+        "priority": "Critical"
+      },
+      {
+        "source": "Entra Connect Sync server event logs and sync errors",
+        "description": "InvalidHardMatch and other matching errors",
+        "priority": "High"
+      },
+      {
+        "source": "On-premises Active Directory security logs",
+        "description": "Deletion of a user object and changes to the attribute used as the sourceAnchor",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "InvalidHardMatch sync errors in Entra Connect",
+        "description": "Reported by BleepingComputer as a sign to watch for",
+        "log_field": "sync error type",
+        "severity": "High"
+      },
+      {
+        "indicator": "Deletion of an on-premises user linked to a privileged cloud role, followed by a new account with the same sourceAnchor",
+        "description": "Rapid7's description of the attack sequence",
+        "log_field": "AD event 4726 (user deleted), sourceAnchor / ImmutableId",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Role assignment or sign-in activity for a Global Administrator right after a sync cycle changed the account",
+        "description": "Possible takeover result (analyst inference)",
+        "log_field": "AuditLogs OperationName",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Update Entra Connect Sync once the fixed version is confirmed",
+      "description": "Read Microsoft's advisory for CVE-2026-20961 for the fixed version. Our sources do not state it. Plan the upgrade on the Entra Connect server and test the sync afterwards.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Check which cloud admins are synced from on-premises",
+      "description": "List Global Administrators and other privileged roles whose accounts are synchronised and move them to cloud-only accounts.",
+      "command": "Get-MgDirectoryRoleMember -DirectoryRoleId <role-id> | Select-Object Id, AdditionalProperties"
+    },
+    {
+      "priority": 3,
+      "action": "Hunt for matching errors and unusual sync changes",
+      "description": "Review InvalidHardMatch errors and run the illustrative audit query in detection guidance. The query is our own illustration and untested: Illustrative: sync-driven changes to privileged accounts (untested).",
+      "command": "AuditLogs\n| where TimeGenerated > ago(7d)\n| where InitiatedBy has \"Microsoft Entra Connect\" or InitiatedBy has \"Sync_\"\n| where OperationName in (\"Update user\", \"Add member to role\", \"Add user\")\n| extend Target = tostring(TargetResources[0].userPrincipalName)\n| project TimeGenerated, OperationName, Target, InitiatedBy, Result\n| order by TimeGenerated desc"
+    },
+    {
+      "priority": 4,
+      "action": "Apply the Windows Narrator fix",
+      "description": "Install the December cumulative update on Windows 11 24H2 and later and Server 2025 devices with physical exposure.",
+      "command": null
+    },
+    {
+      "priority": 5,
+      "action": "Confirm Exchange and Azure API Management actions are done",
+      "description": "Exchange CVE-2026-145693 has only a mitigation (no patch at the time of writing); for Azure API Management CVE-2026-139934 rotate API Management and referenced Key Vault secrets.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 7
+}

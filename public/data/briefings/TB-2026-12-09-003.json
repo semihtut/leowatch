@@ -1,0 +1,139 @@
+{
+  "briefing_id": "TB-2026-12-09-003",
+  "title": "Fortra revoked every current Cobalt Strike license key after what it calls an AI-driven security event that took its download server offline",
+  "headline": "Fortra revokes all Cobalt Strike license keys after a security incident",
+  "generated_date": "2026-12-09",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": false,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "supply-chain",
+    "vendor-breach",
+    "cobalt-strike",
+    "fortra",
+    "red-team"
+  ],
+  "platforms": [],
+  "affected_products": [
+    "Fortra Cobalt Strike 4.13 licenses",
+    "Fortra Brand Protection, Suspicious Email Analysis and Cloud Email Protection (external services disabled)"
+  ],
+  "sources": [
+    {
+      "name": "BleepingComputer: Fortra revokes all Cobalt Strike license keys after cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+      "date": "2026-12-08",
+      "type": "News"
+    },
+    {
+      "name": "The Record: Fortra revokes Cobalt Strike licenses after AI-driven incident",
+      "url": "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident",
+      "date": "2026-12-08",
+      "type": "News"
+    },
+    {
+      "name": "Help Net Security: Cobalt Strike licenses revoked after security incident",
+      "url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/",
+      "date": "2026-12-08",
+      "type": "News"
+    },
+    {
+      "name": "SC World: Fortra revokes Cobalt Strike licenses following AI-driven cyberattack",
+      "url": "https://www.scworld.com/brief/fortra-revokes-cobalt-strike-licenses-following-ai-driven-cyberattack",
+      "date": "2026-12-08",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-30",
+      "event": "Fortra takes its download server offline at 15:38 UTC (BleepingComputer). SC World says Fortra detected the breach on this date; the other sources give no detection date."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "Fortra publishes an update, after promising one on 2026-11-30 (The Record)."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Public disclosure: all current Cobalt Strike license keys revoked, version 4.13.1 announced, new licenses to be delivered 'by the end of the week' (BleepingComputer, Help Net Security)."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Help Net Security reports a later status page update saying the download server is back online; the other sources still describe it as offline or being restored."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Fortra, the maker of Cobalt Strike, said it had an 'AI-driven cybersecurity event' that took its download server offline on 2026-11-30. It then revoked every current Cobalt Strike license key and is issuing new ones with a new build, 4.13.1. Fortra also disabled the external services of three other products: Brand Protection, Suspicious Email Analysis and Cloud Email Protection. Fortra has not said how the attackers got in, what role AI played, or what they accessed. It says there is no evidence customer information was compromised and that download packages were not affected. An outside incident response firm has been engaged.",
+    "who_is_affected": "Customers of Cobalt Strike, mostly red teams and penetration testers, who need a new 4.13.1 build and a new license file. Installed 4.13 builds keep working until their license expires. Customers of the three disabled services are affected by the outage. No Nordic victim or authority advisory was found, and no cloud relevance beyond the vendor-compromise angle. Sourcing is thin: four news reports, all repeating Fortra's statement, and Fortra's own status page returned an error when we tried to open it.",
+    "what_attackers_do": "Step 1: Not disclosed. Fortra has not said how access was gained. Step 2: Not disclosed. No indicators, malware or attacker activity have been published. Step 3: Fortra took the download server and three services offline. Step 4: Fortra revoked all current license keys, and the sources report that no reason was given and that Fortra has not said keys were stolen. Step 5: Fortra is reissuing licenses through its own channel.",
+    "what_you_should_do": [
+      "If you run Cobalt Strike, get the 4.13.1 build and your new license only from Fortra's own channel, and treat any other offer of new licenses as suspicious.",
+      "Check hashes of any new download against values published by Fortra. None appear in the sources we read.",
+      "Watch Fortra's status page for the state of the investigation, since it changed during the day on 2026-12-08.",
+      "Defenders: expect cracked or leaked Cobalt Strike copies to stay a long-standing risk. Nothing links one to this incident yet, and the sources give no detection content for it.",
+      "If you use Fortra's email protection or brand protection services, plan for the outage and check for updates before relying on them."
+    ],
+    "why_this_is_serious": "A vendor of a tool that attackers also abuse has been breached, and the vendor chose the drastic step of revoking every license. That suggests concern about key or build integrity, although Fortra has not said so and calls the event only a security event. Defenders have no indicators to hunt for, and red teams are without their tool until licenses are reissued. The facts are still sparse: how the attackers got in and what they took are unknown, and the sources disagree on whether the download server is back online."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Resource Development",
+        "technique_id": "T1588.002",
+        "technique_name": "Obtain Capabilities: Tool",
+        "description": "Background risk of cracked or stolen Cobalt Strike copies, not tied to this incident (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicators of compromise, YARA or Sigma rules, or KQL are published for this incident, and none are made up here. Defenders should keep using existing Cobalt Strike detections. Customers should rely on Fortra's status page and Fortra-published hashes.",
+    "log_sources": [
+      {
+        "source": "Fortra status page and customer notifications",
+        "description": "The only source for the state of the investigation and the license reissue",
+        "priority": "High"
+      },
+      {
+        "source": "Existing Cobalt Strike detections (EDR, network)",
+        "description": "No change in beacon behaviour has been reported for 4.13.1",
+        "priority": "Medium"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Unsolicited emails or links offering Cobalt Strike 4.13.1 licenses or downloads",
+        "description": "Likely phishing that uses the reissue as a lure (analyst inference)",
+        "log_field": "email gateway, proxy",
+        "severity": "Medium"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Obtain 4.13.1 and the new license from Fortra directly",
+      "description": "Use the official customer channel only. 4.13.1 rejects any 4.13 license and accepts new 4.13.1 licenses.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Verify downloads",
+      "description": "Compare file hashes with those Fortra publishes. Fortra says packages were not tampered with but the investigation is open.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Follow the status page",
+      "description": "Check the Fortra status page for investigation updates, and for the state of the download server, which sources report differently.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 4
+}
