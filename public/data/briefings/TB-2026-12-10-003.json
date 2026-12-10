@@ -1,0 +1,164 @@
+{
+  "briefing_id": "TB-2026-12-10-003",
+  "title": "Cisco Secure Email Gateway flaw is being exploited: a crafted email can run commands as root, and Cisco has shipped a fixed anti-spam engine",
+  "headline": "A single crafted email can take over Cisco email gateways, under attack now",
+  "generated_date": "2026-12-10",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Medium",
+    "cvss": 6.5,
+    "cisa_kev": true,
+    "exploited_in_wild": true,
+    "cisa_deadline": "2026-12-12"
+  },
+  "cves": [
+    "CVE-2026-131530"
+  ],
+  "tags": [
+    "italy",
+    "cisco",
+    "email-security",
+    "network-edge",
+    "code-injection",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "platforms": [
+    "network-edge"
+  ],
+  "affected_products": [
+    "Cisco Secure Email Gateway (physical and virtual) with Anti-Spam engine earlier than 3.13.3-118"
+  ],
+  "sources": [
+    {
+      "name": "Cisco Security Advisory cisco-sa-esa-code-inj-8zUTerfW",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "date": "2026-12-09",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CSIRT Italia (ACN): exploitation of CVE-2026-131530",
+      "url": "https://www.acn.gov.it/portale/w/cisco-rilevato-sfruttamento-in-rete-della-cve-2026-131530",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CIRCL Vulnerability-Lookup: CVE-2026-131530",
+      "url": "https://vulnerability.circl.lu/vuln/CVE-2026-131530",
+      "date": "2026-12-09",
+      "type": "Research"
+    },
+    {
+      "name": "BleepingComputer: Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/amp/",
+      "date": "2026-12-10",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-09",
+      "event": "Cisco publishes its advisory and says it learned in December 2026 that the flaw is being actively exploited."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "CISA adds the flaw to its Known Exploited Vulnerabilities catalog with a deadline of 2026-12-12; CSIRT Italia issues an alert."
+    },
+    {
+      "date": "2026-12-10",
+      "event": "BleepingComputer reports the attacks."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Cisco says attackers are exploiting a flaw in its Secure Email Gateway. A crafted email with code hidden in its headers can make the gateway's anti-spam engine run commands as root, the highest level of control. No login is needed. Cisco scores it 6.5, which is only Medium, but rates its own security impact as Critical, and we show the official score. Cisco fixed it in anti-spam engine version 3.13.3-118.",
+    "who_is_affected": "Every physical or virtual Cisco Secure Email Gateway running an anti-spam engine older than 3.13.3-118, in any configuration. Cisco's cloud-hosted gateway customers need to do nothing, and Secure Email and Web Manager and Secure Web Appliance are not affected. Cisco names no attacker and no victims. We found no Nordic advisory; Italy's CSIRT has warned.",
+    "what_attackers_do": "Step 1: Send an email to the gateway with code placed in certain mail headers. Step 2: The anti-spam engine reads the headers without enough checks and runs the code. Step 3: The commands run as root on the appliance. Step 4: With root, the attacker can hide traces and, in clustered setups, may reach the SSH keys used between members. Step 5: Cisco has not described what attackers do next.",
+    "what_you_should_do": [
+      "Check the anti-spam engine version and update it now. No reboot or software upgrade is needed.",
+      "Search the system logs on every cluster member for Cisco's compromise message.",
+      "If the log shows a suspected compromise, or the scan did not complete, contact Cisco support.",
+      "Review firewall logs for unexpected uploads to or downloads from unknown addresses.",
+      "If compromise is possible, change credentials and keys on the appliance."
+    ],
+    "why_this_is_serious": "An email gateway by design accepts messages from anyone on the internet, so the attacker only has to send an email. Exploitation is confirmed, there is no workaround, and root access gives full control of a box that sees all company mail. The Medium score understates the practical risk, which is why Cisco itself calls the impact Critical."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Crafted email headers processed by the gateway (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059.004",
+        "technique_name": "Command and Scripting Interpreter: Unix Shell",
+        "description": "Commands run as root (analyst mapping)"
+      },
+      {
+        "tactic": "Credential Access",
+        "technique_id": "T1552.004",
+        "technique_name": "Unsecured Credentials: Private Keys",
+        "description": "Cisco warns cluster SSH keys may be exposed (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Cisco publishes no IP addresses, domains or file hashes. Its only host check is a log search.",
+    "log_sources": [
+      {
+        "source": "Gateway system_logs",
+        "description": "Cisco's security scan messages",
+        "priority": "Critical"
+      },
+      {
+        "source": "Firewall and proxy logs",
+        "description": "Unexpected outbound uploads or downloads from the appliance",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "'System Security: Suspected compromise indicator was found'",
+        "description": "Cisco's own compromise message",
+        "log_field": "system_logs",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "'System Security: Security scan did not complete'",
+        "description": "Treat as unresolved and contact Cisco",
+        "log_field": "system_logs",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Check the anti-spam engine version",
+      "description": "Anything below 3.13.3-118 is vulnerable. Use the multiscan variant if that is your engine.",
+      "command": "antispamstatus ironport"
+    },
+    {
+      "priority": 2,
+      "action": "Force the engine update",
+      "description": "Cisco's advisory command; use 'multiscan' instead of 'ironport' where applicable.",
+      "command": "antispamupdate ironport force"
+    },
+    {
+      "priority": 3,
+      "action": "Search logs for compromise messages on every cluster member",
+      "description": "From Cisco's advisory.",
+      "command": "grep \"System Security\" system_logs"
+    }
+  ],
+  "sources_analyzed": 5
+}

@@ -1,0 +1,159 @@
+{
+  "briefing_id": "TB-2026-12-10-004",
+  "title": "Cloud host Latitude.sh shut down its API and virtual machines after attackers reached a customer database and some customer servers",
+  "headline": "Cloud host Latitude.sh breached, some customer servers accessed",
+  "generated_date": "2026-12-10",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "High",
+    "cvss": null,
+    "cisa_kev": false,
+    "exploited_in_wild": true,
+    "cisa_deadline": null
+  },
+  "cves": [],
+  "tags": [
+    "hot-topic",
+    "cloud",
+    "hosting",
+    "bare-metal",
+    "breach",
+    "ssh-keys",
+    "latitude-sh"
+  ],
+  "platforms": [
+    "linux"
+  ],
+  "affected_products": [
+    "Latitude.sh bare-metal and virtual machine hosting"
+  ],
+  "sources": [
+    {
+      "name": "Latitude.sh status page (incident updates)",
+      "url": "https://status.latitude.sh/",
+      "date": "2026-12-09",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "BleepingComputer: Bare-metal host Latitude.sh breach led to customer server hacks",
+      "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+      "date": "2026-12-09",
+      "type": "News"
+    },
+    {
+      "name": "ARNnet: Megaport's Latitude.sh suffers security breach",
+      "url": "https://www.arnnet.com.au/article/4258197/megaports-latitude-sh-suffers-security-breach.html",
+      "date": "2026-12-09",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-07",
+      "event": "From 15:16 UTC Latitude.sh takes its API and dashboard offline and suspends virtual machines. Bare-metal servers keep running."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Latitude tells customers to change root passwords, review SSH keys and rotate secrets; an outside security firm is engaged."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "Latitude reports 20 physical servers accessed and 5 compromised so far, and that a back-office database with limited customer information appears to have been accessed."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "API and portal return with limited functions; restoration is still going on."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Latitude.sh, a company that rents physical and virtual servers and is owned by Australia's Megaport, was breached. It shut down its control interface and virtual machines on 2026-12-07. A back-office database with limited customer information appears to have been accessed, and after checking logs for about 13,000 of more than 16,000 active servers it found 20 accessed and 5 compromised. It has not said how the attackers got in.",
+    "who_is_affected": "Latitude.sh customers. The company says it has reset all user authentication keys and credentials. About 3,000 servers were still being reviewed when the latest figures were published. We found no Nordic customer or authority statement. Reports of customers losing cryptocurrency are not confirmed and we do not repeat them as fact. Sourcing is thin: the company's status page and two news reports.",
+    "what_attackers_do": "Step 1: Gain access by a method that has not been disclosed. Step 2: Reach a back-office database holding customer information. Step 3: Access some customers' physical servers. Step 4: Compromise at least five of them. Step 5: What they did on those servers has not been published; Latitude's containment step was to shut its API and virtual machines.",
+    "what_you_should_do": [
+      "If you use Latitude.sh, change root passwords on your servers.",
+      "Check every authorized_keys file and remove SSH keys you do not recognise.",
+      "Rotate any secrets stored on those servers, including API keys and cloud credentials.",
+      "Watch account and server activity for anything unusual since at least 2026-12-07.",
+      "Whoever your provider is, keep an inventory of secrets on rented servers so you can rotate them quickly."
+    ],
+    "why_this_is_serious": "A hosting provider holds a back door into many customers at once. Here the attacker reached some customer servers, not only the provider's own systems, and secrets stored on them may have been exposed. With the root cause unknown, customers cannot yet judge whether the problem is closed."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1199",
+        "technique_name": "Trusted Relationship",
+        "description": "Customer servers reached through a compromised hosting provider (analyst inference)"
+      },
+      {
+        "tactic": "Collection",
+        "technique_id": "T1213",
+        "technique_name": "Data from Information Repositories",
+        "description": "Back-office customer database accessed (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Latitude and the press published no indicators of compromise. These checks are generic and not Latitude findings.",
+    "log_sources": [
+      {
+        "source": "SSH authentication logs",
+        "description": "Logins from unfamiliar addresses",
+        "priority": "Critical"
+      },
+      {
+        "source": "authorized_keys files and account list",
+        "description": "New keys or users",
+        "priority": "Critical"
+      },
+      {
+        "source": "Cloud provider audit logs",
+        "description": "Use of any cloud keys that were stored on the servers",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Unknown SSH keys or new local accounts",
+        "description": "Possible persistence",
+        "log_field": "authorized_keys, /etc/passwd",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Successful SSH logins from new addresses since 2026-12-07",
+        "description": "Possible unauthorised access",
+        "log_field": "auth.log",
+        "severity": "High"
+      },
+      {
+        "indicator": "Use of cloud keys from unfamiliar addresses",
+        "description": "Keys taken from a server",
+        "log_field": "CloudTrail / Activity Log",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Change root passwords",
+      "description": "Latitude's own instruction to customers.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Audit SSH keys",
+      "description": "List keys on every server and remove unknown ones. This command is a generic check.",
+      "command": "find /root /home -name authorized_keys -exec wc -l {} +"
+    },
+    {
+      "priority": 3,
+      "action": "Rotate secrets stored on the servers",
+      "description": "Include API tokens and cloud access keys, and check their recent use.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 3
+}

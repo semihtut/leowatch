@@ -1,0 +1,171 @@
+{
+  "briefing_id": "TB-2026-12-10-002",
+  "title": "F5 says attackers are exploiting a BIG-IP APM flaw that runs code without login, plus a second flaw in its AI security products",
+  "headline": "F5 BIG-IP flaw that needs no login is being exploited, patch with hotfix",
+  "generated_date": "2026-12-10",
+  "status": "ACTIVE",
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.8,
+    "cisa_kev": true,
+    "exploited_in_wild": true,
+    "cisa_deadline": "2026-12-12"
+  },
+  "cves": [
+    "CVE-2026-145717",
+    "CVE-2026-144435"
+  ],
+  "tags": [
+    "italy",
+    "f5",
+    "big-ip",
+    "network-edge",
+    "rce",
+    "cisa-kev",
+    "actively-exploited",
+    "ssrf"
+  ],
+  "platforms": [
+    "network-edge"
+  ],
+  "affected_products": [
+    "F5 BIG-IP APM with a VDI profile: 17.1.0 to 17.1.3, 17.5.0 to 17.5.1, 21.1.0",
+    "F5 AI Guardrails and AI Red Team 10.102.x to 10.160.5"
+  ],
+  "sources": [
+    {
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CSIRT Italia (ACN): exploitation of CVE-2026-145717 and CVE-2026-144435",
+      "url": "https://www.acn.gov.it/portale/w/f5-rilevato-sfruttamento-in-rete-delle-cve-2026-145717-e-cve-2026-144435",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CERT-FR CERTFR-2026-AVI-1712: multiple vulnerabilities in F5 products",
+      "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1712/",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CSO Online: F5 warns of actively exploited bugs in BIG-IP and AI security products",
+      "url": "https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html",
+      "date": "2026-12-10",
+      "type": "News"
+    },
+    {
+      "name": "CIRCL Vulnerability-Lookup: CVE-2026-145717",
+      "url": "https://vulnerability.circl.lu/vuln/CVE-2026-145717",
+      "date": "2026-12-09",
+      "type": "Research"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-09",
+      "event": "F5 discloses the flaws and says both are being exploited (as reported by CERT-FR)."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "CISA adds both to the Known Exploited Vulnerabilities catalog: deadline 2026-12-12 for the APM flaw, 2026-12-23 for the AI product flaw."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "CSIRT Italia and CERT-FR publish alerts."
+    },
+    {
+      "date": "2026-12-10",
+      "event": "CSO Online reports the exploitation."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "F5 disclosed two flaws that attackers are already using. The serious one (CVE-2026-145717, scored 9.8) is in BIG-IP Access Policy Manager, a gateway many organisations use for remote access. When it is set up with a virtual desktop (VDI) profile, an attacker with no login can make it run their code. The second (CVE-2026-144435, scored 8.5) is in F5 AI Guardrails and AI Red Team: an attacker who already has high administrator rights can make the product reach internal web services, but only if a non-default setting is switched on.",
+    "who_is_affected": "Organisations running BIG-IP APM versions 17.1.0 to 17.1.3, 17.5.0 to 17.5.1 or 21.1.0 with a VDI profile configured, and AI Guardrails or AI Red Team up to 10.160.5. We could not open F5's own advisory (K000163963), so product details here come from CISA, CSIRT Italia, CERT-FR, CSO Online and a CVE record mirror. We did not check Nordic authority advisories for this one; Italy's CSIRT has issued an alert.",
+    "what_attackers_do": "Step 1: Find a BIG-IP appliance exposed to the internet with APM and a VDI profile. Step 2: Send it a crafted request without logging in. Step 3: The appliance evaluates the input as code, and the attacker runs commands in the component that handles network traffic. Step 4: For the AI product flaw, an attacker with administrator access uses the web interface to send requests to internal services. Step 5: What attackers do afterwards has not been described publicly.",
+    "what_you_should_do": [
+      "Install F5's hotfix for your BIG-IP version today. CISA's deadline is 2026-12-12.",
+      "If you cannot patch, ask F5 support for the temporary iRule mitigation.",
+      "Check the appliance for signs of compromise using F5's advisory K000163963. F5 warns not all compromised systems show the same signs, and to assume compromise when unsure.",
+      "Upgrade AI Guardrails and AI Red Team to 10.160.5.1, and check that CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is not set to True.",
+      "Limit administrator access to the AI products to people you fully trust."
+    ],
+    "why_this_is_serious": "BIG-IP sits at the edge of the network and handles logins, so code execution on it can expose credentials and open a path inward. It needs no authentication, and exploitation has already started. CISA also asks federal agencies to run forensic checks for the APM flaw, which means patching alone may not be enough."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Unauthenticated request to BIG-IP APM (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059",
+        "technique_name": "Command and Scripting Interpreter",
+        "description": "Injected input evaluated as code (analyst mapping)"
+      },
+      {
+        "tactic": "Discovery",
+        "technique_id": "T1046",
+        "technique_name": "Network Service Discovery",
+        "description": "Server-side requests to internal web services through the AI product flaw (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "No indicator values were published in any source we could open; F5 lists them in K000163963 under ID 2752321. Treat the F5 advisory as the primary source for hunting.",
+    "log_sources": [
+      {
+        "source": "BIG-IP system and APM logs",
+        "description": "Check against F5's indicators",
+        "priority": "Critical"
+      },
+      {
+        "source": "Network flow logs from the BIG-IP",
+        "description": "Unexpected outbound connections from the appliance",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "Indicators listed in F5 K000163963 (ID 2752321)",
+        "description": "Vendor indicators; values not reproduced here",
+        "log_field": "BIG-IP logs",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "Unexplained outbound connections or new files on the appliance",
+        "description": "Possible follow-on activity (analyst inference)",
+        "log_field": "flow logs",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Apply the BIG-IP APM hotfix",
+      "description": "17.1.x: Hotfix-BIGIP-17.1.3.7.0.57.4-ENG (or 17.1.3.6.0.17.20); 17.5.x: 17.5.1.11.0.177.12 (or 17.5.1.10.0.104.35); 21.1.0: 21.1.0.4.0.48.3. Confirm the right build in F5's advisory.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Run a compromise check",
+      "description": "Follow F5's advisory. If in doubt, treat the device as compromised, isolate it and rotate credentials that passed through it.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Upgrade AI Guardrails and AI Red Team",
+      "description": "Move to 10.160.5.1 and restrict administrator access.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 5
+}

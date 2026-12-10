@@ -1,5 +1,67 @@
 [
   {
+    "id": "NW-2026-12-10-01",
+    "added": "2026-12-10",
+    "title": "Kubernetes API server flaw can allow code execution on the control plane; GKE patched",
+    "summary": "Upstream Kubernetes and Google (GCP-2026-094) report CVE-2026-124275, a data race in kube-apiserver that a user allowed to create custom resource definitions could use for code execution or a crash. Google rates it Critical, upstream scores it 8.0 (High). No exploitation is reported. We found no AWS EKS or Azure AKS advisory yet.",
+    "why_it_matters": "Code execution on the control plane means control of the whole cluster.",
+    "cloud": true,
+    "action": "Upgrade the control plane (upstream 1.37.4, 1.36.8 or 1.35.12; GKE patched builds in the bulletin) and limit who can create or change CRDs.",
+    "platforms": [
+      "kubernetes",
+      "gcp"
+    ],
+    "tags": [
+      "cloud",
+      "kubernetes",
+      "gke"
+    ],
+    "sources": [
+      {
+        "name": "Kubernetes issue 144789: kube-apiserver RCE via data race",
+        "url": "https://github.com/kubernetes/kubernetes/issues/144789",
+        "date": "2026-12-08",
+        "type": "Vendor Advisory"
+      },
+      {
+        "name": "Google Cloud GKE security bulletins (GCP-2026-094)",
+        "url": "https://docs.cloud.google.com/feeds/gke-security-bulletins.xml",
+        "date": "2026-12-08",
+        "type": "Vendor Advisory"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
+    "id": "NW-2026-12-10-02",
+    "added": "2026-12-10",
+    "title": "Poisoned vendor notices in ExtendThemes WordPress plugins created hidden admin accounts",
+    "summary": "BleepingComputer and Patchstack report that notification feeds used by eight ExtendThemes plugins, including Kubio, served a script that created rogue administrators when an admin opened the dashboard. Payload execution was seen in tests on Kubio. ExtendThemes has made no statement, and WordPress.org closed the plugin listings.",
+    "why_it_matters": "No plugin code had to change, so file integrity checks would not catch the way in.",
+    "cloud": false,
+    "action": "Deactivate or update the ExtendThemes plugins, check the database for unknown administrators and look for a plugin folder named wp-object-cache-ext.",
+    "platforms": [],
+    "tags": [
+      "supply-chain",
+      "wordpress"
+    ],
+    "sources": [
+      {
+        "name": "BleepingComputer: ExtendThemes supply chain attack creates rogue WordPress admins",
+        "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+        "date": "2026-12-08",
+        "type": "News"
+      },
+      {
+        "name": "Patchstack: Kubio supply chain compromise",
+        "url": "https://patchstack.com/database/wordpress/plugin/kubio/vulnerability/wordpress-kubio-ai-page-builder-plugin-2-9-5-cross-site-scripting-to-rce-via-supply-chain-compromise-vulnerability",
+        "date": "2026-12-07",
+        "type": "Research"
+      }
+    ],
+    "promoted_to": null
+  },
+  {
     "id": "NW-2026-12-09-01",
     "added": "2026-12-09",
     "title": "AWS fixes unverified S3 bucket ownership in the Aspire.Hosting.AWS CDK bootstrap",

@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-09T06:26:23.935Z",
-  "date": "2026-12-09",
+  "lastUpdated": "2026-12-10T17:02:55.219Z",
+  "date": "2026-12-10",
   "stats": {
-    "total": 167,
-    "critical": 107,
-    "high": 56,
-    "medium": 3,
+    "total": 171,
+    "critical": 109,
+    "high": 57,
+    "medium": 4,
     "low": 1,
-    "cisaKev": 69,
-    "activeExploits": 79,
-    "totalSources": 2078
+    "cisaKev": 72,
+    "activeExploits": 83,
+    "totalSources": 2100
   },
   "topTags": [
     "cloud",
@@ -27,8 +27,101 @@
     "VMware",
     "Cisco"
   ],
-  "featuredBriefing": "TB-2026-12-08-002",
+  "featuredBriefing": "TB-2026-12-10-002",
   "briefings": [
+    {
+      "id": "TB-2026-12-10-004",
+      "title": "Cloud host Latitude.sh shut down its API and virtual machines after attackers reached a customer database and some customer servers",
+      "headline": "Cloud host Latitude.sh breached, some customer servers accessed",
+      "severity": "High",
+      "date": "2026-12-10",
+      "cves": [],
+      "tags": [
+        "hot-topic",
+        "cloud",
+        "hosting",
+        "bare-metal",
+        "breach",
+        "ssh-keys"
+      ],
+      "platforms": [
+        "linux"
+      ],
+      "sourcesCount": 3,
+      "excerpt": "Latitude.sh, a company that rents physical and virtual servers and is owned by Australia's Megaport, was breached. It shut down its control interface and virtual machines on 2026-12-07. A back-office ..."
+    },
+    {
+      "id": "TB-2026-12-10-003",
+      "title": "Cisco Secure Email Gateway flaw is being exploited: a crafted email can run commands as root, and Cisco has shipped a fixed anti-spam engine",
+      "headline": "A single crafted email can take over Cisco email gateways, under attack now",
+      "severity": "Medium",
+      "date": "2026-12-10",
+      "cves": [
+        "CVE-2026-131530"
+      ],
+      "tags": [
+        "italy",
+        "cisco",
+        "email-security",
+        "network-edge",
+        "code-injection",
+        "cisa-kev"
+      ],
+      "platforms": [
+        "network-edge"
+      ],
+      "sourcesCount": 5,
+      "excerpt": "Cisco says attackers are exploiting a flaw in its Secure Email Gateway. A crafted email with code hidden in its headers can make the gateway's anti-spam engine run commands as root, the highest level ..."
+    },
+    {
+      "id": "TB-2026-12-10-002",
+      "title": "F5 says attackers are exploiting a BIG-IP APM flaw that runs code without login, plus a second flaw in its AI security products",
+      "headline": "F5 BIG-IP flaw that needs no login is being exploited, patch with hotfix",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "cves": [
+        "CVE-2026-145717",
+        "CVE-2026-144435"
+      ],
+      "tags": [
+        "italy",
+        "f5",
+        "big-ip",
+        "network-edge",
+        "rce",
+        "cisa-kev"
+      ],
+      "platforms": [
+        "network-edge"
+      ],
+      "sourcesCount": 5,
+      "excerpt": "F5 disclosed two flaws that attackers are already using. The serious one (CVE-2026-145717, scored 9.8) is in BIG-IP Access Policy Manager, a gateway many organisations use for remote access. When it i..."
+    },
+    {
+      "id": "TB-2026-12-10-001",
+      "title": "NemesIIS: an unauthenticated code execution flaw in ASP.NET on .NET Framework drew attacks within hours and is on CISA's exploited list",
+      "headline": "NemesIIS lets attackers run code on ASP.NET web servers without logging in",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "tags": [
+        "nordic",
+        "finland",
+        "sweden",
+        "dotnet",
+        "iis",
+        "rce"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "sourcesCount": 9,
+      "excerpt": "Microsoft fixed a flaw in the .NET Framework that lets someone with no account run code on a web server by sending it a crafted request. It affects classic ASP.NET sites running on IIS, Microsoft's we...",
+      "featured": true
+    },
     {
       "id": "TB-2026-12-09-004",
       "title": "Microsoft December 2026 Patch Tuesday: a publicly disclosed Entra Connect Sync flaw can let an on-premises attacker take over a cloud administrator account",

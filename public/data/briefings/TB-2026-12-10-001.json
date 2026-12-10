@@ -1,0 +1,219 @@
+{
+  "briefing_id": "TB-2026-12-10-001",
+  "title": "NemesIIS: an unauthenticated code execution flaw in ASP.NET on .NET Framework drew attacks within hours and is on CISA's exploited list",
+  "headline": "NemesIIS lets attackers run code on ASP.NET web servers without logging in",
+  "generated_date": "2026-12-10",
+  "status": "ACTIVE",
+  "featured": true,
+  "severity": {
+    "level": "Critical",
+    "cvss": 9.8,
+    "cisa_kev": true,
+    "exploited_in_wild": true,
+    "cisa_deadline": "2026-12-12"
+  },
+  "cves": [
+    "CVE-2026-142748",
+    "CVE-2026-145705"
+  ],
+  "tags": [
+    "nordic",
+    "finland",
+    "sweden",
+    "dotnet",
+    "iis",
+    "rce",
+    "cisa-kev",
+    "actively-exploited"
+  ],
+  "platforms": [
+    "windows"
+  ],
+  "affected_products": [
+    "Microsoft .NET Framework 3.5 and 4.6.2 to 4.8.1 (ASP.NET on IIS)",
+    "Windows HTTP.sys (CVE-2026-145705)"
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Security Response Center advisory (CSAF): CVE-2026-142748",
+      "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-142748.json",
+      "date": "2026-12-08",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "Microsoft Security Response Center advisory (CSAF): CVE-2026-145705",
+      "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-145705.json",
+      "date": "2026-12-08",
+      "type": "Vendor Advisory"
+    },
+    {
+      "name": "NCSC-FI: vulnerability notice 43/2026",
+      "url": "https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet/haavoittuvuus-2026-43",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CERT-SE BM26-004: critical Microsoft vulnerabilities",
+      "url": "https://www.cert.se/2026/12/sarbarheter-i-microsoft.html",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "date": "2026-12-09",
+      "type": "Government"
+    },
+    {
+      "name": "Akamai Security Research: CVE-2026-142748, unauthenticated RCE",
+      "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis",
+      "date": "2026-12-08",
+      "type": "Research"
+    },
+    {
+      "name": "Wiz: ASP.NET Framework remote code execution (CVE-2026-142748)",
+      "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability",
+      "date": "2026-12-09",
+      "type": "Research"
+    },
+    {
+      "name": "Cybersecurity360: NemesIIS, first attacks in under six hours",
+      "url": "https://www.cybersecurity360.it/nuove-minacce/nemesiis-dalla-divulgazione-ai-primi-attacchi-in-meno-di-sei-ore-e-corsa-alle-patch/",
+      "date": "2026-12-09",
+      "type": "News"
+    },
+    {
+      "name": "Version2: Microsoft servers hit by serious security hole",
+      "url": "https://version2.dk/artikel/microsoft-servere-ramt-af-alvorligt-sikkerhedshul-der-er-forlydender-om-de-foerste-angreb",
+      "date": "2026-12-09",
+      "type": "News"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-08",
+      "event": "Microsoft publishes advisories for CVE-2026-142748 and CVE-2026-145705; Akamai publishes an analysis and a firewall rule."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "First exploitation attempts are seen from about 23:22 UTC, according to Wiz and, separately, GreyNoise as reported by Cybersecurity360."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "A broader wave starts about 07:00 UTC after a public proof of concept and scanner templates appear (Wiz)."
+    },
+    {
+      "date": "2026-12-09",
+      "event": "NCSC-FI and CERT-SE publish warnings. CISA adds CVE-2026-142748 to its Known Exploited Vulnerabilities catalog with a deadline of 2026-12-12."
+    }
+  ],
+  "simple_summary": {
+    "what_happened": "Microsoft fixed a flaw in the .NET Framework that lets someone with no account run code on a web server by sending it a crafted request. It affects classic ASP.NET sites running on IIS, Microsoft's web server, and researchers call it NemesIIS. It scores 9.8 out of 10. Attempts to exploit it were seen within hours of disclosure, and CISA added it to its list of actively exploited flaws on 2026-12-09. The sources do not fully agree: Microsoft's advisory still said it was not exploited, and Finland's NCSC-FI said it had not seen exploitation. A second, separate flaw fixed the same day (CVE-2026-145705, scored 7.5) can leak server memory and is not reported as exploited.",
+    "who_is_affected": "Windows servers running ASP.NET applications on .NET Framework 3.5 or 4.6.2 to 4.8.1 behind IIS. ASP.NET Core and .NET 5 or later are not affected. NCSC-FI lists Windows 10 and 11 and Server 2016 to 2025 and advises checking third-party and vendor-managed systems built on IIS, naming Exchange, SharePoint, WSUS, Remote Desktop Web Access and Citrix StoreFront. Akamai says Windows Server 2012 is also affected, but Microsoft's advisory does not list it and we found no patch for it. Authorities in Finland and Sweden have warned, and Danish and Italian media report it. No named victim has been reported.",
+    "what_attackers_do": "Step 1: Send an unauthenticated, crafted request to an internet-facing ASP.NET site, including the built-in ASP.NET administration page present in default setups. Step 2: Use unusual Unicode quote characters and path tricks to slip VB.NET code into ASP.NET's on-the-fly compiler. Step 3: The IIS worker process compiles and runs the injected code. Step 4: Confirm success with a DNS lookup to a server the attacker watches. Step 5: Run further commands from the web server process. Few files may be left behind, so web request logs are the main evidence.",
+    "what_you_should_do": [
+      "Install the December 2026 .NET Framework updates on internet-facing IIS servers first, restart, and check the build number.",
+      "If you cannot patch today, add a web application firewall rule. Akamai has one, and Wiz describes custom rules for Azure Front Door and Application Gateway. A firewall rule does not replace the patch.",
+      "Search IIS logs for encoded Unicode quote characters and path traversal from 2026-12-08 onwards.",
+      "Alert on the web server process (w3wp.exe) starting compilers, command shells or PowerShell.",
+      "Ask vendors who run IIS-based products for you whether they have patched."
+    ],
+    "why_this_is_serious": "No login and no user action are needed, ASP.NET on IIS is everywhere in corporate Windows estates, and scanning started the same night the patch came out. Anyone who waits for a normal monthly patch cycle is exposed. Exploitation attempts are not the same as successful compromise: Wiz notes that a successful-looking web response alone does not prove the attack worked."
+  },
+  "mitre_attack": {
+    "tactics": [
+      {
+        "tactic": "Initial Access",
+        "technique_id": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "description": "Crafted request to an internet-facing ASP.NET application (analyst mapping)"
+      },
+      {
+        "tactic": "Execution",
+        "technique_id": "T1059",
+        "technique_name": "Command and Scripting Interpreter",
+        "description": "Commands run from the IIS worker process after code injection (analyst mapping)"
+      },
+      {
+        "tactic": "Command and Control",
+        "technique_id": "T1071.004",
+        "technique_name": "Application Layer Protocol: DNS",
+        "description": "Out-of-band DNS callback used to confirm execution (analyst mapping)"
+      }
+    ]
+  },
+  "detection_guidance": {
+    "summary": "Request logs are the main evidence because the attack may leave few files. The patterns below come from NCSC-FI and Wiz. No source published a Sentinel or Defender query.",
+    "log_sources": [
+      {
+        "source": "IIS access logs",
+        "description": "Look at the requested path for encoded Unicode characters and traversal",
+        "priority": "Critical"
+      },
+      {
+        "source": "Endpoint process events",
+        "description": "Child processes of w3wp.exe",
+        "priority": "Critical"
+      },
+      {
+        "source": "File events in Temporary ASP.NET Files",
+        "description": "New compiled assemblies you cannot explain",
+        "priority": "High"
+      }
+    ],
+    "what_to_look_for": [
+      {
+        "indicator": "%u0022, %u201c, %uff02, %uff0c, %u2028 or %u2029 in request paths",
+        "description": "Encoded characters used to break out into code (NCSC-FI)",
+        "log_field": "cs-uri-stem",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "w3wp.exe starting vbc.exe or csc.exe",
+        "description": "The server compiling injected code; check timing, since normal compiles also happen",
+        "log_field": "ParentProcessName",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "w3wp.exe starting cmd.exe, powershell.exe or whoami",
+        "description": "Follow-on commands",
+        "log_field": "ParentProcessName",
+        "severity": "Critical"
+      },
+      {
+        "indicator": "New assemblies under C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files",
+        "description": "Possible injected pages",
+        "log_field": "FolderPath",
+        "severity": "High"
+      }
+    ],
+    "known_malicious_ips": []
+  },
+  "immediate_actions": [
+    {
+      "priority": 1,
+      "action": "Patch .NET Framework on internet-facing IIS servers",
+      "description": "Install the December 2026 updates listed in Microsoft's advisory. Fixed builds include 4.8.9366.0 (4.8.1), 4.8.4813.0 (4.8) and 4.7.4152.0 (4.7.x). Sources disagree on the build for Windows 11 26H2, so check the advisory.",
+      "command": null
+    },
+    {
+      "priority": 2,
+      "action": "Add a temporary web application firewall rule",
+      "description": "Use your WAF vendor's rule for CVE-2026-142748 where patching has to wait.",
+      "command": null
+    },
+    {
+      "priority": 3,
+      "action": "Search IIS logs for exploitation attempts",
+      "description": "This PowerShell search is our own illustration of the NCSC-FI patterns and is untested. Adjust the log path.",
+      "command": "Select-String -Path 'C:\\inetpub\\logs\\LogFiles\\W3SVC*\\*.log' -Pattern '%u0022|%u201c|%uff02|%uff0c|%u2028|%u2029'"
+    },
+    {
+      "priority": 4,
+      "action": "Hunt for child processes of w3wp.exe",
+      "description": "Review compiler, shell and PowerShell launches since 2026-12-08, and treat unexplained ones as an incident.",
+      "command": null
+    }
+  ],
+  "sources_analyzed": 9
+}
